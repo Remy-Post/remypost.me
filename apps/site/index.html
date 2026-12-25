@@ -1,23 +1,45 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Remy Post, developer</title>
-    <meta name="description" content="Developer and third-year computer science student in Bradford, Ontario. I build web apps, a watch app and the automation that runs my week." />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#FDFDFB" />
+    <meta name="description" content="Developer and third-year computer science student in Bradford, Ontario. Web apps, the server they run on, and websites for small businesses." />
+    <meta name="theme-color" content="#fdfdfb" />
+    <script>
+      /* Light or dark, settled before anything is drawn. See src/theme.js. */
+      (() => {
+        const dark = matchMedia('(prefers-color-scheme: dark)');
+        const system = () => (dark.matches ? 'dark' : 'light');
+        const read = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+        const show = (theme = read() ?? system()) => {
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name=theme-color]').content = theme === 'dark' ? '#151030' : '#fdfdfb';
+        };
+        window.setTheme = (theme) => {
+          try { theme === system() ? localStorage.removeItem('theme') : localStorage.setItem('theme', theme); } catch {}
+          show(theme);
+        };
+        dark.addEventListener('change', () => show());
+        addEventListener('storage', () => show());
+        show();
+      })();
+    </script>
     <meta property="og:title" content="Remy Post, developer" />
-    <meta property="og:description" content="Developer and third-year computer science student in Bradford, Ontario. I build web apps, a watch app and the automation that runs my week." />
+    <meta property="og:description" content="Developer and third-year computer science student in Bradford, Ontario. Web apps, the server they run on, and websites for small businesses." />
     <meta property="og:url" content="https://remypost.me/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Remy Post" />
-    <meta property="og:image" content="https://remypost.me/og.jpg" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:image" content="https://remypost.me/og/home.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Remy Post, developer. Nine projects, each engraved on a postage stamp." />
+    <meta property="og:image:alt" content="Remy Post, developer: a sheet of postage stamps, one for each project." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://remypost.me/" />
+    <link rel="alternate" hreflang="en-CA" href="https://remypost.me/" />
+    <link rel="alternate" hreflang="fr-CA" href="https://remypost.me/fr" />
+    <link rel="alternate" hreflang="x-default" href="https://remypost.me/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json">
       {
@@ -26,7 +48,7 @@
         "name": "Remy Post",
         "url": "https://remypost.me/",
         "jobTitle": "Developer and computer science student",
-        "description": "Developer and third-year computer science student in Bradford, Ontario. I build web apps, a watch app and the automation that runs my week.",
+        "description": "Developer and third-year computer science student in Bradford, Ontario. Web apps, the server they run on, and websites for small businesses.",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Bradford",
@@ -38,10 +60,12 @@
     </script>
     <noscript>
       <style>
-        /* What only a script can do is not offered without one; the address and the mail link stay. */
-        .coil, .card__message, .card__actions .quiet, .title__how--mouse { display: none !important; }
+        /* What only a script can do is not offered without one; the address, the mail link and the way round stay. */
+        .coil, .card__message, .card__actions .quiet, .title__how--mouse, .pill__tab, .pill__theme { display: none !important; }
+        .pill__more { grid-template: 1fr / 1fr !important; visibility: visible !important; }
         .title .title__how:not(.title__how--mouse) { display: block; }
         .card { grid-template-columns: 1fr; }
+        @media (max-width: 899px) { .pill { position: relative; margin-block: 0 1rem; } } /* always open, it stands above the page and not over it */
       </style>
     </noscript>
   </head>

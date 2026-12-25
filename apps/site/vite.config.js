@@ -30,5 +30,6 @@ function preloadFonts() {
 
 export default defineConfig({
   plugins: [react(), preloadFonts()],
-  build: { target: 'es2022', assetsInlineLimit: 0 },
+  build: { target: 'es2022', assetsInlineLimit: 0, manifest: true },
+  assetsInclude: ['**/*.film'],
 });

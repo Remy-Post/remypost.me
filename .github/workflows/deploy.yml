@@ -43,6 +43,6 @@ jobs:
         run: |
           asset=$(grep -o 'assets/index-[^"]*\.js' apps/site/dist/index.html | head -1)
           for url in https://remypost.me/ https://preview.remy-post.duckdns.org/; do
-            if curl -fsS --max-time 15 "$url" | grep -q "$asset"; then echo "OK   $url serves $asset"; else echo "SKIP $url (not serving this build yet — DNS or TLS pending?)"; fi
+            curl -fsS --max-time 15 "$url" | grep -q "$asset" || { echo "FAIL $url does not serve $asset"; exit 1; }
+            echo "OK   $url serves $asset"
           done
-          curl -fsS --max-time 15 https://preview.remy-post.duckdns.org/ | grep -q "$asset"

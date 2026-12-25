@@ -1,0 +1,724 @@
+{
+  "postscripts": {
+    "what": "Sites Web de petites entreprises",
+    "kind": "Entreprise",
+    "year": "2026",
+    "status": "En cours",
+    "stack": [
+      "Astro",
+      "Next.js",
+      "Node.js",
+      "Caddy",
+      "Docker",
+      "GitHub Actions",
+      "Playwright"
+    ],
+    "hint": "Appuyez sur l’enveloppe pour l’ouvrir. Faites glisser pour la tourner.",
+    "remark": "Mon entreprise Web, menée en solo à Bradford, en Ontario, de la marque jusqu’au serveur qui héberge les sites.",
+    "problem": "Une petite entreprise qui veut un site Web a aussi besoin d’hébergement, d’un nom de domaine, d’entretien et de quelqu’un à appeler. PostScripts est mon entreprise individuelle, créée pour offrir tout cela aux entreprises de Bradford et du comté de Simcoe, en français ou en anglais. Personne d’autre n’y travaille : le design, le code, l’hébergement et la paperasse me reviennent.",
+    "did": "J’ai défini l’offre, choisi les couleurs, les polices et le logo, puis écrit le site et son service de contact. Tous les sites sont hébergés sur un seul serveur infonuagique, que je gère et où des scripts les publient. Pour montrer le genre de site que je peux faire, j’ai créé des démos gratuites à partir de vraies entreprises.",
+    "result": "L’entreprise a ouvert en décembre 2026. Son site public est une page d’attente pendant que je termine le site complet, qui sera lancé en français et en anglais. Les premières démos sont en ligne. L’automatisation, destinée aux mêmes entreprises, est prévue et porte la mention « à venir ».",
+    "parts": [
+      {
+        "name": "Un serveur, plusieurs sites",
+        "text": "Caddy, qui tourne dans Docker sur un serveur Oracle Cloud, sert chaque site statique à partir de son propre dossier. Chaque nouvelle version est décompressée à côté de celle en ligne, puis un lien symbolique bascule vers elle. Cinq versions sont conservées."
+      },
+      {
+        "name": "Publication à la fusion",
+        "text": "Une demande de tirage (pull request) fusionnée est configurée pour publier le site au moyen de GitHub Actions. Quand Actions n’est pas disponible, un script fait la même chose depuis mon Mac : il compile d’abord le commit dans des conteneurs verrouillés."
+      },
+      {
+        "name": "L’accessibilité dans les vérifications",
+        "text": "Le flux des demandes de tirage est configuré pour lancer axe avec les règles WCAG 2.2 AA à neuf largeurs d’écran dans les deux thèmes, puis Lighthouse avec une note minimale de 95 dans chaque catégorie. Un autre script mesure le contraste des couleurs."
+      },
+      {
+        "name": "Des règles vérifiées à la compilation",
+        "text": "Une des démos vise une profession réglementée. Son texte a donc été comparé à la norme publiée sur la publicité. Les mots à éviter, comme les garanties et les comparaisons, figurent dans une liste, et un seul suffit à faire échouer la compilation."
+      },
+      {
+        "name": "Des démos présentées comme telles",
+        "text": "Le script de publication refuse une page de démo s’il y manque l’avis de démo, le mot « Demo » dans le titre ou la balise qui demande aux moteurs de recherche de l’ignorer. Il refuse aussi les formulaires qui pourraient envoyer quelque chose."
+      }
+    ],
+    "shots": {
+      "title": "Deux des démos",
+      "text": "Je les ai faites gratuitement, pour montrer ce que je sais faire. Les entreprises sont réelles, mais elles ne font pas partie de ma clientèle.",
+      "items": {
+        "beyond-the-post": [
+          "Beyond the Post",
+          "Un studio d’architecture de paysage."
+        ],
+        "ssd-entertainment": [
+          "SSD Entertainment",
+          "Portfolio de cinéaste, à Toronto."
+        ]
+      }
+    }
+  },
+  "thepmui": {
+    "what": "Suite de gestion de projet",
+    "kind": "Projet personnel",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "TypeScript",
+      "React 19",
+      "Fastify 5",
+      "MongoDB",
+      "AI SDK",
+      "Better Auth",
+      "Docker"
+    ],
+    "hint": "Appuyez sur le couteau pour en sortir les outils. Faites glisser pour le tourner.",
+    "remark": "Calendrier, tâches et projets dans une suite autohébergée, où l’agent d’IA passe par les mêmes opérations du serveur que l’interface.",
+    "problem": "Je planifiais mes études et mon travail dans Google Agenda, auquel il manquait des fonctions que je voulais. D’autres outils remplissaient l’écran de champs impossibles à masquer. Je voulais mon calendrier, mes tâches, mes projets et mes fichiers dans une seule application, sur un serveur que je gère, avec un assistant capable d’y intervenir.",
+    "did": "J’ai rédigé le cahier des charges, fixé la portée, défini le design et dirigé Claude Code à travers douze jalons, de M0 à M11 : un pour la mise en place et onze pour le logiciel. À partir de M1, chaque envoi (push) sur la branche principale produisait une image Docker et la déployait sur un serveur Ubuntu dans Oracle Cloud.",
+    "result": "En septembre 2026, les douze jalons étaient déployés, et plus de 300 tests automatisés couvrent le serveur. L’application est hors ligne pour l’instant : son serveur devait servir à autre chose, et la base de données est sauvegardée. Un tableau Kanban et la modification hors ligne ont été remis à plus tard.",
+    "parts": [
+      {
+        "name": "Un seul registre d’opérations",
+        "text": "Chaque opération est définie une seule fois, avec un schéma d’entrée, un rôle requis et une fonction de traitement. L’application Web, l’agent d’IA et les clients MCP externes partagent une même fonction de répartition, qui vérifie les permissions et consigne les changements."
+      },
+      {
+        "name": "Des limites pour l’agent",
+        "text": "Les outils intégrés de l’agent viennent d’une liste écrite d’opérations autorisées. Il peut créer, modifier et mettre à la corbeille des tâches, des événements et des projets. Il ne peut pas inviter d’utilisateurs, changer l’accès des groupes ni vider la corbeille."
+      },
+      {
+        "name": "Le bogue que les tests n’ont pas vu",
+        "text": "Le premier agent échouait à chaque conversation, parce que ses champs de date ne pouvaient pas être convertis en JSON Schema. Les tests ne faisaient qu’appeler les outils directement. Une suite ajoutée plus tard exécute la boucle complète avec des réponses de modèle écrites à la main."
+      },
+      {
+        "name": "Événements récurrents et changements d’heure",
+        "text": "Les tests ont été écrits avant le moteur. Une réunion hebdomadaire à 9 h reste à 9 h au changement d’heure, et un événement quotidien à 2 h 30 apparaît quand même le jour où 2 h 30 n’existe pas."
+      },
+      {
+        "name": "Synchronisation avec Google Agenda dans les deux sens",
+        "text": "Chaque événement garde un instantané de sa dernière synchronisation. Les modifications de champs différents sont fusionnées. Si les deux côtés changent le même champ, la modification la plus récente l’emporte et l’autre est conservée. Les tests utilisent un Google Agenda simulé."
+      },
+      {
+        "name": "Contraste vérifié à la compilation",
+        "text": "Les couleurs sont des valeurs fixes, définies séparément pour les modes clair et sombre. Un script superpose les panneaux translucides à l’arrière-plan, mesure le contraste du texte et arrête la compilation Docker si une combinaison est illisible."
+      }
+    ]
+  },
+  "thefinanceui": {
+    "what": "Tableau de bord financier privé",
+    "kind": "Projet personnel",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "Next.js 16",
+      "TypeScript",
+      "Express",
+      "MongoDB",
+      "Redis",
+      "BullMQ",
+      "Docker"
+    ],
+    "hint": "Appuyez sur le coffre-fort pour l’ouvrir. Faites glisser pour le tourner.",
+    "remark": "Un tableau de bord privé qui transforme les relevés bancaires PDF en opérations classées et les relie au relevé d’origine.",
+    "problem": "Les relevés bancaires arrivent en PDF, un compte à la fois, et chaque banque a sa propre mise en page. Je voulais voir mes habitudes de dépenses, mes placements et mes factures pour tous les comptes au même endroit.",
+    "did": "J’ai créé une interface Next.js, une API Express et un processus de traitement (worker) distinct. Le téléversement d’un relevé place une tâche dans une file d’attente Redis. Le processus lit le texte du PDF, fait classer les opérations par un modèle de langage, vérifie la réponse et l’enregistre dans MongoDB pour les graphiques. Quand il ne sait pas à quel compte appartient un relevé, il me le demande.",
+    "result": "Un relevé passe du téléversement aux graphiques sur un serveur que je gère, dans Docker, et un envoi (push) sur la branche principale compile et déploie l’application. Elle lit les PDF dont le texte est sélectionnable. Les relevés numérisés ne passent donc pas encore.",
+    "parts": [
+      {
+        "name": "Retour à la ligne du relevé",
+        "text": "Après une importation, le processus compare chaque ligne du PDF au montant, à la date et au commerçant de l’opération, lui donne une note, puis enregistre la position de la meilleure correspondance. La page de l’opération peut montrer cette bande, découpée dans le relevé."
+      },
+      {
+        "name": "Des montants en cents entiers",
+        "text": "Chaque montant est un nombre entier de cents, et la validation rejette les décimales. Quand la réponse du modèle ne respecte pas le schéma, elle lui est renvoyée une fois avec la liste des erreurs avant que la tentative compte comme un échec."
+      },
+      {
+        "name": "Compter les lignes avant de s’y fier",
+        "text": "Les longs relevés sont envoyés par groupes de pages. Quand les lignes commencent par une date et un code d’activité, le processus les compte d’abord, et il rejette un groupe qui donne un nombre différent après une nouvelle tentative."
+      },
+      {
+        "name": "La même ligne importée deux fois",
+        "text": "Chaque opération reçoit une empreinte (hash) de son compte, de sa date, de sa description, de son montant et de sa devise. Une ligne déjà importée est donc ignorée. Un compteur dans l’empreinte permet de garder deux achats identiques faits le même jour."
+      },
+      {
+        "name": "Un virement n’est pas une dépense",
+        "text": "Sans vérification, le paiement d’une carte de crédit compterait deux fois dans les dépenses. Le modèle signale les paiements et les virements entre comptes, et des règles fondées sur des motifs de texte en repèrent d’autres. Ils sont exclus des totaux, tandis que les frais et les intérêts y restent."
+      },
+      {
+        "name": "Taux de change",
+        "text": "Les taux viennent d’ExchangeRate-API et sont gardés en cache pendant 23 heures. Les totaux sont convertis en une seule devise au taux le plus récent. Un ancien achat en devise étrangère n’utilise donc pas le taux du jour où il a été fait."
+      }
+    ]
+  },
+  "course-hub": {
+    "what": "Planificateur d’études",
+    "kind": "Projet personnel",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "n8n",
+      "Ollama",
+      "Next.js 16",
+      "TypeScript",
+      "MongoDB",
+      "Docker",
+      "Cloudflare Tunnel"
+    ],
+    "hint": "Appuyez sur l’agenda pour en détacher une page. Faites glisser pour le tourner.",
+    "remark": "Un planificateur d’études qui lit mes plans de cours avec un modèle local et vérifie chaque pondération dans le texte source.",
+    "problem": "Chaque plan de cours présente ses pondérations et ses dates de remise à sa façon, et certaines dates restent provisoires. Je voulais un plan d’étude quotidien fondé sur ces faits. Un modèle local peut lire les plans de cours, mais il inventait parfois des pondérations. Il fallait donc vérifier ses réponses avant qu’elles arrivent dans mon calendrier.",
+    "did": "J’ai créé sur mon Mac des flux de travail n8n qui lisent les plans de cours avec un modèle local, vérifient chaque pondération et chaque date, et inscrivent des blocs d’étude dans Google Agenda. J’ai aussi créé deux interfaces Next.js qui tournent sur une machine virtuelle Oracle. Elles joignent le Mac par un tunnel Cloudflare, avec un jeton de service.",
+    "result": "Un plan est prévu chaque jour pour 6 h, et je peux demander une séance plus courte à tout moment. Les faits que les vérifications n’ont pas pu prouver sont réunis dans une liste, avec la citation s’il y en a une, pour que je les confirme ou les corrige. Le bilan du soir est enregistré pour que le planificateur s’en serve plus tard.",
+    "parts": [
+      {
+        "name": "Une citation pour chaque pondération",
+        "text": "Le modèle doit fournir les mots qui indiquent chaque pondération. Le code cherche cette citation dans le document et compare la pondération aux lignes qui nomment l’élément. Les faits toujours non prouvés après une deuxième lecture sont signalés."
+      },
+      {
+        "name": "Le planificateur est une fonction pure",
+        "text": "Le planificateur est une seule fonction JavaScript, sans réseau, sans horloge et sans hasard. Il travaille sur une grille de cinq minutes : les cours et les événements d’abord, puis les routines, puis l’étude et les marches. Un test vérifie que des exécutions répétées donnent le même résultat."
+      },
+      {
+        "name": "Choisir quoi étudier",
+        "text": "Les évaluations reçoivent une note selon leur pondération, le temps qui reste, la certitude de la date et ma confiance. La note baisse à chaque sélection. Un cours obtient deux blocs de suite seulement quand aucun autre n’obtient une note proche."
+      },
+      {
+        "name": "Un modèle qui tient en mémoire",
+        "text": "Avant une analyse, le flux de travail lit l’utilisation de la mémoire du Mac et calcule si le modèle local resterait sous une limite fixée. S’il n’y a pas assez de place, l’analyse attend et est relancée plus tard."
+      },
+      {
+        "name": "Mes corrections l’emportent",
+        "text": "Une pondération ou une date que je corrige est enregistrée comme valeur prioritaire. Quand les plans de cours sont relus et fusionnés, ces valeurs sont appliquées en dernier. Une nouvelle lecture ne remplace donc pas ma correction."
+      },
+      {
+        "name": "Quand le Mac est en veille",
+        "text": "L’interface étape par étape vérifie chaque réponse avec un schéma zod. Si le Mac est en veille, elle affiche la dernière bonne réponse avec son heure et suspend les modifications. Un redémarrage du conteneur efface cette copie."
+      }
+    ]
+  },
+  "crosspost": {
+    "what": "Une vidéo sur chaque plateforme",
+    "kind": "Projet personnel",
+    "year": "2026",
+    "status": "En cours",
+    "stack": [
+      "Python",
+      "Starlette",
+      "SQLite",
+      "ffmpeg",
+      "React",
+      "TypeScript",
+      "MCP"
+    ],
+    "hint": "Appuyez sur le clap pour le faire claquer. Faites glisser pour le tourner.",
+    "remark": "Un tableau de bord qui prépare une vidéo verticale pour cinq plateformes, avec une dernière étape à la main pour TikTok.",
+    "problem": "Publier une courte vidéo partout oblige à refaire le téléversement et à réécrire la légende pour chaque plateforme. Les plateformes n’acceptent pas non plus les mêmes durées, les mêmes légendes ni les mêmes modes de connexion. Crosspost doit être le seul endroit où déposer une vidéo, voir ce que chaque plateforme recevra et savoir quand quelque chose a échoué.",
+    "did": "J’ai créé un serveur Python avec un tableau de bord Web, un processus d’arrière-plan et un connecteur pour chaque plateforme. Il convertit la vidéo avec ffmpeg, adapte la légende à chaque plateforme et peut publier tout de suite ou à une heure choisie, puis recueillir les vues et les commentaires. Un serveur MCP permet à Claude de lire les résultats et de modifier les brouillons.",
+    "result": "La première version est sur mon propre serveur depuis décembre 2026. Les connecteurs pour YouTube, Instagram, Facebook, Threads et X sont écrits. TikTok exige une dernière étape à la main. Un nouveau tableau de bord en React est en construction.",
+    "parts": [
+      {
+        "name": "Un seul fichier propre",
+        "text": "Les téléphones enregistrent en HDR et à une fréquence d’images irrégulière, ce qui peut entraîner des téléversements refusés ou des couleurs délavées. ffmpeg produit un seul fichier H.264 aux couleurs normales pour toutes les plateformes. L’image d’une vidéo déjà conforme reste intacte."
+      },
+      {
+        "name": "Un plantage pendant la publication",
+        "text": "Le processus enregistre son état avant l’appel qui rend la vidéo publique. Quand une réponse se perd, il demande à la plateforme si la publication s’y trouve. S’il ne peut pas le savoir, il me demande de vérifier."
+      },
+      {
+        "name": "Des livraisons séparées",
+        "text": "Chaque plateforme a sa propre livraison, son propre état et ses propres tentatives, avec une attente plus longue après chaque échec. Quand une plateforme est en panne, les autres reçoivent quand même la vidéo."
+      },
+      {
+        "name": "TikTok à la main",
+        "text": "TikTok n’approuve pas les outils de publication qu’une personne réserve à ses propres comptes. Le tableau de bord me donne le fichier final et une légende à copier, et je publie la vidéo dans l’application."
+      },
+      {
+        "name": "Une base de données par créateur",
+        "text": "Chaque créateur a sa propre base de données SQLite et son propre dossier. Le code doit nommer la personne pour qui il travaille avant de lire ou d’écrire. Sinon, il déclenche une erreur."
+      },
+      {
+        "name": "Claude prépare, une personne envoie",
+        "text": "Claude peut demander une publication, mais seule une personne connectée peut l’envoyer. Les commentaires d’inconnus pourraient contenir des instructions. Quand Claude en lit, les modifications qu’il apporte aux brouillons doivent donc aussi être approuvées pendant une journée."
+      }
+    ]
+  },
+  "cftdc-sharepoint": {
+    "name": "SharePoint du CDIFC",
+    "lines": [
+      [
+        "SharePoint",
+        3.1,
+        81.7
+      ],
+      [
+        "du CDIFC",
+        3.1,
+        111
+      ]
+    ],
+    "title": [
+      10,
+      69.5
+    ],
+    "what": "Intranet de centre de formation",
+    "kind": "Secteur public",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "SharePoint Online",
+      "Power BI",
+      "Power Apps",
+      "Microsoft Teams",
+      "Excel"
+    ],
+    "hint": "Appuyez sur la boîte pour en sortir un document. Faites glisser pour la tourner.",
+    "remark": "Le site SharePoint Online d’une unité de la BFC Borden, modernisé avec ses services pendant mon stage coopératif.",
+    "problem": "Le Centre de développement de l’instruction des Forces canadiennes (CDIFC), à la BFC Borden, avait un site SharePoint Online à moderniser. Ses services avaient besoin de pages conçues selon leurs propres exigences, et l’accès devait respecter les normes de gestion de l’information du ministère de la Défense nationale.",
+    "did": "J’ai fait mon stage coopératif en TI de juin à août 2026. J’ai rencontré chaque service environ trois fois, créé ses pages, puis je les ai révisées avec lui avant leur mise en ligne. J’ai fait les sous-pages et les visuels de marque, configuré les autorisations au moyen de groupes et rédigé la procédure opérationnelle.",
+    "result": "Les pages des services ont été mises en ligne après ces révisions. À la fin du stage de 397,5 heures, le site avait un système d’autorisations à trois niveaux, et une procédure écrite couvrait la page de service, les dossiers de bibliothèque et les canaux Teams. J’ai créé le rapport Power BI pour le commandement de l’unité, et l’application pour le Centre de soutien à l’apprentissage.",
+    "parts": [
+      {
+        "name": "Des rencontres avec chaque service",
+        "text": "J’ai rencontré chaque service environ trois fois pour recueillir ses exigences. J’ai créé ses pages, et nous les avons révisées ensemble avant leur mise en ligne."
+      },
+      {
+        "name": "Propriétaire, membre et visiteur",
+        "text": "Les autorisations ont trois niveaux : propriétaire, membre et visiteur. Je les ai configurées au moyen de groupes, selon les normes de gestion de l’information du MDN."
+      },
+      {
+        "name": "Une procédure écrite",
+        "text": "J’ai rédigé une procédure opérationnelle normalisée pour le site. Elle couvre la page de service, les dossiers de bibliothèque et les canaux Teams."
+      },
+      {
+        "name": "Les données des salles dans un seul rapport",
+        "text": "Les données sur les salles de classe et de conférence étaient réparties dans de nombreuses feuilles Excel. Je les ai réunies dans un seul rapport Power BI pour le commandement de l’unité."
+      },
+      {
+        "name": "Application du Centre de soutien à l’apprentissage",
+        "text": "Pendant le même stage, j’ai aussi créé une application pour le Centre de soutien à l’apprentissage, avec Microsoft Power Apps."
+      },
+      {
+        "name": "De l’aide au personnel",
+        "text": "Dans le cadre du poste, j’ai aussi aidé le personnel avec la connexion par clé de sécurité, ainsi qu’avec Teams, SharePoint et Outlook."
+      }
+    ]
+  },
+  "earnings": {
+    "what": "Étude de prévision boursière",
+    "kind": "Travail de cours",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "Python",
+      "pandas",
+      "scikit-learn",
+      "SciPy",
+      "GitHub Actions",
+      "FastAPI",
+      "React"
+    ],
+    "hint": "Appuyez sur la boule de cristal pour l’interroger. Faites glisser pour la tourner.",
+    "remark": "Un projet de cours sur la capacité de données gratuites à prévoir l’ampleur des mouvements d’actions du Nasdaq-100 les jours de résultats.",
+    "problem": "Le cours d’une action bondit ou chute souvent quand une entreprise publie ses résultats trimestriels. Le prix des options montre l’ampleur du mouvement auquel le marché s’attend, mais l’historique de ces prix est vendu par des fournisseurs de données. Pour le cours COMP-4112, j’ai vérifié si des données gratuites pouvaient prévoir l’ampleur du mouvement mieux que l’historique même de l’action.",
+    "did": "J’ai mené ce projet en solo. J’ai écrit des collecteurs pour les documents déposés auprès de la SEC, le cours des actions et le prix des options, et j’ai construit un tableau de 6 957 publications de résultats de 101 entreprises. J’ai comparé la régression linéaire, les k plus proches voisins et de petits réseaux de neurones à une référence simple, la moyenne des huit derniers mouvements de l’action après ses résultats. J’ai aussi créé un tableau de bord Web pour l’essai en direct.",
+    "result": "L’historique de l’action faisait l’essentiel de la prévision. De 2024 à 2026, l’erreur moyenne du modèle linéaire était de 4,00 points de pourcentage, contre 4,10 pour la référence : 2,4 % de moins. Dans un essai pilote en direct sur 22 publications, la référence a fait mieux que mon modèle, mais aucune différence n’était significative.",
+    "parts": [
+      {
+        "name": "Une séparation par dates",
+        "text": "Les modèles ont été entraînés sur les années 2004 à 2021 et réglés sur 2022 et 2023. Les modèles retenus ont été réajustés sur toutes ces années et évalués sur 2024 à 2026, sans validation progressive (walk-forward)."
+      },
+      {
+        "name": "Vérification des fuites de données",
+        "text": "La construction du tableau s’arrête si une variable datée atteint le moment de la publication ou le dépasse. L’étiquette « technologie », tirée d’une liste de 2026, est la seule exception. L’entraînement exclut les publications dont l’effet sur le cours est survenu après la fin de la période."
+      },
+      {
+        "name": "Une mince avance",
+        "text": "Le gain avait une valeur p de 0,026, avant toute correction pour les sept modèles que j’ai comparés. Sur les années de validation, le même modèle n’était pas significativement meilleur que la référence. Le rapport mentionne les deux."
+      },
+      {
+        "name": "Des prévisions enregistrées d’avance",
+        "text": "À partir de novembre 2026, j’ai enregistré des prévisions dans GitHub avant la publication des résultats, surtout au moyen d’une tâche planifiée. L’historique en indique l’heure. Sur 36 publications, 33 avaient une prévision avant l’annonce."
+      },
+      {
+        "name": "Seize jours de fichiers vides",
+        "text": "La source des options s’est mise à refuser les requêtes, alors que ma tâche signalait une réussite et enregistrait des fichiers vides. Je l’ai remarqué après 16 jours, j’ai corrigé le problème, et la tâche échoue maintenant quand aucune donnée n’arrive."
+      },
+      {
+        "name": "Un tableau reconstruit",
+        "text": "Mon premier tableau utilisait le mauvais document pour 352 publications. Je l’ai reconstruit après avoir vu les premiers résultats de test, et le gain est passé de 2,8 % à 2,4 %. Le rapport le précise."
+      }
+    ]
+  },
+  "watch-music": {
+    "what": "Lecteur de musique Wear OS",
+    "kind": "Projet personnel",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "Kotlin",
+      "Jetpack Compose for Wear OS",
+      "Media3",
+      "MediaStore",
+      "Horologist",
+      "Python"
+    ],
+    "hint": "Appuyez sur la montre pour changer de chanson. Faites glisser pour la tourner.",
+    "remark": "Un lecteur de musique Wear OS qui fonctionne sur la montre seule et ne demande aucune permission d’accès à Internet.",
+    "problem": "Je voulais un lecteur de musique qui fonctionne sur la montre seule et qui lit les fichiers qui s’y trouvent déjà. La Galaxy Watch8 de 44 mm a un écran rond de 480 pixels de diamètre. Les commandes, le volume, les favoris, les listes de lecture et les balados doivent donc tenir dans très peu d’espace.",
+    "did": "J’ai créé l’application en Kotlin avec Jetpack Compose for Wear OS, et utilisé Media3 pour la lecture en arrière-plan. Elle a trois pages : les favoris, le lecteur et la bibliothèque. J’ai aussi écrit un script Python qui prépare la musique et les balados sur mon Mac et les copie sur la montre.",
+    "result": "L’application fonctionne sur une Galaxy Watch8, où je l’ai testée. Elle garde les favoris et les listes de lecture sur la montre et se rouvre à la dernière chanson après un redémarrage. Des tests unitaires couvrent les favoris, les règles des listes de lecture et les fichiers endommagés. Le code est public, et l’application s’installe à partir d’un ordinateur avec adb.",
+    "parts": [
+      {
+        "name": "Une bibliothèque, deux sources",
+        "text": "Les chansons viennent du MediaStore partagé d’Android, qui exige une permission audio, et du dossier de l’application, qui n’en exige aucune. Un observateur de contenu analyse de nouveau la bibliothèque quand les fichiers partagés changent."
+      },
+      {
+        "name": "La couleur de la pochette",
+        "text": "La pochette de l’album est floutée derrière le lecteur, et la bibliothèque Palette d’Android en tire une couleur d’accent. Le code ajuste ensuite la saturation et la luminosité pour que l’accent reste lisible sur un fond sombre."
+      },
+      {
+        "name": "Des gestes le long des bords",
+        "text": "Un glissement vertical le long du bord gauche change le volume, et le long du bord droit, la luminosité de l’application. Les glissements qui commencent au milieu sont ignorés. Un double toucher lance la lecture ou la met en pause."
+      },
+      {
+        "name": "Les balados reprennent",
+        "text": "La position dans un épisode est enregistrée toutes les dix secondes pendant la lecture et quand je passe à autre chose. Les positions dans les 15 premières ou les 30 dernières secondes sont effacées. Un épisode terminé recommence donc du début."
+      },
+      {
+        "name": "L’état dans de petits fichiers",
+        "text": "Les favoris, les listes de lecture et les positions des balados sont des fichiers JSON. Chaque enregistrement écrit un fichier temporaire, puis le renomme, et un mutex garde les enregistrements dans l’ordre. Un fichier illisible est chargé comme s’il était vide."
+      },
+      {
+        "name": "Copier les fichiers sur la montre",
+        "text": "Le script Python convertit les balados en AAC mono, laisse l’audio de la musique intact et calcule ce qui tient dans l’espace libre. Si la montre perd le Wi-Fi pendant une copie, il se reconnecte et réessaie."
+      }
+    ]
+  },
+  "lawn-guy": {
+    "what": "Site d’entretien de pelouse",
+    "kind": "Entreprise",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "Next.js 15",
+      "TypeScript",
+      "Express 5",
+      "MongoDB",
+      "Tailwind CSS 4",
+      "WebGL2",
+      "Docker"
+    ],
+    "hint": "Appuyez sur la pelouse pour la tondre. Faites glisser pour la tourner.",
+    "remark": "Le site de mon entreprise d’entretien de pelouse, avec une visite de terrain WebGL faite d’images et de cartes de profondeur Blender.",
+    "problem": "The Lawn Guy Bradford est ma propre entreprise d’entretien de pelouse à Bradford, en Ontario. J’en étais donc à la fois propriétaire et responsable du développement. Le site devait expliquer chaque service, recevoir les demandes de soumission et affirmer seulement ce que je pouvais prouver. Je voulais aussi pouvoir changer le contenu sans nouveau déploiement.",
+    "did": "J’ai créé un monodépôt avec un site Next.js, une API Express devant MongoDB et des schémas Zod communs aux deux. En décembre 2026, j’ai refait le site autour d’une visite de terrain qui avance au défilement, ajouté le français et mis en place l’hébergement Docker sur un serveur que je gère. Quelqu’un d’autre a fait le logo et les images de la marque.",
+    "result": "Le site est en ligne à lawnguybradford.ca, en français et en anglais. Une fusion dans la branche principale lance la vérification des types et les tests, puis publie la nouvelle version. Les demandes de soumission du formulaire et du clavardage sont enregistrées et affichées dans le panneau d’administration. Les images de terrain sont générées, et présentées comme des exemples.",
+    "parts": [
+      {
+        "name": "Des images avec une vraie profondeur",
+        "text": "Blender calcule une carte de profondeur pour chaque arrêt de la visite. Un nuanceur (shader) WebGL2 pousse une grille de points jusqu’à ces profondeurs. Une image plate change ainsi de perspective quand la caméra bouge."
+      },
+      {
+        "name": "La tonte dans le nuanceur",
+        "text": "Le nuanceur mélange une image avant et une image après selon la position sur le terrain, mesurée en mètres. La coupe suit le sol pendant le défilement, ou quand la souris passe sur la pelouse avant."
+      },
+      {
+        "name": "Des images fixes comme solution de rechange",
+        "text": "Un petit script choisit des images fixes pour les visiteurs qui demandent moins de mouvement ou de données, et pour les navigateurs qui ne peuvent pas afficher la scène. Si l’affichage ralentit, la scène réduit sa résolution."
+      },
+      {
+        "name": "Les modifications survivent au déploiement",
+        "text": "Chaque déploiement copie le fichier de contenu dans MongoDB, mais garde tous les éléments modifiés dans le panneau d’administration. Si l’API est en panne, les pages utilisent la dernière bonne réponse ou le fichier."
+      },
+      {
+        "name": "Des tests qui lisent les pages",
+        "text": "Les tests produisent chaque page publique dans les deux langues, une fois à une date de janvier et une fois à une date de juillet. Ils cherchent les liens internes brisés, les images manquantes et les affirmations qui figurent sur une liste d’interdictions."
+      },
+      {
+        "name": "Les demandes sont enregistrées d’abord",
+        "text": "Une demande de soumission valide est écrite dans la base de données avant l’envoi de la moindre alerte. Les courriels et un webhook, s’ils sont configurés, partent en arrière-plan. La personne qui visite le site ne les attend donc jamais."
+      }
+    ],
+    "shots": {
+      "title": "Le site",
+      "text": null,
+      "items": {
+        "lawn-guy": [
+          "lawnguybradford.ca",
+          "La visite commence à la pelouse avant."
+        ]
+      }
+    }
+  },
+  "theosui": {
+    "what": "Assistant d’IA pour ordinateur",
+    "kind": "Projet personnel",
+    "year": "2026",
+    "status": "En cours",
+    "stack": [
+      "Electron",
+      "React",
+      "TypeScript",
+      "Express 5",
+      "MongoDB",
+      "MCP"
+    ],
+    "hint": "Appuyez sur le micro pour le réveiller. Faites glisser pour le tourner.",
+    "remark": "Un assistant pour ordinateur qui lit mon calendrier, mes courriels et mes tâches, et me consulte avant tout envoi ou toute suppression.",
+    "problem": "Mon calendrier, mes courriels et mes tâches sont dans des applications séparées. Je voulais une seule fenêtre sur mon ordinateur pour poser des questions à leur sujet ou demander une action. L’assistant devait aussi retenir des faits d’une conversation à l’autre et me consulter avant de changer quoi que ce soit.",
+    "did": "J’ai étudié des assistants semblables et noté les premières décisions de conception avant de construire. L’application est une enveloppe Electron avec une interface React, un serveur Express et MongoDB, le tout en TypeScript. Le modèle peut appeler des outils pendant au plus six tours par question, et sa réponse s’affiche à mesure qu’elle s’écrit.",
+    "result": "Le clavardage avec approbations, la lecture de Google Agenda, de Gmail et de Google Tasks ainsi qu’un résumé du matin fonctionnent dans des essais réels. La recherche par mots-clés dans le texte enregistré réussit ses propres tests. L’enregistrement dans MongoDB doit encore être essayé en conditions réelles. La voix, les alertes d’événements, les widgets déplaçables et un programme d’installation sont prévus.",
+    "parts": [
+      {
+        "name": "Un serveur dans l’application",
+        "text": "Le serveur Express tourne dans le processus principal d’Electron et n’écoute que sur la machine locale. L’interface lui parle par HTTP et par un flux d’événements. La clé API du modèle reste hors de la fenêtre."
+      },
+      {
+        "name": "Une approbation avant les changements",
+        "text": "Chaque outil entre dans une catégorie : lecture, écriture ou danger. Les outils Google sont triés par nom, et un nom inconnu compte comme une écriture. Les lectures s’exécutent tout de suite. Par défaut, les autres attendent ma réponse."
+      },
+      {
+        "name": "Google Workspace par MCP",
+        "text": "L’application cherche un serveur MCP Google Workspace déjà lancé, peut en démarrer un elle-même et met ses outils à la disposition du modèle. Le serveur est un paquet existant, workspace-mcp. J’ai écrit la partie client."
+      },
+      {
+        "name": "Deux recherches, un classement",
+        "text": "La recherche par mots-clés (BM25) n’a besoin d’aucun modèle. Quand un modèle de plongement (embedding) est disponible, une recherche vectorielle s’exécute aussi, et les deux listes de résultats sont fusionnées selon le rang. L’index est en mémoire et enregistré dans MongoDB."
+      },
+      {
+        "name": "Le texte retrouvé n’est qu’une donnée",
+        "text": "Les passages ajoutés à une question sont numérotés pour que le modèle puisse les citer, et encadrés par une règle qui lui dit d’ignorer les instructions qu’ils contiennent. Une ligne dans une note enregistrée ne devrait jamais agir comme une commande."
+      },
+      {
+        "name": "Des résumés en lecture seule",
+        "text": "À une heure fixée, la même boucle d’agent s’exécute sans utilisateur et rédige un court résumé de la journée. Dans ce mode, toute demande de modification est refusée. Elle peut donc seulement lire."
+      }
+    ]
+  },
+  "agentui": {
+    "what": "Client pour les agents Claude",
+    "kind": "Projet personnel",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "TypeScript",
+      "Electron",
+      "React 19",
+      "Express 5",
+      "MongoDB",
+      "Claude Agent SDK"
+    ],
+    "hint": "Appuyez sur l’écran pour envoyer un message. Faites glisser pour le tourner.",
+    "remark": "Un client pour les agents Claude, sur le bureau et dans le navigateur, avec un même serveur local et les mêmes conversations.",
+    "problem": "Le Claude Agent SDK est une bibliothèque. Il n’a ni fenêtre ni écran pour les conversations passées ou leur coût. AgentUI ajoute tout cela sur une seule machine et garde l’historique dans une base de données locale. Il offre presque les mêmes fonctions dans une fenêtre de bureau et dans un onglet de navigateur, avec une seule copie du code de l’agent.",
+    "did": "J’ai écrit un serveur Express autour du Claude Agent SDK, avec MongoDB derrière, et deux clients React qui lui parlent : une application Electron et une application Web Vite. Le serveur exécute l’agent, enregistre les messages et transmet chaque étape en continu. Les clients couvrent le clavardage, les outils, les compétences (skills), les sous-agents, la mémoire, les journaux et les dépenses.",
+    "result": "Le code est public et s’exécute à partir des sources sur une seule machine, pour un seul utilisateur, avec MongoDB à côté. Des scripts de compilation existent pour Windows, macOS et Linux. Le serveur a des tests pour les règles des outils, le calcul de l’utilisation et la lecture de dépôts GitHub.",
+    "parts": [
+      {
+        "name": "Un serveur, deux clients",
+        "text": "L’application Electron et l’application Web appellent les mêmes routes Express et lisent les mêmes données dans MongoDB. Un programme en ligne de commande utilise le même code d’agent et affiche les événements dans le terminal."
+      },
+      {
+        "name": "Diffusion en continu par requête POST",
+        "text": "L’envoi d’un message et la diffusion de la réponse se font dans une seule requête POST. L’EventSource du navigateur ne fait que des GET. Les clients lisent donc le corps de la réponse et séparent eux-mêmes les événements envoyés par le serveur."
+      },
+      {
+        "name": "Des clés chiffrées par le système",
+        "text": "L’application de bureau fait chiffrer la clé Claude par le système d’exploitation, au moyen de safeStorage d’Electron. Seule une version empaquetée transmet cette clé au serveur. Exécuté à partir des sources, le serveur la lit dans son environnement."
+      },
+      {
+        "name": "Le serveur comme processus enfant",
+        "text": "L’application empaquetée est configurée pour lancer Express comme processus enfant sur un port libre. Le serveur lui communique ensuite ce port, qui est inscrit dans la politique de sécurité du contenu."
+      },
+      {
+        "name": "Un agent qui ne fait que déléguer",
+        "text": "L’agent principal reçoit un seul outil, qui lance des sous-agents. Le serveur les choisit ou les crée d’après les mots de la demande. Ils reçoivent seulement les outils activés dans les paramètres et ne peuvent pas lancer d’autres sous-agents."
+      },
+      {
+        "name": "Compter chaque tour une seule fois",
+        "text": "Les messages diffusés en continu peuvent répéter les mêmes nombres de jetons. Les additionner reviendrait à compter en double. J’enregistre le total final de chaque tour une seule fois, sur sa dernière réponse visible."
+      }
+    ]
+  },
+  "stem-marketplace": {
+    "what": "Marché de matériel de cours",
+    "kind": "Projet d’équipe",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "Tailwind CSS 4",
+      "Deno",
+      "MongoDB",
+      "Vitest",
+      "GitHub Actions"
+    ],
+    "hint": "Appuyez sur les livres pour les déployer en éventail. Faites glisser pour les tourner.",
+    "remark": "Un marché de matériel de cours entre étudiants de Lakehead, créé par une équipe de cinq pour un cours de génie logiciel.",
+    "problem": "À la fin d’un cours, il reste des manuels, du matériel de laboratoire et des calculatrices qui peuvent servir à quelqu’un l’année suivante. Le STEM Centre Marketplace doit permettre de les transmettre. L’inscription exige une adresse courriel d’un établissement enregistré, et Lakehead est le premier. C’est notre projet d’équipe pour COMP 3415, le cours de génie logiciel de Lakehead.",
+    "did": "J’ai surtout travaillé sur l’interface. J’en ai mis en place la base Next.js, puis j’ai écrit les écrans de connexion, de recherche, de réinitialisation du mot de passe, de signalement, de modération et de gestion des rôles. J’ai aussi ajouté les routes du serveur pour le nombre de messages non lus, les signalements, la connexion par Google et les rôles. D’autres membres de l’équipe ont créé le socle des services, les services d’annonces et de clavardage, les pages de clavardage et le formulaire d’évaluation.",
+    "result": "En décembre 2026, 16 de mes demandes de tirage (pull requests) avaient été fusionnées dans les dépôts de l’interface et du serveur. Sur les branches principales, un étudiant peut s’inscrire, publier et chercher des annonces, écrire à un vendeur et signaler du contenu. Il manquait encore les routes du serveur pour deux écrans : celui qui marque une vente, ce qui ouvre les évaluations, et celui qui modifie un profil.",
+    "parts": [
+      {
+        "name": "Une recherche faite par le serveur",
+        "text": "Ma première version filtrait les annonces après les avoir reçues. J’ai confié la recherche au service d’annonces, où un membre de l’équipe avait ajouté la correspondance avec les titres, les descriptions et les étiquettes. La page demande 100 annonces, parce que le service en envoie dix par défaut."
+      },
+      {
+        "name": "Connexion Google pour comptes scolaires",
+        "text": "Le service de comptes vérifie le jeton signé par Google, puis exige une adresse vérifiée d’un établissement enregistré. Google doit aussi indiquer que cet établissement gère le compte. Un compte Gmail personnel est donc refusé."
+      },
+      {
+        "name": "Messages non lus",
+        "text": "La barre de navigation demande le nombre de messages non lus toutes les dix secondes et saute la vérification quand l’onglet est masqué. Un nouveau message ouvre un petit avis, sauf si ce clavardage est déjà à l’écran."
+      },
+      {
+        "name": "Signalements et modération",
+        "text": "Un étudiant peut signaler une annonce ou un message de clavardage et choisir un motif. Les modérateurs voient les signalements ouverts sur un même élément comme un seul dossier. Retirer l’élément ou rejeter le dossier les ferme tous."
+      },
+      {
+        "name": "Des rôles attribués par un administrateur",
+        "text": "Un administrateur peut donner à quelqu’un le rôle d’étudiant, de modérateur ou d’administrateur à partir d’un tableau des utilisateurs. Le serveur refuse qu’on change son propre rôle. Le dernier administrateur ne peut donc pas bloquer l’accès de tout le monde."
+      },
+      {
+        "name": "Vérifications à chaque demande de tirage",
+        "text": "J’ai configuré GitHub Actions pour lancer l’analyse du code (lint) et les tests de l’interface à chaque demande de tirage. Les 52 tests Vitest utilisent des réponses simulées des services. Les 69 tests Deno du serveur ont besoin d’une base de données et ne font pas partie de cette vérification."
+      }
+    ]
+  },
+  "grocery-brand": {
+    "name": "Appli d’épicerie sans nom",
+    "lines": [
+      [
+        "Appli d’épicerie",
+        2.5,
+        74.7
+      ],
+      [
+        "sans nom",
+        2.7,
+        109.2
+      ]
+    ],
+    "title": [
+      9,
+      60.5
+    ],
+    "what": "Marque et stratégie de prix",
+    "kind": "Stratégie de marque",
+    "year": "2026",
+    "status": "En cours",
+    "stack": [
+      "Positionnement",
+      "Forfaits et prix",
+      "Plateforme de marque",
+      "Public cible",
+      "Modèle de données"
+    ],
+    "hint": "Appuyez sur l’étiquette pour obtenir un meilleur prix. Faites glisser pour la tourner.",
+    "remark": "Une application pour économiser à l’épicerie, sans nom définitif, qui a commencé par une plateforme de marque et un modèle de prix.",
+    "problem": "Les rabais des circulaires et les coupons sont éparpillés entre les magasins et les applications, et les comparer prend beaucoup de temps. L’idée était une seule application qui les rassemble, pour les ménages d’abord et les étudiants ensuite. La première étape consistait à établir à qui elle s’adressait et comment elle se financerait.",
+    "did": "En collaboration avec deux personnes, j’ai rédigé l’ébauche d’une plateforme de marque dans un document partagé : raison d’être, public, positionnement, promesse, personnalité et palette. J’ai aussi établi trois forfaits, avec un rabais étudiant sur ceux qui sont payants. J’ai ensuite mis en place un monodépôt TypeScript et ajouté les premiers modèles de données pour les magasins, les circulaires, les articles et les paniers.",
+    "result": "L’application n’est pas terminée et n’a toujours pas de nom définitif. La plateforme de marque et le modèle de prix existent à l’état d’ébauche, et le code est un squelette : les modèles de données et leurs routes d’API. Elle ne lit pas encore les circulaires et ne compare pas encore les prix.",
+    "parts": [
+      {
+        "name": "Des publics par ordre de priorité",
+        "text": "La plateforme de marque place les ménages en premier et les étudiants en deuxième, et laisse les entreprises pour plus tard. Le positionnement qui l’accompagne consiste à mettre en valeur les magasins locaux et à garder l’interface facile à utiliser."
+      },
+      {
+        "name": "Une seule promesse",
+        "text": "La promesse, à l’état d’ébauche, est de montrer le meilleur prix, peu importe qui regarde. Dans la grille de prix, payer enlève les publicités et change les limites et le moment où les rabais arrivent."
+      },
+      {
+        "name": "Trois forfaits",
+        "text": "Le forfait gratuit comprend des publicités, des rabais hebdomadaires et un petit nombre d’articles suivis. Les deux forfaits payants relèvent les limites et actualisent les rabais plus souvent, avec un rabais étudiant sur chacun."
+      },
+      {
+        "name": "Chaque prix a une source",
+        "text": "Dans le modèle de données, un article doit nommer son magasin et la circulaire d’où il vient. On peut donc retracer la source d’un prix."
+      },
+      {
+        "name": "Les forfaits sont des données",
+        "text": "Les forfaits d’abonnement sont des enregistrements de la base de données, avec un prix, une limite de paniers et au plus trois fonctions. Un forfait peut donc changer sans modification du code. Pour l’instant, rien ne fait respecter les limites."
+      }
+    ]
+  },
+  "restaurant-review": {
+    "what": "Application Web ASP.NET MVC",
+    "kind": "Travail de cours",
+    "year": "2025",
+    "status": null,
+    "stack": [
+      "ASP.NET Core MVC",
+      "C#",
+      "EF Core",
+      "SQL Server",
+      "ASP.NET Identity",
+      "MSTest"
+    ],
+    "hint": "Appuyez sur la cloche pour la soulever. Faites glisser pour la tourner.",
+    "remark": "Une application ASP.NET Core MVC de critiques de restaurants, avec un rôle d’administration et la connexion par Google, GitHub ou Discord.",
+    "problem": "C’était un travail de cours : une application Web en ASP.NET Core MVC, avec des données liées entre elles et de vrais comptes. La mienne est un catalogue de restaurants et de leurs critiques. Les visiteurs peuvent tout lire, les utilisateurs connectés peuvent y ajouter du contenu, et seul un administrateur peut retirer une entrée.",
+    "did": "J’ai créé les modèles, les contrôleurs et les vues Razor, et utilisé les migrations d’Entity Framework Core pour structurer la base de données SQL Server. J’ai ajouté des comptes ASP.NET Identity, un rôle d’administration et la connexion par Google, GitHub et Discord. J’ai aussi écrit des tests unitaires, et ceux des restaurants et des critiques sont configurés pour utiliser une base de données en mémoire.",
+    "result": "Les visiteurs parcourent les restaurants et les critiques, les utilisateurs connectés en ajoutent, et les administrateurs peuvent les supprimer. La modification n’est pas terminée : le formulaire ajoute une nouvelle entrée au lieu de changer l’ancienne. Le projet réunit des comptes, des rôles, la connexion externe et une base de données relationnelle dans une seule application.",
+    "parts": [
+      {
+        "name": "Connexion obligatoire par défaut",
+        "text": "Les contrôleurs des restaurants et des critiques exigent une connexion, et seules les deux pages d’index y échappent. La modification et la suppression vérifient le rôle Admin sur l’action elle-même, peu importe ce que la page affiche."
+      },
+      {
+        "name": "Deux affichages d’une même page",
+        "text": "Les pages des restaurants et des critiques vérifient le rôle de la personne qui les lit. Les administrateurs voient un tableau triable avec les actions de modification et de suppression, et tous les autres voient une fiche simple pour chaque entrée."
+      },
+      {
+        "name": "Trois fournisseurs de connexion externes",
+        "text": "Google, GitHub et Discord sont configurés en plus des comptes locaux. Identity et les données de l’application partagent un même contexte Entity Framework. Les comptes, les restaurants et les critiques sont donc dans la même base de données."
+      },
+      {
+        "name": "Des règles dans les modèles",
+        "text": "Les limites sont écrites comme attributs des classes de modèle, par exemple une note de 1 à 5 et un niveau de prix de 1 à 3. Les contrôleurs les vérifient avant tout enregistrement."
+      },
+      {
+        "name": "Un schéma par migrations",
+        "text": "La base de données est construite par des migrations gardées dans le dépôt, des tables Identity par défaut jusqu’aux tables des restaurants et des critiques. Leur historique montre comment le modèle a changé à mesure que l’application grandissait."
+      }
+    ]
+  },
+  "meals-app": {
+    "what": "Commande de repas avec React",
+    "kind": "Travail de cours",
+    "year": "2025",
+    "status": null,
+    "stack": [
+      "React 19",
+      "Vite",
+      "JavaScript",
+      "Context API",
+      "GitHub Pages"
+    ],
+    "hint": "Appuyez sur la boîte pour en sortir une bouchée. Faites glisser pour la tourner.",
+    "remark": "Une interface de commande de repas en React 19, créée en suivant un cours en ligne, avec panier et formulaire de commande.",
+    "problem": "J’apprenais React avec le cours Udemy « React, The Complete Guide 2025 », et ce projet a été construit en même temps. L’idée vient du cours. L’exercice porte sur l’état partagé entre les composants, les requêtes à un serveur et un formulaire qui envoie une commande.",
+    "did": "J’ai écrit les composants et les hooks React en suivant les leçons : la liste des repas, le panier, le formulaire de commande et le hook de requête. Le contenu du panier est dans un reducer derrière un contexte. J’ai ensuite réglé le chemin de base pour GitHub Pages et j’y ai publié la page compilée.",
+    "result": "L’application fonctionne avec un petit serveur Express qui fournit la liste des repas et reçoit les commandes. La copie sur GitHub Pages montre l’interface sans ses repas, parce que Pages héberge seulement des fichiers statiques.",
+    "parts": [
+      {
+        "name": "Le panier est un reducer",
+        "text": "Ajouter, retirer et vider sont des actions d’un même reducer. Ajouter un repas deux fois augmente sa quantité, et retirer le dernier enlève la ligne du panier."
+      },
+      {
+        "name": "Une valeur pour les deux boîtes de dialogue",
+        "text": "Un petit contexte contient une seule valeur de progression : panier, commande ou vide. Le panier et le formulaire de commande la lisent tous les deux. Un seul des deux peut donc être ouvert."
+      },
+      {
+        "name": "La boîte de dialogue du navigateur",
+        "text": "La fenêtre modale enveloppe l’élément dialog natif et l’affiche au moyen d’un portail React. Un effet l’ouvre quand sa prop change et la ferme au nettoyage."
+      },
+      {
+        "name": "Un seul hook pour les requêtes",
+        "text": "Le hook useHttp gère le chargement, les erreurs et les données des deux requêtes. Il va chercher les repas de lui-même, et attend d’être appelé avant d’envoyer une commande."
+      },
+      {
+        "name": "La commande avec les actions de formulaire",
+        "text": "Le formulaire utilise le hook useActionState de React 19. Il lit les champs dans les données du formulaire, les envoie avec les articles du panier et remplace les boutons par un message pendant l’envoi de la commande."
+      }
+    ]
+  }
+}

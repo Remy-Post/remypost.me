@@ -1,8 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link, useLocation } from 'react-router';
-import { projectBySlug } from '../content/site.js';
-import { face } from '../content/plates.js';
+import { face } from '../content/film.js';
+import { useCopy } from '../copy.jsx';
 import Postmark from './Postmark.jsx';
+import { Mini } from './Stamp.jsx';
 
 const Carry = createContext(null);
 export const useCarry = () => useContext(Carry);
@@ -33,6 +34,13 @@ function kept(key) {
     }
     for (const f of listeners) f();
   };
+  if (typeof window !== 'undefined') {
+    window.addEventListener('pageshow', (e) => {
+      if (!e.persisted) return; // a page kept whole by the browser: the other language may have changed it since
+      value = undefined;
+      for (const f of listeners) f();
+    });
+  }
   return [read, put, (f) => (listeners.add(f), () => listeners.delete(f))];
 }
 const [readSlug, stick, onStick] = kept('postcard');
@@ -50,19 +58,20 @@ function putBack(e) {
 }
 
 /** Today as a postmark's lines, set on the visitor's machine only. */
-export function today() {
+function today(lang) {
   const d = new Date();
-  return ['REMYPOST.ME', String(d.getDate()), d.toLocaleString('en-CA', { month: 'short' }).slice(0, 3).toUpperCase(), String(d.getFullYear())];
+  return ['REMYPOST.ME', String(d.getDate()), d.toLocaleString(`${lang}-CA`, { month: 'short' }).replace('.', '').slice(0, 4).toUpperCase(), String(d.getFullYear())];
 }
 
 /** The stamp on the card, cancelled with today's date, or `empty` in the space where it goes. */
 export function Slot({ project, empty }) {
+  const t = useCopy();
   return (
     <div className="slot" data-slot data-filled={project ? '' : undefined}>
       {project ? (
         <>
-          <img key={project.slug} src={face(project.object)} alt={`${project.name} stamp`} data-wide={project.stamp.wide || undefined} />
-          <Postmark mark={today()} />
+          <Mini key={project.slug} project={project} height="var(--slot)" alt={t.postcard.stamp(project.name)} />
+          <Postmark mark={today(t.lang)} />
         </>
       ) : (
         <span>{empty}</span>
@@ -75,7 +84,9 @@ const START = 6; // px of movement that turns a press into a tear
 const ADMIRE = 3500; // ms the corner card stays whole once a stamp is on it, before it folds down to its buttons
 
 export function CarryProvider({ children }) {
-  const stuck = useSyncExternalStore(onStick, () => projectBySlug(readSlug())?.slug ?? null, () => null);
+  const t = useCopy();
+  const bySlug = (slug) => t.projects.find((p) => p.slug === slug);
+  const stuck = useSyncExternalStore(onStick, () => bySlug(readSlug())?.slug ?? null, () => null);
   const [held, setHeld] = useState(null);
   const [near, setNear] = useState(false);
   const [fresh, setFresh] = useState(false);
@@ -89,8 +100,9 @@ export function CarryProvider({ children }) {
     const from = { x: e.clientX, y: e.clientY };
     const source = e.currentTarget;
     source.focus({ preventScroll: true });
-    new Image().src = face(project.object);
-    const paper = import('../press/paper.js'); // on its way before the stamp has moved
+    const src = face(project.object, t.lang);
+    new Image().src = src;
+    const paper = import('../motion/paper.js'); // on its way before the stamp has moved
     paper.catch(() => {}); // said below, if it is needed at all
     let flight = null;
     let over = false;
@@ -104,7 +116,8 @@ export function CarryProvider({ children }) {
             fly({
               layer: layer.current,
               source,
-              src: face(project.object),
+              src,
+              across: project.wide ? 40 : 20,
               from,
               wanted: () => !over,
               onStart: () => setHeld(project.slug),
@@ -138,10 +151,10 @@ export function CarryProvider({ children }) {
     window.addEventListener('pointerup', up);
     window.addEventListener('pointercancel', cancel);
     window.addEventListener('keydown', escape);
-  }, []);
+  }, [t]);
 
   const value = useMemo(() => ({ held, stuck, grab, stick, putBack }), [held, stuck, grab]);
-  const project = stuck && projectBySlug(stuck);
+  const project = stuck && bySlug(stuck);
 
   useEffect(() => {
     if (!fresh) return;
@@ -154,9 +167,9 @@ export function CarryProvider({ children }) {
   const before = useRef(stuck);
   useEffect(() => {
     if (before.current === stuck) return;
-    setNews(stuck ? `${projectBySlug(stuck).name} is on your postcard.` : `${projectBySlug(before.current).name} is back on the sheet.`);
+    setNews(stuck ? t.postcard.on(bySlug(stuck).name) : t.postcard.back(bySlug(before.current).name));
     before.current = stuck;
-  }, [stuck]);
+  }, [stuck, t]);
 
   // The small card in the corner steps aside while the real one is on screen.
   const [away, setAway] = useState(false);
@@ -172,17 +185,17 @@ export function CarryProvider({ children }) {
   return (
     <Carry value={value}>
       {children}
-      <aside className="tray" data-open={open ? '' : undefined} data-folded={!held && !fresh ? '' : undefined} data-near={near || undefined} inert={!open || undefined} aria-label="Your postcard">
+      <aside className="tray" data-open={open ? '' : undefined} data-folded={!held && !fresh ? '' : undefined} data-near={near || undefined} inert={!open || undefined} aria-label={t.postcard.yours}>
         <div className="tray__card">
-          <Slot project={held ? null : project} empty="Drop it here" />
+          <Slot project={held ? null : project} empty={t.postcard.drop} />
         </div>
         {project && !held && (
           <div className="tray__actions">
-            <Link className="button" to={{ pathname: '/', hash: '#write' }}>
-              Write the postcard
+            <Link className="button" to={pathname === '/' ? '#write' : '/contact'}>
+              {t.postcard.write}
             </Link>
             <button type="button" className="quiet" onClick={putBack}>
-              Put it back
+              {t.postcard.putBack}
             </button>
           </div>
         )}

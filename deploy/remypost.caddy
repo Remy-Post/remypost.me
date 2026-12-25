@@ -1,8 +1,6 @@
 # BEGIN remypost — managed by remypost.me/deploy/vm-setup.sh
 # remypost.me — static build published by GitHub Actions via ~/bin/publish-remypost
-(remypost) {
-	root * /srv/sites/remypost/current
-	encode zstd gzip
+(remypost_headers) {
 	header {
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options "nosniff"
@@ -11,30 +9,40 @@
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
 		-Server
 	}
+}
+
+(remypost) {
+	root * /srv/sites/remypost/current
+	encode zstd gzip
+	import remypost_headers
 	# Apps live on their own subdomains; old links to the path land on the app, query kept.
 	@tokens path /tokens /tokens/*
-	redir @tokens https://tokens.remypost.me/{?query} permanent
+	redir @tokens https://tokens.personal.remypost.me/{?query} permanent
 	@assets path /assets/*
 	header @assets Cache-Control "public, max-age=31536000, immutable"
 	@pages not path /assets/*
 	header @pages Cache-Control "no-cache"
 	# Addresses of earlier versions of the site.
-	redir /work /#projects
-	redir /resume /#record
-	redir /history /#record
+	redir /history /experience
 	redir /brand /
 	redir /identity /
 	redir /writing /
 	redir /writing/* /
-	@slash path_regexp slash ^/(work/[^/]+)/$
+	redir /og.jpg /og/home.jpg permanent
+	# (Never a second slash at the front: //example.com/ would lead off the site.)
+	@slash path_regexp slash ^/([^/\\].*)/$
 	redir @slash /{re.slash.1} permanent
-	# Each page is a file of its own (/work/agentui is /work/agentui.html). Anything else is a 404, a missing script too:
+	# Each page is a file of its own (/work/agentui is /work/agentui.html, /fr/work is /fr/work.html). Anything else is a 404, a missing script too:
 	# answered with a page instead, it would be kept by browsers for a year.
 	try_files {path} {path}.html
 	file_server
 	handle_errors {
+		import remypost_headers
 		header Cache-Control "no-cache"
-		rewrite * /404.html
+		@french path /fr /fr/*
+		rewrite @french /fr/404.html
+		@others not path /fr /fr/*
+		rewrite @others /404.html
 		file_server
 	}
 }

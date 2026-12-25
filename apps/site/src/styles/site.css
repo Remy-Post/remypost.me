@@ -3,15 +3,30 @@
  * always meet, and everything printed on them is sized in it.
  */
 :root {
-  --ink: #1a1446; /* the lettering, and what shows through the holes */
-  --paper: #fdfdfb;
-  --post: #f0553a;
-  --sky: #cfe6f5;
+  color-scheme: light dark; /* the system's, until data-theme says otherwise (index.html) */
+  --ink: light-dark(#1a1446, #f3efff); /* the lettering */
+  --desk: light-dark(#1a1446, #06040f); /* what shows through the holes */
+  --paper: light-dark(#fdfdfb, #1a1439);
+  --post: light-dark(#f0553a, #7a2412);
+  /* A page is printed on one colour, and at night on a deep one. */
+  --sky: light-dark(#cfe6f5, #12294a);
+  --mint: light-dark(#c9ecd9, #0f3427);
+  --lilac: light-dark(#dccff8, #2b1d59);
+  --lemon: light-dark(#f7e58a, #0d383f);
+  --pink: light-dark(#f8c3d2, #481a34);
+  --peach: light-dark(#f9d3bb, #4d1e1b);
+  --yolk: light-dark(#f4b61f, #421749);
   --display: 'Anybody Variable', 'Arial Black', sans-serif;
   --text: 'Radio Canada Variable', 'Helvetica Neue', Arial, sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --edge: clamp(1.25rem, 4vw, 4rem);
+  interpolate-size: allow-keywords;
+}
+[data-theme='light'] {
   color-scheme: light;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
 }
 *,
 *::before,
@@ -19,8 +34,8 @@
   box-sizing: border-box;
 }
 html {
-  background: var(--ink);
-  scroll-padding-top: 1rem;
+  background: var(--desk);
+  scroll-padding-top: 5rem; /* clear of the pill */
   -webkit-text-size-adjust: 100%;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -121,7 +136,7 @@ h3 {
   transition: background-color 0.15s;
 }
 .button:hover {
-  background: #3a2f8f;
+  background: light-dark(#3a2f8f, #cfc4ff);
 }
 .quiet {
   padding: 0.5em 0;
@@ -146,6 +161,7 @@ h3 {
 /* ── the sheet ─────────────────────────────────────────────────────────────────────────────────────────────────── */
 
 main {
+  background: var(--paper);
   --cols: 4;
   --m: 2; /* the least margin of blank paper round the stamps, in perforations */
   /* Whole pixels, so every hole lands the same way; on a tall monitor the first two rows fill the window. */
@@ -153,11 +169,16 @@ main {
   --grid: 1px;
   --wide: calc(var(--p) * 75.8); /* from the left edge of a stamp's lettering to the right edge: everything below keeps to it */
 }
+.perf,
+.selvage,
 .sheet {
   --r: calc(var(--p) * 0.29);
   --hole: #0000 calc(var(--r) - 0.4px), #000 calc(var(--r) + 0.4px);
+}
+.sheet {
+  background: var(--desk);
   --side: min(50cqw - var(--p) * var(--cols) * 10, var(--p) * var(--m) + 42px); /* paper takes up what the rounding left over */
-  --head: calc(round(up, max(3.25rem, var(--p) * 3), 1px));
+  --head: calc(round(up, max(4rem, var(--p) * 3), 1px)); /* the pill rests on it */
   position: relative;
   display: grid;
   grid-template-columns: repeat(var(--cols), calc(var(--p) * 20));
@@ -181,6 +202,7 @@ main {
 /* The selvage: the blank paper round the outside, with the other half of each hole. */
 .selvage {
   grid-column: 1 / -1;
+  height: var(--head);
   background: var(--paper);
   mask: radial-gradient(circle at 50% 100%, var(--hole)) 0 0 / var(--p) 100%;
 }
@@ -208,30 +230,15 @@ main {
   --holes: 0%;
   left: calc(50% + var(--p) * var(--cols) * 10);
 }
-.selvage nav {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: clamp(0.9rem, 2.4vw, 2rem);
-  height: var(--head);
-  padding-inline: var(--p);
-  font-size: clamp(1rem, calc(var(--p) * 0.8), 1.375rem);
-}
-.selvage nav a {
-  padding-block: 0.6rem;
-  white-space: nowrap;
-  text-decoration: none;
-}
-.selvage nav a:hover {
-  text-decoration: underline;
-}
-
 .title {
   grid-column: 1 / span 2;
   grid-row: 2 / span 2;
   display: flex;
   flex-direction: column;
   padding: calc(var(--p) * 2.4) calc(var(--p) * 2.7) calc(var(--p) * 2.4) calc(var(--p) * 2.1);
+}
+.title[data-low] {
+  grid-row: 2;
 }
 .lockup {
   display: block;
@@ -260,6 +267,12 @@ main {
   margin-top: 1.4em;
   font-size: clamp(1rem, calc(var(--p) * 1.05), 1.75rem);
 }
+.title__go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5em 1.5em;
+}
 .title__how {
   max-width: 34em;
   margin-top: 1.6em;
@@ -281,6 +294,7 @@ main {
   display: contents;
 }
 .stamp {
+  --lift: max(0px, 1.875rem - var(--p) * 2.1); /* room for two lines under the object where the stamp is small and the text is not */
   position: relative;
   min-height: calc(var(--p) * 25);
 }
@@ -354,7 +368,8 @@ main {
   place-content: center;
   justify-items: center;
   gap: 0.5rem;
-  color: var(--paper);
+  color: #fdfdfb;
+  --focus: #fdfdfb;
   text-align: center;
   text-wrap: balance;
 }
@@ -364,46 +379,241 @@ main {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+@media (max-width: 389px) {
+  .stamp__gap {
+    inset: var(--p);
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+}
 
-/* A picture: the printed still, and over it the live one once a pointer has woken it. */
-.picture,
-.picture > * {
+/* An object: the still, and over it the frames of its turn while a pointer moves it. Its shadow fades before the picture ends. */
+.picture {
+  position: absolute;
+  aspect-ratio: 1;
+}
+.picture > *,
+.stage > * {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.picture img {
-  object-fit: contain;
+.picture,
+.stage {
+  mask:
+    linear-gradient(90deg, #0000, #000 5%, #000 95%, #0000),
+    linear-gradient(#0000, #000 5%, #000 95%, #0000);
+  mask-composite: intersect;
 }
 .picture canvas {
   visibility: hidden;
 }
-.picture canvas[data-live] {
+.stamp:not([data-gone]) .picture canvas[data-live] {
   visibility: visible;
 }
 .picture:has(canvas[data-live]) img {
   visibility: hidden;
 }
-/* The sheet goes through the press once, on arrival: the colours are down already, the line work rolls on after. */
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-arrived]) .picture img {
-    animation: roll 0.9s var(--ease) both;
+
+/* A stamp as a small picture. */
+.mini {
+  display: block;
+  flex: none;
+  height: calc(var(--p) * 25);
+  aspect-ratio: 4 / 5;
+  padding: var(--p);
+}
+.mini[data-wide] {
+  aspect-ratio: 8 / 5;
+}
+.mini img {
+  width: 100%;
+  height: 100%;
+  background: var(--ground);
+}
+
+/* ── the pill ──────────────────────────────────────────────────────────────────────────────────────────────────── */
+
+.pill {
+  position: fixed;
+  z-index: 6;
+  top: max(0.625rem, env(safe-area-inset-top));
+  left: 50%;
+  translate: -50%;
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  width: max-content; /* centred by its left edge, it would otherwise have half the window at most */
+  max-width: calc(100cqw - 1.25rem);
+  padding: 0.1875rem;
+  border-radius: 1.75rem;
+  background: light-dark(#1a1446, #2c2263);
+  color: #fdfdfb;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 0.5rem 1.5rem -0.5rem rgb(6 4 15 / 0.55);
+  font-size: 1rem;
+  --focus: #fdfdfb;
+}
+.pill a,
+.pill button {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 0.85rem;
+  border: 0;
+  border-radius: 1.5rem;
+  background: none;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+.pill a:hover,
+.pill button:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+.pill :focus-visible {
+  outline-offset: -3px;
+}
+.pill a[aria-current] {
+  background: #fdfdfb;
+  color: #1a1446;
+  --focus: #f0553a;
+}
+.pill svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pill__tab svg {
+  width: 1.125rem;
+}
+.pill__tab path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.3s var(--ease);
+}
+.pill[data-open] .pill__tab path:first-child {
+  transform: translateY(5px) rotate(40deg);
+}
+.pill[data-open] .pill__tab path:last-child {
+  transform: translateY(-5px) rotate(-40deg);
+}
+.pill__tab span {
+  overflow: hidden;
+  max-width: 12rem;
+  margin-left: 0.7rem;
+  transition: max-width 0.3s var(--ease), margin 0.3s var(--ease), opacity 0.2s;
+}
+.pill[data-open] .pill__tab span {
+  max-width: 0;
+  margin: 0;
+  opacity: 0;
+}
+.pill__more {
+  display: grid;
+  grid-template: 1fr / 0fr;
+  visibility: hidden;
+  transition: grid-template 0.35s var(--ease), visibility 0.35s;
+}
+.pill[data-open] .pill__more {
+  grid-template: 1fr / 1fr;
+  visibility: visible;
+}
+.pill__in {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.pill ul,
+.pill__set {
+  display: flex;
+  align-items: center;
+}
+.pill__set {
+  margin-left: 0.4rem;
+  padding-left: 0.4rem;
+  border-left: 1px solid rgb(255 255 255 / 0.25);
+}
+.pill .pill__set > * {
+  padding-inline: 0.65rem;
+}
+.pill__theme svg {
+  width: 1.3rem;
+}
+.moon,
+[data-theme='dark'] .sun,
+[data-theme='dark'] .rays {
+  display: none;
+}
+[data-theme='dark'] .moon {
+  display: block;
+}
+@media (max-width: 899px) {
+  /* No room beside each other: it opens downward. */
+  .pill {
+    grid-auto-flow: row;
+    justify-items: center;
+    transition: width 0.3s var(--ease);
   }
-  .stamp:nth-child(3n + 2) .picture img {
-    animation-delay: 0.12s;
+  .pill[data-open] {
+    width: min(21rem, 100cqw - 1.25rem);
   }
-  .stamp:nth-child(3n) .picture img {
-    animation-delay: 0.24s;
+  .pill__more {
+    grid-template: 0fr / 1fr;
+    width: 100%;
+  }
+  .pill:not([data-open]) .pill__more {
+    width: 0; /* closed, the pill is as wide as its button */
+    min-width: 100%;
+  }
+  .pill__in {
+    flex-direction: column;
+    max-height: calc(100svh - 4.5rem); /* in a very short window it scrolls */
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .pill ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.125rem;
+    padding: 0.25rem;
+  }
+  .pill li a,
+  .pill .pill__set > * {
+    min-height: 2.875rem;
+    justify-content: center;
+  }
+  .pill__set {
+    margin: 0.25rem 0.5rem 0.25rem;
+    padding: 0.35rem 0 0;
+    border: 0;
+    border-top: 1px solid rgb(255 255 255 / 0.25);
+  }
+  .pill .pill__set > * {
+    flex: 1;
   }
 }
-@keyframes roll {
-  from {
-    clip-path: inset(0 0 100% 0);
+@media (min-width: 480px) and (max-width: 899px) and (max-height: 420px) {
+  .pill ul {
+    grid-template-columns: repeat(3, 1fr);
   }
-  to {
-    clip-path: inset(0);
-  }
+}
+html[data-theming] * {
+  view-transition-name: none !important; /* only the light changes */
+}
+html[data-theming]::view-transition-old(root),
+html[data-theming]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+@view-transition {
+  navigation: auto; /* from one language to the other */
 }
 
 /* ── the record ────────────────────────────────────────────────────────────────────────────────────────────────── */
@@ -418,6 +628,10 @@ main {
 }
 .record > h2:not(:first-child) {
   margin-top: clamp(4rem, 8vw, 7rem);
+}
+.more {
+  padding-top: 2rem;
+  font-weight: 500;
 }
 .entries {
   margin-top: clamp(2rem, 4vw, 3.5rem);
@@ -441,10 +655,17 @@ main {
 .entry__what h3 {
   margin-block: 0.25rem 0.5rem;
 }
+.when::first-letter {
+  text-transform: uppercase; /* it is written to follow a comma as well */
+}
 .when {
   font-weight: 600;
 }
-.entry__points li + li {
+.resume .when {
+  font-weight: inherit;
+}
+.entry__points li + li,
+.entry__points ul + p {
   margin-top: 0.7rem;
 }
 .postmark {
@@ -546,7 +767,7 @@ main {
 .entry--school .postmark__ring {
   width: 8.5rem;
 }
-.skills {
+.lists {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   gap: 1.75rem clamp(1.5rem, 4vw, 4rem);
@@ -560,14 +781,18 @@ dt {
 
 .write {
   padding: clamp(4rem, 9vw, 8rem) 0 clamp(3rem, 6vw, 5rem);
-  background: #f4b61f;
+  background: var(--yolk);
+}
+.write + .foot {
+  background: var(--yolk);
 }
 .write > * {
   max-width: var(--wide);
   margin-inline: auto;
 }
 .write__name {
-  font-size: calc(var(--wide) / 8.5); /* as wide as the card */
+  font-family: var(--display);
+  font-size: calc(var(--wide) / var(--fit)); /* as wide as the card */
   font-weight: 800;
   font-stretch: 105%;
   letter-spacing: -0.01em;
@@ -580,7 +805,7 @@ dt {
   margin-top: 1.25rem;
   overflow: clip;
   background: var(--paper);
-  box-shadow: 0 1px 0 rgb(26 20 70 / 0.25), 0 1.5rem 2.5rem -1.5rem rgb(80 40 0 / 0.55);
+  box-shadow: 0 1px 0 rgb(26 20 70 / 0.25), 0 1.5rem 2.5rem -1.5rem light-dark(rgb(80 40 0 / 0.55), #000);
 }
 .card > * {
   padding: clamp(1.25rem, 3vw, 2.5rem);
@@ -617,11 +842,12 @@ dt {
   align-content: space-between;
 }
 .slot {
+  --slot: 11.9rem;
   position: relative;
   justify-self: end;
   display: grid;
   place-items: center;
-  width: 9.5rem;
+  height: var(--slot);
   aspect-ratio: 4 / 5;
   border: 1.5px dashed color-mix(in srgb, var(--ink) 60%, transparent);
   text-align: center;
@@ -629,23 +855,24 @@ dt {
 }
 .slot[data-filled] {
   border-color: #0000;
+  filter: drop-shadow(0 1px 1px rgb(26 20 70 / 0.35));
 }
-.slot:has(img[data-wide]) {
-  width: 15.2rem;
+.slot:has([data-wide]) {
   aspect-ratio: 8 / 5;
 }
-.slot img {
-  width: 100%;
-  height: 100%;
+.slot .mini {
   rotate: -2deg;
-  filter: drop-shadow(0 1px 1px rgb(26 20 70 / 0.35));
 }
 .slot .postmark {
   position: absolute;
   left: -4.2rem;
   bottom: -1rem;
   width: 7rem;
-  mix-blend-mode: multiply;
+  color: #1a1446;
+}
+[data-theme='dark'] .slot .postmark {
+  color: #f3efff; /* white ink on the dark card, and dark where it crosses a light stamp */
+  mix-blend-mode: difference;
 }
 .slot .postmark__ring {
   width: 7rem;
@@ -719,38 +946,30 @@ address span {
   translate: 0 -10px;
   outline: 3px solid var(--ink);
 }
-.coil img {
-  width: auto;
-  height: var(--h);
+.coil .mini {
+  filter: drop-shadow(0 1px 1px rgb(26 20 70 / 0.3));
 }
-.links {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 3rem;
+  padding: 2.5rem max(var(--edge), (100cqw - var(--wide)) / 2) 3rem;
 }
-.links h3 {
-  font: 600 1.0625rem / 1.5 var(--text);
-  margin-top: 1.75rem;
-  padding-top: 1.75rem;
-  border-top: 2px solid;
+.case .foot {
+  padding-inline: var(--edge);
 }
-.links ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-  gap: 0.5rem 2rem;
+.foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
 }
-.links h3 + ul {
-  margin-top: 0.5rem;
-}
-.links a {
+.foot a {
   display: block;
-  padding-block: 0.5rem;
-  text-decoration: none;
+  padding-block: 0.6rem;
 }
-.links span:first-child {
-  display: block;
-  font: 750 1.375rem / 1.2 var(--display);
-}
-.links a:hover span:first-child {
-  text-decoration: underline;
+.foot a:not(:hover) {
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
 }
 
 /* ── carrying a stamp ──────────────────────────────────────────────────────────────────────────────────────────── */
@@ -777,7 +996,7 @@ address span {
   padding: 1.25rem;
   overflow: clip; /* the postmark runs off the card */
   background: var(--paper);
-  box-shadow: 0 0 0 1px rgb(26 20 70 / 0.12), 0 -0.5rem 2.5rem rgb(26 20 70 / 0.35);
+  box-shadow: 0 0 0 1px light-dark(rgb(26 20 70 / 0.12), rgb(255 255 255 / 0.28)), 0 -0.5rem 2.5rem light-dark(rgb(26 20 70 / 0.35), rgb(0 0 0 / 0.6));
   transform: translateY(105%);
   transition: transform 0.35s var(--ease);
   visibility: hidden;
@@ -786,6 +1005,9 @@ address span {
 .tray[data-open] {
   transform: none;
   visibility: visible;
+}
+body:has(.tray[data-open]) .foot {
+  padding-bottom: 9rem; /* the end of the page can be scrolled clear of the folded card */
 }
 .tray[data-near] .slot {
   border: 3px solid var(--post);
@@ -806,10 +1028,7 @@ address span {
   visibility: hidden;
 }
 .tray .slot {
-  width: 7.6rem;
-}
-.tray .slot:has(img[data-wide]) {
-  width: 12rem;
+  --slot: 9.5rem;
 }
 .tray__actions {
   display: flex;
@@ -821,34 +1040,16 @@ address span {
 
 /* ── one stamp ─────────────────────────────────────────────────────────────────────────────────────────────────── */
 
-.case {
-  display: flow-root;
-  background: var(--paper);
-  min-height: 100vh;
-}
 .case__field {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
   min-height: 100svh;
-  padding: 0 var(--edge) clamp(1.25rem, 3vw, 2.5rem);
+  padding: 4.75rem var(--edge) clamp(1.25rem, 3vw, 2.5rem);
   background: var(--ground);
   color: var(--type);
   --focus: var(--type);
   overflow: clip;
-}
-.case__nav {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 1rem;
-  padding-block: 0.9rem;
-  z-index: 2;
-}
-.case__nav a {
-  padding-block: 0.4rem;
 }
 .case__name {
   grid-column: 1 / -1;
@@ -864,92 +1065,80 @@ address span {
 .case__block {
   display: none;
 }
-/* The stage is the space left for the object; the engraving is a picture as tall as the field, in front of the title. */
+/* The object stands on the floor of the window, as large as that allows; what it lifts passes in front of its name. */
 .stage {
-  grid-row: 3;
-  grid-column: 1 / -1;
+  grid-area: 2 / 1 / 3 / -1;
+  place-self: end center;
   position: relative;
-  min-height: min(62svh, 46rem);
-  margin: calc(var(--edge) * -0.6) calc(var(--edge) * -1) calc(var(--edge) * -0.5);
-}
-.stage[data-live] {
-  visibility: hidden;
-}
-.engraving {
-  position: absolute;
-  inset-block: 0;
-  left: 50%;
-  width: min(100%, 130svh);
-  translate: -50%;
+  width: max(24rem, min(64cqw, 100svh - 0.139 * 100cqw - 3.8rem));
+  aspect-ratio: 1;
+  margin-bottom: calc(clamp(1.25rem, 3vw, 2.5rem) * -1);
   touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
-.engraving[data-live] {
+.stage[data-ready] {
   cursor: grab;
 }
-.engraving[data-over=''] {
-  cursor: pointer;
-}
-.engraving[data-live]:active {
+.stage[data-ready]:active {
   cursor: grabbing;
 }
-.engraving:focus-visible {
-  outline-color: currentColor;
+.stage:focus-visible {
+  mask: none;
   outline-offset: -8px;
 }
-.stage {
-  container-type: size;
+.stage > * {
+  visibility: hidden;
 }
-.stage img {
-  position: absolute; /* placed by stillOnStage() in content/plates.js */
-  left: 50%;
-  height: min(var(--by-height) * 100cqh, var(--by-width) * 100cqw);
-}
-.engraving canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.stage[data-shows='still'] .stage__still,
+.stage[data-shows='done'] .stage__done,
+.stage[data-shows='film'] canvas {
+  visibility: visible;
 }
 .case__remark,
 .case__hint {
-  position: relative; /* over the engraving, which has the whole window */
+  grid-row: 2;
+  align-self: end;
+  position: relative;
+  text-wrap: balance;
   pointer-events: none;
 }
 .case__remark {
-  grid-row: 4;
   grid-column: 1;
-  max-width: 26rem;
+  max-width: 19rem;
   font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
   line-height: 1.3;
   font-weight: 500;
-  text-wrap: balance;
 }
 .case__hint {
-  grid-row: 4;
   grid-column: 2;
-  align-self: end;
-  max-width: 17rem;
+  justify-self: end;
+  max-width: 14rem;
   text-align: right;
-  text-wrap: balance;
 }
 @media (min-width: 900px) {
   body:has(.tray[data-open]) .case__hint {
     margin-bottom: 5rem; /* the corner card is under it */
   }
 }
-@media (min-width: 1280px) and (min-aspect-ratio: 3 / 2) {
-  .stage {
-    grid-row: 3 / span 2; /* there is room beside the words */
-  }
-  .case__remark {
-    max-width: 19rem;
-  }
+.case__body {
+  padding-inline: var(--edge);
 }
+.facts,
 .case__story {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
-  padding: clamp(2.5rem, 5vw, 4.5rem) var(--edge) clamp(3rem, 7vw, 6rem);
+  gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
+}
+.facts {
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  border-bottom: 2px solid;
+}
+dd {
+  overflow-wrap: anywhere;
+}
+.case__story {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3rem, 7vw, 6rem);
 }
 .case__story h2 {
   font-size: 1.5rem;
@@ -961,41 +1150,321 @@ address span {
   margin-top: 0.75rem;
   font-size: 1.1875rem;
 }
-.case__facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
-  padding: clamp(1.5rem, 3vw, 2.5rem) var(--edge);
-  border-bottom: 2px solid;
+.parts,
+.shots {
+  padding-bottom: clamp(3rem, 7vw, 6rem);
 }
-.case__facts dd {
-  overflow-wrap: anywhere;
+.parts dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 2rem clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+.parts dt {
+  font: 750 1.375rem / 1.2 var(--display);
+  font-stretch: 92%;
+}
+.parts dd {
+  max-width: 34rem;
+  margin-top: 0.4rem;
+}
+.shots > p {
+  max-width: 40rem;
+  margin-top: 1rem;
+}
+.shots ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 2rem clamp(1.5rem, 3vw, 3rem);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+.shots a {
+  display: block;
+  text-decoration: none;
+}
+.shots img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.9rem;
+  outline: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+.shots strong {
+  display: block;
+  font: 750 1.375rem / 1.2 var(--display);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.case__on {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: clamp(2rem, 4vw, 3rem);
 }
 .case__next {
   display: flex;
   flex-wrap: wrap; /* a wide stamp on a phone has its name under it */
   align-items: end;
   gap: 0.75rem 1.25rem;
-  width: fit-content;
-  margin: 0 var(--edge) clamp(3rem, 6vw, 5rem);
   text-decoration: none;
 }
-.case__next img {
-  width: auto;
-  height: 9rem;
-  filter: drop-shadow(0 2px 5px rgb(26 20 70 / 0.35));
+.case__next .mini {
   transition: rotate 0.25s var(--ease);
 }
-.case__next:hover img {
+.case__next:hover .mini {
   rotate: -3deg;
 }
-.case__next strong {
+.case__next > span {
+  filter: drop-shadow(0 0 0 #0000);
+}
+.case__next strong,
+.onward strong {
   display: block;
   font: 750 1.375rem / 1.15 var(--display);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
+
+/* ── pages of words ────────────────────────────────────────────────────────────────────────────────────────────── */
+
+.page {
+  min-height: 100svh;
+  padding-top: clamp(6.5rem, 12vw, 10rem);
+  background: var(--on, var(--paper));
+}
+.page[data-ground='sky'] { --on: var(--sky); }
+.page[data-ground='mint'] { --on: var(--mint); }
+.page[data-ground='lilac'] { --on: var(--lilac); }
+.page[data-ground='lemon'] { --on: var(--lemon); }
+.page[data-ground='pink'] { --on: var(--pink); }
+.page[data-ground='peach'] { --on: var(--peach); }
+.page--flat {
+  min-height: 0;
+  padding-top: clamp(3rem, 7vw, 6rem);
+}
+.page > :not(.foot) {
+  max-width: var(--wide);
+  margin-inline: auto;
+}
+.page:not(.page--flat) > * + :not(.foot, .entries) {
+  margin-top: clamp(3.5rem, 7vw, 6.5rem);
+}
+.page__head h1,
+.resume h1 {
+  font: 800 min(clamp(2.75rem, 1rem + 7.4cqw, 9rem), calc(var(--wide) / var(--fit, 1))) / 0.95 var(--display);
+  font-stretch: 108%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.page__head p {
+  max-width: 31em;
+  margin-top: 1.25rem;
+  font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.625rem);
+  line-height: 1.4;
+}
+.page h2 + p {
+  max-width: 40rem;
+  margin-top: 1rem;
+}
+.page .entry h2 {
+  margin-block: 0.25rem 0.5rem;
+  font-size: 1.375rem;
+  line-height: 1.15;
+  font-stretch: 92%;
+  letter-spacing: 0;
+}
+.onward {
+  padding-top: 1.5rem;
+  border-top: 2px solid;
+}
+.onward a {
+  display: inline-block;
+  text-decoration: none;
+}
+.onward strong {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+}
+.prose {
+  max-width: 38rem;
+  font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+  line-height: 1.5;
+}
+.prose p + p {
+  margin-top: 1em;
+}
+.index {
+  overflow-x: auto;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+.index table {
+  width: 100%;
+  min-width: 56rem;
+  border-collapse: collapse;
+  text-align: left;
+  vertical-align: top;
+}
+.index th,
+.index td {
+  padding: 0.8rem 1.5rem 0.8rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  vertical-align: baseline;
+}
+.index thead th {
+  border-bottom: 2px solid;
+  font-weight: 600;
+}
+.index tbody th {
+  font: 750 1.1875rem / 1.25 var(--display);
+  font-stretch: 92%;
+}
+.marks {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+.marks li {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) 4rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+.marks li::after {
+  content: '';
+  height: 1.1rem;
+  width: calc(var(--mark) * 1%);
+  background: currentColor;
+}
+.marks strong {
+  font: 750 1.25rem / 1 var(--display);
+}
+.trades {
+  border-bottom: 2px solid;
+}
+.trades a {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem clamp(1.5rem, 3vw, 3rem);
+  padding-block: 1.75rem;
+  border-top: 2px solid;
+  text-decoration: none;
+}
+.trades h2 {
+  font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.6rem); /* the longest word is “Entrepreneurship”, whole on a phone */
+}
+.trades a:hover h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.12em;
+}
+.trades__proof {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  min-width: 19rem;
+}
+.trades__proof .mini {
+  transition: translate 0.25s var(--ease);
+}
+.trades a:hover .mini {
+  translate: 0 -5px;
+}
+.trades a:hover .mini + .mini {
+  transition-delay: 0.05s;
+}
+.tools {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+.tools > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem clamp(1.5rem, 3vw, 3rem);
+  padding-block: 1.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+}
+.tools dt {
+  grid-column: 1 / -1;
+}
+.tools strong {
+  display: block;
+  font: 750 1.25rem / 1.25 var(--display);
+  font-stretch: 92%;
+}
+.proof {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+.proof li {
+  display: grid;
+  grid-template-columns: 19.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
+}
+.proof h2 {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+}
+.proof p {
+  max-width: 36rem;
+  margin-top: 0.8rem;
+  font-size: 1.1875rem;
+}
+.proof .postmark__ring {
+  width: 12rem;
+}
+.contact .write {
+  min-height: calc(100svh - 7rem);
+  padding-top: clamp(5.5rem, 9vw, 8rem);
+}
+
+/* The résumé, on screen and on paper. */
+.resume article {
+  max-width: min(var(--wide), 66rem);
+}
+.resume header > p {
+  max-width: 40rem;
+  margin-top: 0.75rem;
+}
+.resume__reach {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+.resume section {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 0 2rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid;
+}
+.resume h2 {
+  grid-row: 1 / span 20;
+  font-size: 1.5rem;
+  font-stretch: 100%;
+  letter-spacing: 0;
+}
+.resume section > :not(h2) {
+  grid-column: 2;
+  max-width: none;
+  margin: 0 0 1.35rem;
+}
+.resume h3 {
+  font-size: 1.1875rem;
+}
+.resume__item ul {
+  margin-top: 0.4rem;
+  padding-left: 1.4rem;
+  list-style: disc;
+}
+.resume dl {
+  display: grid;
+  gap: 0.5rem;
+}
+
 .lost {
   display: grid;
   align-content: center;
@@ -1055,6 +1524,16 @@ address span {
     grid-column: 2;
     padding-top: 1.5rem;
   }
+  .trades a {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .trades p {
+    grid-row: 2;
+  }
+  .trades__proof {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
 }
 @media (min-width: 900px) and (max-width: 999px) {
   .title .title__how {
@@ -1072,15 +1551,8 @@ address span {
   .sheet::after {
     content: none;
   }
-  .selvage nav {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 0.75rem;
-    height: auto;
-    min-height: var(--head);
-    padding-inline: calc(var(--p) * 2.1);
-  }
-  .title {
+  .title,
+  .title[data-low] {
     grid-row: auto;
     padding-block: calc(var(--p) * 2) calc(var(--p) * 3);
   }
@@ -1094,7 +1566,10 @@ address span {
     right: calc(100% - 15rem);
   }
   .card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card .slot:has([data-wide]) {
+    --slot: min(11.9rem, (100cqw - 2 * var(--edge) - 2.5rem) / 1.6); /* a wide stamp keeps inside the card */
   }
   .card__message {
     order: 2;
@@ -1119,6 +1594,10 @@ address span {
     order: 3;
     padding: 0 1.25rem 1.5rem;
   }
+  .case__field {
+    grid-template: auto auto 1fr / minmax(0, 1fr);
+    align-content: start;
+  }
   .case__line {
     display: none;
   }
@@ -1129,21 +1608,59 @@ address span {
   .case__block {
     display: block;
   }
-  .case__hint {
-    grid-row: 5;
-    grid-column: 1;
-    margin-top: 0.75rem;
-    text-align: left;
-    max-width: none;
+  .stage {
+    grid-area: 2 / 1;
+    width: min(100cqw + 2rem, 62svh);
+    min-width: 17rem;
+    margin: 0 calc(var(--edge) * -1) 0.5rem;
   }
-  .case__story,
-  .case__facts {
+  .case__remark {
+    grid-row: 3;
+    align-self: start;
+    max-width: 30rem;
+  }
+  .case__hint {
+    grid-area: 4 / 1;
+    justify-self: start;
+    margin-top: 0.75rem;
+    max-width: none;
+    text-align: left;
+  }
+  .facts,
+  .case__story {
     grid-template-columns: 1fr;
   }
 }
+@media (max-width: 699px) {
+  .trades a,
+  .proof li {
+    grid-template-columns: 1fr;
+  }
+  .trades p,
+  .trades__proof {
+    grid-area: auto;
+    justify-content: start;
+    min-width: 0;
+  }
+  .marks li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem 1rem;
+  }
+  .marks li::after {
+    grid-column: 1 / -1;
+    height: 0.75rem;
+  }
+  .resume section {
+    grid-template-columns: 1fr;
+  }
+  .resume h2,
+  .resume section > :not(h2) {
+    grid-area: auto;
+  }
+}
 @media (max-width: 599px) {
-  .selvage nav a[href^='https'] {
-    display: none; /* GitHub and LinkedIn are under the postcard; there is room here for three */
+  .stamp:not([data-wide]) .stamp__value {
+    display: none;
   }
   /* The mark is as large as the date and place beside it. */
   .entry {
@@ -1176,31 +1693,51 @@ address span {
   }
 }
 @media (forced-colors: active) {
+  .pill a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
   .stamp__field,
   .button,
+  .pill,
   .card,
   .card__message textarea {
     border: 1px solid;
   }
+  .marks li::after,
+  .postmark__bars {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
 }
 @media print {
+  :root {
+    color-scheme: light !important;
+  }
   .skip,
+  .pill,
   .tray,
   .flight,
   .coil,
+  .foot,
+  .onward,
   .title__how,
   .case__hint,
   .card__message,
-  .engraving {
+  .resume__get {
     display: none;
   }
   .case__field {
     min-height: 0;
   }
   .stage {
-    visibility: visible !important; /* the still: a canvas would be stretched to the sheet of paper */
-    min-height: 26rem;
-    margin-block: 1rem;
+    width: 26rem;
+  }
+  .stage > * {
+    visibility: hidden !important;
+  }
+  .stage .stage__still {
+    visibility: visible !important;
   }
   .postmark * {
     animation: none !important;
@@ -1215,4 +1752,57 @@ address span {
   .card {
     break-inside: avoid;
   }
+  .page {
+    min-height: 0;
+    padding-top: 0;
+  }
+  .page > :not(.foot) {
+    max-width: none;
+  }
+  /* The résumé on two sheets of letter paper: this is the PDF. */
+  html:has(.resume) {
+    font-size: 11.5px;
+  }
+  html:lang(fr):has(.resume) {
+    font-size: 11px; /* the same facts take more words */
+  }
+  .resume h1 {
+    font-size: 3.4rem;
+  }
+  .resume header > p {
+    max-width: none;
+    margin-top: 0.4rem;
+  }
+  .resume section {
+    display: block;
+    margin-top: 0.7rem;
+    padding-top: 0.7rem;
+    border-top-width: 1px;
+  }
+  .resume h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+    break-after: avoid;
+  }
+  .resume section > :not(h2) {
+    margin-bottom: 0.7rem;
+  }
+  .resume__item {
+    break-inside: avoid;
+  }
+  .resume dl {
+    gap: 0.3rem;
+  }
+  .resume dl > div {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .resume a {
+    text-decoration: none;
+  }
+}
+@page {
+  size: letter;
+  margin: 14mm 15mm;
 }

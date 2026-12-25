@@ -8,6 +8,8 @@
     "dev": "npm run dev -w apps/site --",
     "build": "npm run build -w apps/site",
     "preview": "npm run preview -w apps/site --",
-    "plates": "node tools/plates.mjs"
+    "film": "node tools/film.mjs",
+    "faces": "node tools/faces.mjs",
+    "resume": "node tools/resume.mjs"
   }
 }

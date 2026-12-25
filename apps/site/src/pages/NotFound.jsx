@@ -1,18 +1,21 @@
 import { Link } from 'react-router';
 import Postmark from '../components/Postmark.jsx';
-import { lostTitle } from '../content/site.js';
+import { useCopy } from '../copy.jsx';
 
 /** Any address that is not a page. */
 export default function NotFound() {
+  const { titles, lost } = useCopy();
   return (
     <main id="main" tabIndex={-1} className="lost">
-      <title>{lostTitle}</title>
+      <title>{titles.lost}</title>
       <meta name="robots" content="noindex" />
-      <Postmark mark={['REMYPOST.ME', 'NO', 'SUCH', 'PAGE']} />
-      <h1 id="content" tabIndex={-1}>Return to sender</h1>
-      <p>There is no page at this address.</p>
+      <Postmark mark={lost.mark} />
+      <h1 id="content" tabIndex={-1}>
+        {lost.name}
+      </h1>
+      <p>{lost.text}</p>
       <Link className="button" to="/">
-        See the stamps
+        {lost.go}
       </Link>
     </main>
   );

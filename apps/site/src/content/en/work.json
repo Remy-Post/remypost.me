@@ -1,0 +1,690 @@
+{
+  "postscripts": {
+    "what": "Websites for small businesses",
+    "kind": "Business",
+    "year": "2026",
+    "status": "In progress",
+    "stack": [
+      "Astro",
+      "Next.js",
+      "Node.js",
+      "Caddy",
+      "Docker",
+      "GitHub Actions",
+      "Playwright"
+    ],
+    "hint": "Press the envelope to open it. Drag to turn it.",
+    "remark": "My one-person web business in Bradford, Ontario, from the brand down to the server that hosts the sites.",
+    "problem": "A small business that wants a website also needs hosting, a domain, upkeep and someone to call. PostScripts is my sole proprietorship, set up to cover that for businesses in Bradford and Simcoe County, in English or French. I run it alone, so the design, code, hosting and paperwork are all mine to do.",
+    "did": "I set the offer, chose the colours, typefaces and logo, and wrote the site and its contact service. Every site is hosted on one cloud server that I run, with scripts that publish to it. To show the kind of site I can build, I made free demos around real businesses.",
+    "result": "The business opened in December 2026. Its public site is a holding page while I finish the full one, which will launch in English and French. The first demos are online. Automation for the same businesses is planned and marked as coming soon.",
+    "parts": [
+      {
+        "name": "One server, many sites",
+        "text": "Caddy, running in Docker on an Oracle Cloud server, serves each static site from its own folder. A deploy unpacks beside the live release, then a symlink moves to it. Five releases are kept."
+      },
+      {
+        "name": "Publishing on merge",
+        "text": "A merged pull request is set up to publish the site through GitHub Actions. When Actions is unavailable, a script does the same from my Mac: it builds the commit in locked-down containers first."
+      },
+      {
+        "name": "Accessibility in the checks",
+        "text": "The pull request workflow is set up to run axe with the WCAG 2.2 AA rules at nine widths in both themes, then Lighthouse with a floor of 95 in every category. Another script measures colour contrast."
+      },
+      {
+        "name": "A rulebook in the build",
+        "text": "One demo is for a regulated profession, so its text was checked against the published advertising standard. Words to avoid, such as guarantees and comparisons, sit in a list, and any match fails the build."
+      },
+      {
+        "name": "Demos marked as demos",
+        "text": "The publish script refuses a demo page without the demo notice, the word Demo in its title or a tag asking search engines to skip it. It also refuses forms that could send something."
+      }
+    ],
+    "shots": {
+      "title": "Two of the demos",
+      "text": "I made these for free, to show what I can do. The businesses are real, but they are not clients.",
+      "items": {
+        "beyond-the-post": [
+          "Beyond the Post",
+          "A landscape architecture studio."
+        ],
+        "ssd-entertainment": [
+          "SSD Entertainment",
+          "The portfolio of a Toronto filmmaker."
+        ]
+      }
+    }
+  },
+  "thepmui": {
+    "what": "Project management suite",
+    "kind": "Personal project",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "TypeScript",
+      "React 19",
+      "Fastify 5",
+      "MongoDB",
+      "AI SDK",
+      "Better Auth",
+      "Docker"
+    ],
+    "hint": "Press the knife to open its tools. Drag to turn it.",
+    "remark": "A self-hosted calendar, task and project suite whose AI agent works through the same server operations as the interface.",
+    "problem": "I was planning school and work tasks in Google Calendar, which lacked features I wanted. Other tools filled the screen with fields I could not hide. I wanted my calendar, tasks, projects and files in one app on a server I run, with an assistant that could act on them.",
+    "did": "I wrote the brief, set the scope and the design, and directed Claude Code through twelve milestones, M0 to M11: one for the setup and eleven for the software. From M1 on, each push to the main branch built a Docker image and deployed it to an Ubuntu server on Oracle Cloud.",
+    "result": "All twelve milestones were deployed by September 2026, and more than 300 automated tests cover the server. The app is offline for now: its server was needed for something else, and the database is backed up. A Kanban board and offline editing were left for later.",
+    "parts": [
+      {
+        "name": "One registry of operations",
+        "text": "Each operation is defined once, with an input schema, a required role and a handler. The web app, the AI agent and outside MCP clients share one dispatch function, which checks permissions and records changes."
+      },
+      {
+        "name": "Limits on the agent",
+        "text": "The agent’s built-in tools come from a written allowlist of those operations. It can create, edit and trash tasks, events and projects. It cannot invite users, change group access or empty the Trash."
+      },
+      {
+        "name": "The bug the tests missed",
+        "text": "The first agent failed on every chat because its date fields could not be converted to JSON Schema. The tests only called tools directly. A later suite runs the whole loop against hand-built model responses."
+      },
+      {
+        "name": "Recurring events and clock changes",
+        "text": "The tests were written before the engine. A weekly 9:00 meeting stays at 9:00 when the clocks change, and a daily 2:30 event still appears on the day 2:30 does not exist."
+      },
+      {
+        "name": "Two-way Google Calendar sync",
+        "text": "Each event keeps a snapshot of its last sync. Edits to different fields merge. If both sides change one field, the latest wins and the other is kept. The tests use a simulated Google Calendar."
+      },
+      {
+        "name": "Contrast checked at build time",
+        "text": "The colours are fixed values, set separately for light and dark modes. A script blends the translucent panels over the background, measures text contrast, and stops the Docker build if a pairing is unreadable."
+      }
+    ]
+  },
+  "thefinanceui": {
+    "what": "Private finance dashboard",
+    "kind": "Personal project",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "Next.js 16",
+      "TypeScript",
+      "Express",
+      "MongoDB",
+      "Redis",
+      "BullMQ",
+      "Docker"
+    ],
+    "hint": "Press the safe to open it. Drag to turn it.",
+    "remark": "A private dashboard that turns bank statement PDFs into categorized transactions and links them back to the original statement.",
+    "problem": "Bank statements arrive as PDFs, one account at a time, and each bank lays them out differently. I wanted to see my spending patterns, investments and bills across all accounts in one place.",
+    "did": "I built a Next.js interface, an Express API and a separate worker. Uploading a statement puts a job in a Redis queue. The worker reads the text of the PDF, has a language model sort the transactions, checks the answer and saves it to MongoDB for the charts. When it is not sure which account a statement belongs to, it asks me.",
+    "result": "A statement goes from upload to charts on a server I manage, in Docker, and a push to the main branch builds and deploys the app. It reads PDFs with selectable text, so scans do not work yet.",
+    "parts": [
+      {
+        "name": "Back to the statement line",
+        "text": "After an import, the worker scores each PDF line against the transaction’s amount, date and merchant, then saves the position of the best match. The transaction page can show that strip, cropped from the statement."
+      },
+      {
+        "name": "Money as whole cents",
+        "text": "Every amount is a whole number of cents, and validation rejects decimals. When the model’s answer fails the schema, it goes back once with the list of errors before the attempt counts as failed."
+      },
+      {
+        "name": "Counting rows before trusting them",
+        "text": "Long statements are sent in groups of pages. Where rows start with a date and an activity code, the worker counts them first, and rejects a group that returns a different number after one retry."
+      },
+      {
+        "name": "Importing the same row twice",
+        "text": "Each transaction gets a hash of its account, date, description, amount and currency, so a row that was already imported is skipped. A counter in the hash keeps two identical purchases from the same day."
+      },
+      {
+        "name": "Transfers are not spending",
+        "text": "A credit card payment would otherwise count as spending twice. The model flags payments and transfers between accounts, and pattern rules catch others. These stay out of the totals, while fees and interest stay in."
+      },
+      {
+        "name": "Exchange rates",
+        "text": "Rates come from ExchangeRate-API and are cached for 23 hours. Totals are converted to one reporting currency at the latest rate, so an older foreign purchase does not use the rate of its own day."
+      }
+    ]
+  },
+  "course-hub": {
+    "what": "Study planner",
+    "kind": "Personal project",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "n8n",
+      "Ollama",
+      "Next.js 16",
+      "TypeScript",
+      "MongoDB",
+      "Docker",
+      "Cloudflare Tunnel"
+    ],
+    "hint": "Press the planner to tear off a page. Drag to turn it.",
+    "remark": "A study planner that reads my course outlines with a local model and checks each weight against the source text.",
+    "problem": "Every course outline sets out its weights and due dates in its own way, and some dates stay tentative. I wanted a daily study plan built from those facts. A local model can read the outlines, but it sometimes invented weights, so its output needed checking before it reached my calendar.",
+    "did": "I built n8n workflows on my Mac that read the outlines with a local model, check each weight and date, and write study blocks to Google Calendar. I also built two Next.js front ends that run on an Oracle VM. They reach the Mac through a Cloudflare tunnel, with a service token.",
+    "result": "A plan is scheduled for 6 AM every day, and I can ask for a shorter session at any time. Facts the checks could not prove are listed for me to confirm or fix, with the quote when there is one. The evening check-in is saved for the planner to use later.",
+    "parts": [
+      {
+        "name": "Every weight needs a quote",
+        "text": "The model must return the words that show each weight. Code searches the document for that quote and compares the weight with lines naming the item. Facts still unproven after a second look are flagged."
+      },
+      {
+        "name": "The planner is a pure function",
+        "text": "The planner is one JavaScript function with no network, clock or randomness. It works on a five-minute grid: classes and events first, then routines, then study and walks. A test checks that repeated runs match."
+      },
+      {
+        "name": "Choosing what to study",
+        "text": "Assessments are scored by weight, time left, how certain the date is and my confidence. The score drops with each pick. A course gets two blocks in a row only when no other scores close."
+      },
+      {
+        "name": "A model that fits in memory",
+        "text": "Before a scan, the workflow reads the Mac’s memory use and works out if the local model would stay under a set limit. If it does not fit, the scan waits and is retried later."
+      },
+      {
+        "name": "My corrections win",
+        "text": "A weight or date I fix is stored as an override. When the outlines are read again and merged, overrides are applied last, so a new reading does not replace my correction."
+      },
+      {
+        "name": "When the Mac is asleep",
+        "text": "The step-by-step front end checks every response against a zod schema. If the Mac is asleep, it shows the last good answer with its time and pauses changes. A container restart loses that copy."
+      }
+    ]
+  },
+  "crosspost": {
+    "what": "One video, every platform",
+    "kind": "Personal project",
+    "year": "2026",
+    "status": "In progress",
+    "stack": [
+      "Python",
+      "Starlette",
+      "SQLite",
+      "ffmpeg",
+      "React",
+      "TypeScript",
+      "MCP"
+    ],
+    "hint": "Press the clapperboard to clap it. Drag to turn it.",
+    "remark": "A dashboard that gets one vertical video ready for five platforms, with TikTok finished by hand.",
+    "problem": "Posting one short video everywhere means repeating the upload and rewriting the caption for each platform. The platforms also differ in the lengths, captions and logins they accept. Crosspost is meant to be one place to drop a video, see what each platform will get, and find out when something failed.",
+    "did": "I built a Python server with a web dashboard, a background worker and a connector for each platform. It converts the video with ffmpeg, fits the caption to each platform and can publish at once or at a set time, then collect views and comments. An MCP server lets Claude read the results and edit drafts.",
+    "result": "The first version has been on my own server since December 2026. Connectors for YouTube, Instagram, Facebook, Threads and X are written. TikTok needs a last step by hand. A new dashboard in React is being built.",
+    "parts": [
+      {
+        "name": "One clean file",
+        "text": "Phones record HDR and uneven frame rates, which can mean rejected uploads or washed-out colour. ffmpeg makes one H.264 file with normal colours for every platform. A video that already fits keeps its picture."
+      },
+      {
+        "name": "A crash while publishing",
+        "text": "The worker saves its state before the call that makes a post public. After a lost answer it asks the platform if the post is there. If it cannot tell, it asks me to check."
+      },
+      {
+        "name": "Separate deliveries",
+        "text": "Each platform has its own delivery, status and retries, with longer waits after each failed try. When one platform is down, the others still get the video."
+      },
+      {
+        "name": "TikTok by hand",
+        "text": "TikTok does not approve posting tools made for a person’s own accounts. The dashboard gives me the finished file and a caption to copy, and I post it in the app."
+      },
+      {
+        "name": "One database per creator",
+        "text": "Every creator gets a separate SQLite database and folder. Code has to name whose work it is doing before it reads or writes, and it raises an error otherwise."
+      },
+      {
+        "name": "Claude prepares, a person sends",
+        "text": "Claude can ask to publish, but only a signed-in person can send. Strangers’ comments could contain instructions, so for a day after Claude reads them, its edits to drafts need approval too."
+      }
+    ]
+  },
+  "cftdc-sharepoint": {
+    "what": "Intranet for a training centre",
+    "kind": "Public sector",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "SharePoint Online",
+      "Power BI",
+      "Power Apps",
+      "Microsoft Teams",
+      "Excel"
+    ],
+    "hint": "Press the box to pull out a document. Drag to turn it.",
+    "remark": "A unit’s SharePoint Online site at CFB Borden, modernized with its departments during my co-op term.",
+    "problem": "The Canadian Forces Training Development Centre at CFB Borden had a SharePoint Online site to modernize. Its departments needed pages built around their own requirements, and access had to follow the information management standards of the Department of National Defence.",
+    "did": "I was the IT co-op student from June to August 2026. I met each department about three times, built its pages, and reviewed them with the department before they went live. I made the sub-pages and brand visuals, set up permissions with groups, and wrote the operating procedure.",
+    "result": "The department pages went live after those reviews. By the end of the 397.5-hour term the site had a three-level permission system, and a written procedure covered the department page, library folders and Teams channels. I built the Power BI report for the commanding officer, and the app for the Learning Support Centre.",
+    "parts": [
+      {
+        "name": "Meetings with each department",
+        "text": "I met each department about three times to gather requirements. I built its pages, and we reviewed them together before they went live."
+      },
+      {
+        "name": "Owner, member and visitor",
+        "text": "Permissions have three levels: owner, member and visitor. I set them up with groups, following DND information management standards."
+      },
+      {
+        "name": "A written procedure",
+        "text": "I wrote a standard operating procedure for the site. It covers the department page, the library folders and the Teams channels."
+      },
+      {
+        "name": "Room data in one report",
+        "text": "Classroom and conference-room data was spread over many Excel sheets. I combined it in one Power BI report for the commanding officer."
+      },
+      {
+        "name": "Learning Support Centre app",
+        "text": "During the same term I also built an app for the Learning Support Centre, using Microsoft Power Apps."
+      },
+      {
+        "name": "Help for staff",
+        "text": "As part of the job I also helped staff with security key sign-in, and with Teams, SharePoint and Outlook."
+      }
+    ]
+  },
+  "earnings": {
+    "what": "Earnings-day prediction study",
+    "kind": "Coursework",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "Python",
+      "pandas",
+      "scikit-learn",
+      "SciPy",
+      "GitHub Actions",
+      "FastAPI",
+      "React"
+    ],
+    "hint": "Press the crystal ball to ask it. Drag to turn it.",
+    "remark": "A course project testing how well free data predicts the size of earnings-day moves in Nasdaq-100 stocks.",
+    "problem": "A share price often jumps or drops when a company reports its quarterly earnings. Option prices show how big a move the market expects, but past option prices are sold by data vendors. For COMP-4112 I tested if free data could predict the size of the move better than the stock’s own history.",
+    "did": "I worked alone. I wrote collectors for SEC filings, share prices and option prices, and built a table of 6,957 earnings events from 101 companies. I compared linear regression, k-nearest neighbours and small neural networks with a simple baseline, the average of a stock’s last eight earnings moves. I also built a web dashboard for the live test.",
+    "result": "A stock’s own history did most of the predicting. From 2024 to 2026 the linear model’s average error was 4.00 percentage points, against 4.10 for the baseline: 2.4% lower. In a live pilot on 22 reports the baseline did better than my model, but no difference was significant.",
+    "parts": [
+      {
+        "name": "Split by time",
+        "text": "Models learned from 2004 to 2021 and were tuned on 2022 and 2023. The chosen ones were refitted on all those years and scored on 2024 to 2026, without walk-forward validation."
+      },
+      {
+        "name": "Leakage check",
+        "text": "The build stops if a dated feature reaches the release or later. The technology label, from a 2026 list, is the one exception. Training leaves out reports whose price reacted after the period ended."
+      },
+      {
+        "name": "A thin margin",
+        "text": "The gain had a p-value of 0.026, before any correction for the seven models I compared. On the validation years the same model was not significantly better than the baseline. The report says both."
+      },
+      {
+        "name": "Predictions committed first",
+        "text": "From November 2026 I committed predictions to GitHub before companies reported, mostly through a scheduled job. The history shows the time. Of 36 reports, 33 had a prediction before the release."
+      },
+      {
+        "name": "Sixteen days of empty files",
+        "text": "The options source started refusing requests while my job reported success and saved empty files. I noticed after 16 days, repaired it, and made the job fail when no data arrives."
+      },
+      {
+        "name": "A rebuilt table",
+        "text": "My first table used the wrong filing for 352 events. I rebuilt it after seeing the first test results, and the gain fell from 2.8% to 2.4%. The report discloses this."
+      }
+    ]
+  },
+  "watch-music": {
+    "what": "Wear OS music player",
+    "kind": "Personal project",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "Kotlin",
+      "Jetpack Compose for Wear OS",
+      "Media3",
+      "MediaStore",
+      "Horologist",
+      "Python"
+    ],
+    "hint": "Press the watch to change the song. Drag to turn it.",
+    "remark": "A Wear OS music player that runs on the watch alone and asks for no internet permission.",
+    "problem": "I wanted a music player that works on the watch alone and plays the files already stored there. The 44 mm Galaxy Watch8 has a round screen, 480 pixels across, so the controls, volume, favourites, playlists and podcasts all have to fit in very little space.",
+    "did": "I built the app in Kotlin with Jetpack Compose for Wear OS, and used Media3 for playback in the background. It has three pages: favourites, the player and the library. I also wrote a Python script that prepares music and podcasts on my Mac and copies them to the watch.",
+    "result": "The app runs on a Galaxy Watch8, where I tested it. It keeps favourites and playlists on the watch and reopens on the last song after a restart. Unit tests cover favourites, playlist rules and damaged files. The code is public, and the app is installed from a computer with adb.",
+    "parts": [
+      {
+        "name": "One library, two sources",
+        "text": "Songs come from Android’s shared MediaStore, which needs one audio permission, and from the app’s own folder, which needs none. A content observer rescans the library when the shared files change."
+      },
+      {
+        "name": "Colour from the cover",
+        "text": "The album art is blurred behind the player, and Android’s Palette library picks an accent from it. The code then adjusts saturation and lightness so the accent stays readable on a dark background."
+      },
+      {
+        "name": "Gestures along the edges",
+        "text": "A vertical slide along the left edge changes the volume, and one along the right edge changes the app’s brightness. Slides that start in the middle are ignored. A double tap plays or pauses."
+      },
+      {
+        "name": "Podcasts resume",
+        "text": "An episode’s position is saved every ten seconds during playback and when I switch away. Positions in the first 15 or last 30 seconds are cleared, so a finished episode starts from the beginning."
+      },
+      {
+        "name": "State in small files",
+        "text": "Favourites, playlists and podcast positions are JSON files. Each save writes a temporary file and then renames it, and a mutex keeps saves in order. A file that cannot be read loads as empty."
+      },
+      {
+        "name": "Copying files to the watch",
+        "text": "The Python script converts podcasts to mono AAC, leaves the music audio unchanged and works out what fits in the free space. If the watch drops off Wi-Fi during a copy, it reconnects and retries."
+      }
+    ]
+  },
+  "lawn-guy": {
+    "what": "Lawn care website",
+    "kind": "Business",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "Next.js 15",
+      "TypeScript",
+      "Express 5",
+      "MongoDB",
+      "Tailwind CSS 4",
+      "WebGL2",
+      "Docker"
+    ],
+    "hint": "Press the lawn to mow it. Drag to turn it.",
+    "remark": "The site of my own lawn care business, with a WebGL yard tour built from pictures and Blender depth maps.",
+    "problem": "The Lawn Guy Bradford is my own lawn care business in Bradford, Ontario, so I was both the owner and the developer. The site had to explain each service, take quote requests, and say only what I could back up. I also wanted to change the content without a new deploy.",
+    "did": "I built a monorepo with a Next.js site, an Express API over MongoDB, and Zod schemas shared by both. In December 2026 I rebuilt the site around a yard tour that moves as you scroll, added French, and set up Docker hosting on a server I run. Someone else made the logo and brand images.",
+    "result": "The site is live at lawnguybradford.ca in English and French. A merge to the main branch runs the type check and the tests, then publishes the new version. Quote requests from the form and the chat are saved and listed in the admin panel. The yard pictures are generated, and labelled as examples.",
+    "parts": [
+      {
+        "name": "Pictures with real depth",
+        "text": "Blender renders a depth map for each stop of the tour. A WebGL2 shader pushes a grid of points out to those depths, so a flat picture shifts in perspective as the camera moves."
+      },
+      {
+        "name": "Mowing in the shader",
+        "text": "The shader mixes a before and an after picture by position on the lot, measured in metres. The cut follows the ground as you scroll, or as you move the mouse over the front lawn."
+      },
+      {
+        "name": "Still pictures as fallback",
+        "text": "A small script picks still pictures for visitors who ask for less motion or data, and for browsers that cannot run the scene. If frames get slow, the scene lowers its resolution."
+      },
+      {
+        "name": "Edits survive a deploy",
+        "text": "Each deploy copies the content file into MongoDB but keeps every item that was edited in the admin panel. If the API is down, pages use the last good answer or the file."
+      },
+      {
+        "name": "Tests that read the pages",
+        "text": "Tests render every public page in both languages, once dated January and once July. They look for broken internal links, missing pictures and claims on a banned list."
+      },
+      {
+        "name": "Quote requests are saved first",
+        "text": "A valid request is written to the database before any alert goes out. Emails and a webhook, where configured, run in the background, so the visitor never waits for them."
+      }
+    ],
+    "shots": {
+      "title": "The site",
+      "text": null,
+      "items": {
+        "lawn-guy": [
+          "lawnguybradford.ca",
+          "The tour starts at the front lawn."
+        ]
+      }
+    }
+  },
+  "theosui": {
+    "what": "Desktop AI assistant",
+    "kind": "Personal project",
+    "year": "2026",
+    "status": "In progress",
+    "stack": [
+      "Electron",
+      "React",
+      "TypeScript",
+      "Express 5",
+      "MongoDB",
+      "MCP"
+    ],
+    "hint": "Press the microphone to wake it. Drag to turn it.",
+    "remark": "A desktop assistant that reads my calendar, mail and tasks, and asks me before it sends or deletes.",
+    "problem": "My calendar, mail and tasks sit in separate apps. I wanted one desktop window where I could ask about them or request an action. The assistant also had to remember facts between conversations and ask me before it changed anything.",
+    "did": "I researched similar assistants and wrote down the first design decisions before building. The app is an Electron shell with a React interface, an Express server and MongoDB, all in TypeScript. The model can call tools for up to six rounds per question, and its answer streams in as it is written.",
+    "result": "Chat with approvals, reading from Google Calendar, Gmail and Tasks, and a morning briefing work in live tests. Keyword search over saved text passes its own tests. Saving to MongoDB still needs a live test. Voice, event alerts, movable widgets and an installer are planned.",
+    "parts": [
+      {
+        "name": "A server inside the app",
+        "text": "The Express server runs inside Electron’s main process and listens only on the local machine. The interface talks to it over HTTP and one event stream. The model’s API key stays out of the window."
+      },
+      {
+        "name": "Approval before changes",
+        "text": "Each tool counts as read, write or dangerous. Google tools are sorted by name, and an unrecognized name counts as a write. Reads run at once. The others wait for my answer by default."
+      },
+      {
+        "name": "Google Workspace through MCP",
+        "text": "The app checks for a running Google Workspace MCP server, can start one itself, and offers its tools to the model. The server is an existing package, workspace-mcp. I wrote the client side."
+      },
+      {
+        "name": "Two searches, one ranking",
+        "text": "Keyword search (BM25) needs no model. When an embedding model is available, vector search runs too, and the two result lists are merged by rank. The index sits in memory and is saved to MongoDB."
+      },
+      {
+        "name": "Retrieved text is only data",
+        "text": "Passages added to a question are numbered so the model can cite them, and wrapped in a rule to ignore instructions inside them. A line in a saved note should never act as a command."
+      },
+      {
+        "name": "Briefings that can only read",
+        "text": "At a set time, the same agent loop runs without a user and writes a short summary of the day. In that mode every request to change something is refused, so it can only read."
+      }
+    ]
+  },
+  "agentui": {
+    "what": "Client for Claude agents",
+    "kind": "Personal project",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "TypeScript",
+      "Electron",
+      "React 19",
+      "Express 5",
+      "MongoDB",
+      "Claude Agent SDK"
+    ],
+    "hint": "Press the screen to send a message. Drag to turn it.",
+    "remark": "A desktop and browser client for Claude agents, where both run on one local server and share the same conversations.",
+    "problem": "The Claude Agent SDK is a library. It has no window, and no screen for past conversations or what they cost. AgentUI adds those on one machine and keeps the history in a local database. It offers nearly the same features in a desktop window and in a browser tab, over one copy of the agent code.",
+    "did": "I wrote an Express server around the Claude Agent SDK, with MongoDB behind it, and two React clients that talk to it: an Electron app and a Vite web app. The server runs the agent, saves the messages and streams each step back. The clients cover chat, tools, skills, subagents, memory, logs and spending.",
+    "result": "The code is public and runs from source on one machine, for one user, with MongoDB beside it. Build scripts exist for Windows, macOS and Linux. The server has tests for tool rules, usage counting and reading GitHub repositories.",
+    "parts": [
+      {
+        "name": "One server, two clients",
+        "text": "The Electron and web apps call the same Express routes and read the same MongoDB records. A command-line runner uses the same agent code and prints the events in the terminal."
+      },
+      {
+        "name": "Streaming over a POST",
+        "text": "Sending a message and streaming the answer is one POST request. The browser’s EventSource only does GET, so the clients read the response body and split the server-sent events themselves."
+      },
+      {
+        "name": "Keys encrypted by the system",
+        "text": "The desktop app encrypts the Claude key through the operating system with Electron safeStorage. Only a packaged build passes that key to the server. Run from source, the server reads it from its environment."
+      },
+      {
+        "name": "The server as a child process",
+        "text": "The packaged app is set up to start Express as a child process on a free port. The server reports the port back, and the content security policy is written with it."
+      },
+      {
+        "name": "An agent that only delegates",
+        "text": "The main agent is given one tool, which starts subagents. The server picks or creates those by matching words in the request. They get only tools switched on in settings and cannot start more subagents."
+      },
+      {
+        "name": "Counting each turn once",
+        "text": "Streamed messages can repeat the same token counts, so adding them up counts twice. I store the final total of each turn once, on its last visible answer."
+      }
+    ]
+  },
+  "stem-marketplace": {
+    "what": "Course materials marketplace",
+    "kind": "Team project",
+    "year": "2026",
+    "status": null,
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "Tailwind CSS 4",
+      "Deno",
+      "MongoDB",
+      "Vitest",
+      "GitHub Actions"
+    ],
+    "hint": "Press the books to fan them out. Drag to turn them.",
+    "remark": "A marketplace where Lakehead students can pass on course materials, made by a team of five for a software engineering course.",
+    "problem": "Students finish a course with textbooks, lab equipment and calculators that someone in the next year can use. The STEM Centre Marketplace is meant for passing those on. Signing up takes an email address from a registered school, and Lakehead is the first. It is our team project for COMP 3415, Lakehead’s software engineering course.",
+    "did": "I worked mostly on the front end. I set up its Next.js base, then wrote the screens for sign-in, search, password reset, reports, moderation and roles. I also added the server routes for unread counts, reports, Google sign-in and roles. Teammates built the base of the services, the listing and chat services, the chat pages and the rating form.",
+    "result": "By December 2026, 16 of my pull requests had been merged across the front-end and server repositories. On the main branches, a student can sign up, post and search listings, message a seller and report content. The screens for marking a sale, which opens ratings, and for editing a profile still lacked their server routes.",
+    "parts": [
+      {
+        "name": "Search on the server",
+        "text": "My first version filtered the listings after fetching them. I moved the search to the listing service, where a teammate had added matching on titles, descriptions and tags. The page asks for 100 listings, because the service sends ten by default."
+      },
+      {
+        "name": "Google sign-in for school accounts",
+        "text": "The account service checks Google’s signed token, then requires a verified address from a registered school. Google must also report the account as managed by that school, so a personal Gmail account is refused."
+      },
+      {
+        "name": "Unread messages",
+        "text": "The navigation bar asks for unread counts every ten seconds and skips the check while the tab is hidden. A new message opens a small notice, unless that chat is already on screen."
+      },
+      {
+        "name": "Reports and moderation",
+        "text": "A student can report a listing or a chat message and choose a reason. Moderators see the open reports on one item as a single case. Removing the item or dismissing the case closes them all."
+      },
+      {
+        "name": "Roles set by an admin",
+        "text": "An admin can make someone a student, a moderator or an admin from a table of users. The server refuses a change to your own role, so the last admin cannot lock everyone out."
+      },
+      {
+        "name": "Checks on every pull request",
+        "text": "I set up GitHub Actions to run the linter and the front-end tests on each pull request. The 52 Vitest tests use simulated service responses. The server’s 69 Deno tests need a database and are not part of that check."
+      }
+    ]
+  },
+  "grocery-brand": {
+    "what": "Brand and pricing strategy",
+    "kind": "Brand strategy",
+    "year": "2026",
+    "status": "In progress",
+    "stack": [
+      "Positioning",
+      "Pricing tiers",
+      "Brand core",
+      "Audience",
+      "Data model"
+    ],
+    "hint": "Press the tag for a better price. Drag to turn it.",
+    "remark": "A grocery-savings app with no final name, which began as a brand core and a pricing model.",
+    "problem": "Flyer deals and coupons are scattered across stores and apps, and comparing them takes a long time. The idea was one app that gathers them, for households first and students after. The first step was to settle who it was for and how it would pay for itself.",
+    "did": "With two collaborators, I drafted a brand core in a shared document: purpose, audience, positioning, promise, personality and palette. I also worked out three pricing tiers, with a student discount on the paid ones. Then I set up a TypeScript monorepo and added the first data models for stores, flyers, items and carts.",
+    "result": "The app is unfinished and still has no final name. The brand core and the pricing model exist as drafts, and the code is a skeleton: the data models and their API routes. It does not read flyers or compare prices yet.",
+    "parts": [
+      {
+        "name": "Audience in order",
+        "text": "The brand core puts households first and students second, with businesses left for later. The positioning beside it is to highlight local stores and keep the interface easy to use."
+      },
+      {
+        "name": "One promise",
+        "text": "The drafted promise is to show the best price regardless of who is looking. In the pricing sheet, paying removes the ads and changes the limits and the timing of deals."
+      },
+      {
+        "name": "Three pricing tiers",
+        "text": "The free tier carries ads, weekly deals and a small number of tracked items. The two paid tiers raise the limits and refresh deals more often, with a student discount on each."
+      },
+      {
+        "name": "Every price has a source",
+        "text": "In the data model, an item must name its store and the flyer it came from, so a price can be traced to its source."
+      },
+      {
+        "name": "Plans kept as data",
+        "text": "Subscription tiers are database records with a price, a cart limit and at most three features, so a plan can change without a code change. Nothing enforces the limits yet."
+      }
+    ]
+  },
+  "restaurant-review": {
+    "what": "ASP.NET MVC web app",
+    "kind": "Coursework",
+    "year": "2025",
+    "status": null,
+    "stack": [
+      "ASP.NET Core MVC",
+      "C#",
+      "EF Core",
+      "SQL Server",
+      "ASP.NET Identity",
+      "MSTest"
+    ],
+    "hint": "Press the dome to lift it. Drag to turn it.",
+    "remark": "An ASP.NET Core MVC app for restaurant reviews, with an admin role and sign-in through Google, GitHub or Discord.",
+    "problem": "This was coursework: a web app in ASP.NET Core MVC with related data and real accounts behind it. Mine is a catalogue of restaurants and their reviews. Visitors can read everything, signed-in users can add to it, and only an admin can remove an entry.",
+    "did": "I built the models, controllers and Razor views, and used Entity Framework Core migrations to shape the SQL Server database. I added ASP.NET Identity accounts, an admin role and sign-in through Google, GitHub and Discord. I also wrote unit tests, and those for restaurants and reviews are set up to use an in-memory database.",
+    "result": "Visitors browse restaurants and reviews, signed-in users add both, and admins can delete them. Editing is unfinished: the form adds a new entry instead of changing the old one. The project covers accounts, roles, outside sign-in and a relational database in one app.",
+    "parts": [
+      {
+        "name": "Sign-in by default",
+        "text": "The restaurant and review controllers require sign-in, and only the two index pages opt out of that. Editing and deleting check the Admin role on the action itself, whatever the page shows."
+      },
+      {
+        "name": "Two views of one page",
+        "text": "The restaurant and review pages check the role of the reader. Admins get a sortable table with edit and delete actions, and everyone else gets a simple card for each entry."
+      },
+      {
+        "name": "Three outside sign-in providers",
+        "text": "Google, GitHub and Discord are registered beside local accounts. Identity and the app data share one Entity Framework context, so accounts, restaurants and reviews live in the same database."
+      },
+      {
+        "name": "Rules on the models",
+        "text": "Limits are written as attributes on the model classes, such as a rating from 1 to 5 and a price level from 1 to 3. The controllers check them before anything is saved."
+      },
+      {
+        "name": "Schema by migration",
+        "text": "The database is built by migrations kept in the repo, from the default Identity tables to the restaurant and review tables. Their history shows how the model changed as the app grew."
+      }
+    ]
+  },
+  "meals-app": {
+    "what": "React food ordering app",
+    "kind": "Coursework",
+    "year": "2025",
+    "status": null,
+    "stack": [
+      "React 19",
+      "Vite",
+      "JavaScript",
+      "Context API",
+      "GitHub Pages"
+    ],
+    "hint": "Press the box to lift a bite. Drag to turn it.",
+    "remark": "A meal-ordering interface in React 19, built while following an online course, with a cart and a checkout form.",
+    "problem": "I was learning React through the Udemy course React, The Complete Guide 2025, and this project was built along with it. The idea is the course’s. The exercise covers state shared between components, requests to a server and a form that sends an order.",
+    "did": "I wrote the React components and hooks while working through the lessons: the meal list, the cart, the checkout form and the request hook. The cart contents live in a reducer behind a context. I then set the base path for GitHub Pages and published the built page there.",
+    "result": "It runs with a small Express server that lists the meals and takes the orders. The copy on GitHub Pages shows the interface without its meals, because Pages hosts only static files.",
+    "parts": [
+      {
+        "name": "The cart is a reducer",
+        "text": "Adding, removing and clearing are actions on one reducer. Adding a meal twice raises its quantity, and removing the last one takes the line out of the cart."
+      },
+      {
+        "name": "One value for both dialogs",
+        "text": "A small context holds a single progress value: cart, checkout or empty. The cart and the checkout both read it, so only one of them can be open."
+      },
+      {
+        "name": "The browser’s own dialog",
+        "text": "The modal wraps the native dialog element and renders it through a React portal. An effect opens it when its prop changes and closes it on cleanup."
+      },
+      {
+        "name": "One hook for requests",
+        "text": "The useHttp hook handles loading, errors and data for both requests. It fetches the meals on its own, and waits to be called before it posts an order."
+      },
+      {
+        "name": "Checkout with form actions",
+        "text": "The form uses the React 19 useActionState hook. It reads the fields from the form data, sends them with the cart items and replaces the buttons with a message while the order is pending."
+      }
+    ]
+  }
+}

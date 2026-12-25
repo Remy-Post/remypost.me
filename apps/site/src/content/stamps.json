@@ -1,0 +1,17 @@
+{
+  "planner": { "ground": "#f4b61f", "type": "#1a1446" },
+  "watch": { "ground": "#f0553a", "type": "#3a0d14" },
+  "filebox": { "ground": "#1f7a55", "type": "#fff1e6" },
+  "yardsign": { "ground": "#bfe3f2", "type": "#0f3324" },
+  "window": { "ground": "#2d3fc4", "type": "#e4e9ff" },
+  "textbooks": { "ground": "#8fc7ea", "type": "#14234f" },
+  "pricetag": { "ground": "#f3a9bf", "type": "#4a0f2a" },
+  "cloche": { "ground": "#cfd6cf", "type": "#23262e" },
+  "takeout": { "ground": "#f7c9a9", "type": "#5a1414" },
+  "letter": { "ground": "#e4d8c3", "type": "#4e2626" },
+  "penknife": { "ground": "#cfe36b", "type": "#1a1446" },
+  "safe": { "ground": "#f39a2e", "type": "#1c2340" },
+  "microphone": { "ground": "#cbb8f0", "type": "#2a1450" },
+  "clapper": { "ground": "#14a89a", "type": "#04302c" },
+  "crystal": { "ground": "#40318a", "type": "#f3e9ff" }
+}
