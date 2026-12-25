@@ -53,6 +53,15 @@ export default function Work() {
             </tbody>
           </table>
         </div>
+        <h2>{work.running}</h2>
+        <ul className="running">
+          {work.more.map(([name, href, what]) => (
+            <li key={name}>
+              <a href={href}>{name}</a>
+              <p>{what}</p>
+            </li>
+          ))}
+        </ul>
       </section>
       <Foot />
     </main>

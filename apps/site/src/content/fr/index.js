@@ -80,6 +80,12 @@ export default {
     toList: 'Lire sous forme de liste',
     list: 'Les mêmes, sous forme de liste',
     columns: ['Projet', 'Ce que c’est', 'Type', 'Année', 'Réalisé avec'],
+    running: 'Aussi en ligne',
+    more: [
+      ['Tokens', 'https://tokens.personal.remypost.me', 'Mon utilisation de Claude Code, comptée sur mon Mac (en anglais).'],
+      ['Specs', 'https://specs.personal.remypost.me', 'L’activité de mon Mac et de mon serveur : mémoire, processeur et disque (en anglais).'],
+      ['Data Science Scripts', 'https://datascience.academic.remypost.me', 'Des formules de mon cours de science des données, dans des scripts qui s’exécutent dans le navigateur (en anglais).'],
+    ],
   },
   project: {
     stage: (name) => `Objet : ${name}. Appuyez pour l’utiliser et servez-vous des touches fléchées pour le faire tourner.`,

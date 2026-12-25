@@ -80,6 +80,12 @@ export default {
     toList: 'Read it as a list',
     list: 'The same, as a list',
     columns: ['Project', 'What it is', 'Kind', 'Year', 'Made with'],
+    running: 'Also running',
+    more: [
+      ['Tokens', 'https://tokens.personal.remypost.me', 'How much I use Claude Code, counted on my Mac.'],
+      ['Specs', 'https://specs.personal.remypost.me', 'How busy my Mac and my server are: memory, processor and disk.'],
+      ['Data Science Scripts', 'https://datascience.academic.remypost.me', 'Formulas from my data science course, worked out in scripts that run in the browser.'],
+    ],
   },
   project: {
     stage: (name) => `The ${name} object. Press to use it, arrow keys to turn it.`,

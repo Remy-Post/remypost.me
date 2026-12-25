@@ -73,7 +73,7 @@ const list = [
     chosen: true,
     lines: [['Earnings', 3.2, 99.2]],
     title: [11, 135.2],
-    links: [['source', 'https://github.com/Remy-Post/data-science']],
+    links: [['live', 'https://earnings.academic.remypost.me'], ['report', 'https://report.academic.remypost.me'], ['source', 'https://github.com/Remy-Post/data-science']],
   },
   {
     slug: 'watch-music',
