@@ -1,109 +1,105 @@
 # remypost.me
 
-The portfolio of Remy Post, a computer science student and developer in Ontario. It is one scrolling page with a persistent 3D stage beside the text: as you scroll, the camera moves between four things on a dark studio floor, and each has something to touch. Everything works without WebGL: the text and links are ordinary HTML and the stage shows still images instead. The page is rendered in the browser, so with JavaScript off `index.html` shows a short summary (name, intro, résumé, GitHub, LinkedIn) in a `<noscript>` block.
+The portfolio of Remy Post, a computer science student and developer in Ontario. The address reads "Remy, post me", so the site is a sheet of postage stamps: nine projects, one stamp each, and one stamp left blank. Each project's 3D object is drawn as a line engraving in the inks of its stamp. A stamp opens its case study. With a mouse it can also be torn off the sheet and stuck on a postcard, which becomes an email to Remy.
 
-## Page structure
+Every page is printed to HTML at build time and reads in full without JavaScript. Without WebGL the engravings are still pictures; everything else is the same.
 
-`/` is one page of five sections, in this order:
+## Pages
 
-| Section | Text column | 3D object (stage) |
-| --- | --- | --- |
-| `#top` | name, one-line intro, two buttons | all nine project objects on a turntable, seen from above |
-| `#education` | three schools | two felt school pennants on a stand (they flutter; drag to swing) |
-| `#experience` | three jobs, their points, skills | three ID badges on a lanyard and a sash of merit patches (scrolling brings a job's badge forward and pins its patches) |
-| `#projects` | nine projects, one section each | the turntable, one object at the front per project (each has its own small interaction) |
-| `#links` | eight links | a keypad; each key is a link, and hovering a link presses its key |
+| Address | What it is |
+| --- | --- |
+| `/` | the sheet, then experience, education and skills (`#record`), then the postcard (`#write`) |
+| `/work/<slug>` | one stamp as large as the window, its object live, and the case study |
+| anything else | the 404 (`404.html`, with status 404) |
 
-Other routes: `/work/:slug` is a case study with the same object turnable by drag; anything else is the 404. Old routes (`/work`, `/resume`, `/brand`, `/identity`, `/history`, `/writing`) redirect (see `apps/site/src/main.jsx`).
+Old addresses (`/work`, `/resume`, `/brand`, `/identity`, `/history`, `/writing`) redirect, both in `deploy/remypost.caddy` and in `apps/site/src/routes.jsx`. `privacy.html` and `terms.html` belong to the Google sign-in of Remy's n8n, not to this site: leave them.
 
-## Stack
+## Design rules
 
-- React ^19.3.1 and React Router ^8.5.1, plain JavaScript, plain CSS (`apps/site/src/styles/site.css`). No TypeScript, no UI library.
-- Vite ^8.3.5 with `@vitejs/plugin-react` ^6.1.2.
-- three ^0.187.0, `postprocessing` ^6.39.6 (bloom, depth of field, SMAA, tone mapping), `lenis` ^1.3.27 (smooth wheel scrolling).
-- Instrument Sans (variable, self-hosted via `@fontsource-variable/instrument-sans` ^5.3.0).
-- Models are made in Blender 5.2 and compressed with `@gltf-transform/cli` 4 (run through `npx`, not installed).
-- CI builds with Node 24 (`.github/workflows/deploy.yml`).
+- **One unit.** `--p` is the distance between two perforations. A stamp is 20p by 25p, a wide one 40p by 25p, and everything printed on it is sized in p, so the holes of neighbours always meet. `--p` is rounded to whole device pixels.
+- **Two or three inks a stamp.** `ground` (paper), `ink` (lines), `tint` (the light parts), `spot` (one accent) and `type` (lettering). A case page is printed in its stamp's inks. The page itself has four: `--ink`, `--paper`, `--sky` (record), and yellow for the postcard.
+- **One left edge.** The lettering of the leftmost stamps, the record and the postcard all start on it (`--wide` in the stylesheet).
+- **A stamp says what it is.** Its foot has the project's `what`, two short lines at most on a phone, clear of the object.
+- **Names fill the measure.** A name is set in Anybody and stretched, by size and by letter width, until each line is as wide as the stamp. Text is Radio Canada.
+- **Postal marks carry facts.** A circular date stamp holds the place and dates of a job or school and its waves are the rule above the entry. There are no decorative marks.
+- **Motion answers a hand.** The sheet is printed once, on arrival, and date stamps are struck as they scroll in. Everything else waits: objects respond to hover, drag and click; stamps peel from the corner they are pulled by. Reduced motion gets the same results without the travel.
+- **Tearing is a bonus.** Whatever it does can be done by tap or keyboard: "Write to me about this" on a case page, or the strip of stamps above the postcard.
 
 ## Run, build, preview
 
 ```sh
 npm install
 npm run dev       # Vite dev server
-npm run build     # production build into apps/site/dist
+npm run build     # production build into apps/site/dist, one HTML file per page
 npm run preview   # serve the build
+npm run plates    # reprint the stills and share pictures (see below)
 ```
 
-The scripts at the root forward to the one workspace, `apps/site`. Adding `?objects=off` to any URL loads that page with the 3D off.
+The scripts at the root forward to the one workspace, `apps/site`. React 19, React Router 8, three.js, Vite 8, plain JavaScript and one plain CSS file.
 
 ## Layout
 
 ```
 apps/site/
-  index.html              entry; an inline script applies the stored 3D on/off choice before first paint
-  public/                 favicon, share image (og.jpg), résumé PDF, robots.txt, privacy and terms pages
+  index.html, prerender.mjs   the template, and the build step that prints every page into it (and the sitemap)
+  public/                     favicon, share pictures (og.jpg, og/<slug>.jpg), résumé PDF, robots.txt
   src/
-    main.jsx              routes and redirects
-    content/site.js       everything the page says: person, education, jobs, skills, projects, links
-    content/cases.js      the longer case-study text, loaded only by the case-study page
-    pages/                Home, Project (case study), NotFound
-    components/           Frame (text + stage), Stage, Bar, ProjectIndex, ScrollManager, Objects (3D switch)
-    scene/                three-free scroll signal and shared state (see below)
-    three/                the stage; loaded only after first paint
-    assets/models/        <object>.glb, one per 3D object
-    assets/objects/       <object>.webp stills (and table, education, experience, links)
-    assets/env/studio.hdr the studio's reflection map
-deploy/                   Caddy config and VM setup script
-tools/blender/hd/         Blender scripts that make the models, stills and the studio map
+    main.jsx, routes.jsx      browser entry and routes; entry-server.jsx renders the same routes for prerender.mjs
+    content/site.js           everything the site says, and each stamp's inks, lettering and camera
+    content/cases.js          the case studies
+    pages/                    Home, Project, NotFound
+    components/               Stamp, Picture (a stamp's picture), Engraving (a case page's), Postmark,
+                              carry.jsx (tearing, the postcard's stamp, the corner card)
+    press/                    the engraving press; all of it loads on demand (see below)
+    styles/site.css
+    assets/models/            <object>.glb
+    assets/plates/            <object>.webp (picture alone) and <object>-face.webp (whole stamp): printed, never edited
+  press.html                  the plate room, a development page that tools/plates.mjs opens
+deploy/                       Caddy config and VM setup script
+tools/plates.mjs              prints the stills and share pictures
+tools/blender/hd/             Blender scripts that make the models and the studio light
 ```
 
-## The 3D pipeline
+## The press
 
-Each model has a script in `tools/blender/hd/` (`planner.py`, `filebox.py`, `pricetag.py`, `textbooks.py`, `yardsign.py`, `window.py`, `watch.py`, `cloche.py`, `takeout.py`, `badge.py`, `patches.py`, `pennants.py`, `keys.py`). They run headless in Blender 5.2 (see `common.py`):
+`press/index.js` is the way in and has no three.js in it. The first time a mouse rests on a stamp, or a case page opens, it loads the press (about 175 KB compressed) and that one model. The last three objects used are kept. If the browser takes the graphics chip away, the stills come back and a new press is made, once. It stays with the stills when there is no WebGL 2 on a real graphics chip or the visitor asks to save data. Stamps do not go live on hover under reduced motion.
+
+`engraver.js` draws in two passes. The first lights the object normally and also writes, per pixel, the distance to the nearest engraved line. Lines are slices through the object at rest, so they follow its form and turn with it. The second pass turns light into line width, adds crossed lines in the shadows and contours at edges, and keeps small lettering solid. Lit screens (`SCREENS`, by material name) are printed flat, without lines, so they can be read. One WebGL context serves the whole site and each canvas on the page is a copy of what it drew.
+
+`objects.js` holds each object's own interaction, `paper.js` the torn stamp. Everything draws only while something moves and is in the window.
+
+### Printing the stills
+
+After changing a model, a camera, an ink or a stamp's lettering, start the dev server on port 5199 and print again (about 13 seconds, uses the installed Chrome):
 
 ```sh
-/Applications/Blender.app/Contents/MacOS/Blender --background --python tools/blender/hd/<object>.py -- --render   # a still
-/Applications/Blender.app/Contents/MacOS/Blender --background --python tools/blender/hd/<object>.py -- --export   # the web model
+npm run dev -- --port 5199
+npm run plates
 ```
 
-The flags differ a little per script; the docstring at the top of each lists them. An export bakes procedural materials into textures, writes the raw `.glb` under `tools/blender/out/hd/web/` and compresses it with `gltf-transform optimize` (meshopt geometry, WebP textures) into `apps/site/src/assets/models/<name>.glb`. `studio_env.py` writes `apps/site/src/assets/env/studio.hdr`.
+### Models
 
-The code finds parts of a model by node name, so the names are the contract (a node that is missing is skipped, not an error):
+Each model has a Blender 5.2 script in `tools/blender/hd/`; the docstring at the top lists its flags.
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender --background --python tools/blender/hd/<object>.py -- --export
+```
+
+An export goes through `gltf-transform optimize` into `apps/site/src/assets/models/<object>.glb`. `studio_env.py` makes `assets/env/studio.hdr`; the site's copy is reduced to 512 x 256. The badge, patches, pennants and keys scripts made objects for an earlier design. `tools/blender/README.md` and `optimize.sh` describe an older set still.
+
+The code finds parts by node name (a missing node is skipped):
 
 - Every model: one root node named after the file, in metres, Y up, front toward +Z, base on the floor.
 - `planner`: `sheet_top`. `filebox`: `document`, `folder_1` to `folder_7` (and `folder_N_glass`). `pricetag`: `card`, `card_paper`. `textbooks`: `book_3`, `flask`, `liquid`. `yardsign`: `Sign`, `Grass`. `window`: `screen_base`, `bubble_*`, `tool_card`, `caret`, `Mask`. `watch`: `icon_play`, `icon_pause`, `ring_progress` (uv x runs along the arc), `Crystal`, `Button0`. `cloche`: `DomePivot`. `takeout`: `Chopsticks` and a `lifted` morph target on the noodle meshes.
-- `pennants`: `pennant_lakehead`, `pennant_georgian`, `stand`; the cloth meshes end in `_cloth` and carry a second UV set (x: 0 at the stick, 1 at the tip).
-- `badge`: `badge_dnd`, `badge_camp`, `badge_food`, `clip`, `lanyard` (its strap mesh `lanyard_0` has a second UV set: 0 at the bar, 1 at the clip). `patches`: `sash`, `patch_<id>`.
-- `keys`: `key_<key>` (each moves 4 mm along its local -Y when pressed) and `plate`.
-
-The stills in `src/assets/objects/` are screenshots of the live scene at a 1:1 stage; the page shows them while the 3D loads and whenever it is off or unavailable. `tools/blender/README.md` and `optimize.sh` still describe an earlier set of models and are out of date.
-
-## Scroll and stage architecture
-
-`src/scene/progress.js` is the one signal. It has no React and no three.js: `getProgress()` reads where the focus line (the middle of the reading area) is on the page and returns the route, the section, the camera's place along the five-stop path (`p`: intro, education, experience, projects, links), the turntable position (`t`, 1 to 9 as each project is centred), and the position within the current block or bullet. `onProgress(fn)` calls back once per animation frame while the page scrolls or resizes, and does nothing when nobody is subscribed.
-
-`src/three/` is loaded by dynamic `import()` after first paint, and only when hardware WebGL 2 is available, the visitor has not asked to save data, and the 3D switch is on (`live.js`). It makes one canvas and one WebGL context for the whole site, kept across route changes. `stage.js` owns the frame loop. Everything it moves is a critically damped spring chasing a target (`motion.js`; the families of rates are in `RATE`), and it draws only while something is moving: zero frames at rest. `rig.js` holds the camera path: where the camera looks for each place, how it cranes up and back between two places, and which objects are visible. The stations (`stations/education.js`, `experience.js`, `links.js`) and the nine project objects (`objects.js`) each own their own interaction and picking. `post.js` is the image pipeline: a multisampled half-float buffer, bloom (only emissive materials exceed its threshold), tone mapping applied once, a dither, then SMAA. The page text and the stage react to the same signal in the same animation frame.
-
-Memory is kept down by loading only what is near. The page is a line of steps (intro, education, experience, the nine projects, the links); a model is loaded when the visitor is within one step of it and let go of (GPU buffers, textures and decoded images) when they are more than two steps away. The turntable shows all nine objects at the intro, so then each is held small (textures at most 512 px); an object is held at full detail (2048 px) only while it is the front one or its neighbour. A small stage, a phone, or a device reporting 4 GB or less caps these at 384 and 1024 px. Textures are shrunk before they are uploaded (`models.js`), uploads happen a few at a time and only while nothing on screen is moving, and each model is drawn once off screen first so that showing it costs nothing. Switching 3D off frees everything, including the downloaded files. A model that fails to load is tried again after 30 seconds, not in a loop. `live.js` starts stages one after another.
-
-What the page promises follows what is really on the stage, not the switch: hints, the stage's tab stop and name, and the switch's own label (`3D unavailable` when the browser cannot show it) are driven by `isReady()` and `getStatus()` in `live.js`, which the stage updates as models load and go.
 
 ## Adding a project
 
-1. Add an entry to `projects` in `apps/site/src/content/site.js` (`slug`, `name`, `short`, `kind`, `year`, `stack`, `repo`, `status`, `object`, `hint`, `remark`) and its text to `cases` in `content/cases.js`, under the same slug.
-2. Make the model `assets/models/<object>.glb` and the still `assets/objects/<object>.webp` (see above), and give the object its interaction in `three/objects.js` (a project with no behaviour is still shown and can be turned).
-3. The turntable spaces objects evenly by the `COUNT` constant in `three/rig.js`; it is nine now, so a tenth means changing that and the ring arithmetic that depends on it.
+1. Add it to `projects` in `content/site.js` and its story to `cases` in `content/cases.js`, under the same slug. `what` is the plain description on the stamp. `lines` is the name on the stamp, one `[text, size in p, letter width in %]` per line: adjust the two numbers until the line is 15.8p wide. `title` is the same for the one-line name on the case page.
+2. Add `assets/models/<object>.glb`, and an interaction in `press/objects.js` if it should have one.
+3. Print the plates.
 
-A project without a model shows its still.
-
-## Adding a link
-
-Add `{ key, label, detail, href }` to `links` in `content/site.js`. It appears as a link in the text column. If `keys.glb` has a node `key_<key>`, that keycap is wired to it automatically (hover, focus, click and the matching highlight); without the node the link is simply listed.
-
-## The 3D switch and fallbacks
-
-The bar's "3D on / 3D off" button (`aria-pressed`) sets `<html data-objects="off">` and stores the choice in `localStorage` (only while it is off). Off means no canvas and no WebGL context, and the stills are shown. The stills are also what is shown while the stage loads, when WebGL is unavailable or software-only, when the visitor has asked to save data, and while a lost context is being rebuilt. Under `prefers-reduced-motion` the stage jumps to each target and draws once, and smooth scrolling is off. The text and links do not depend on the 3D code: if its files are blocked or fail, the stills stay and nothing is promised that is not there.
+The sheet is four stamps wide on a desktop: the title takes a block of four, then nine stamps (two of them wide) and the blank one fill it. A tenth means making another stamp wide or narrow so the last row is full.
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/deploy.yml`: `npm ci`, `npm run build`, then it sends `apps/site/dist` to the VM over SSH (a forced command there unpacks it into a new release and switches to it) and runs a smoke test against `https://remypost.me/` and the preview host. `deploy/remypost.caddy` is the Caddy block (long-cache `/assets/*`, no-cache pages, fallback to `index.html`); `deploy/vm-setup.sh` installs it. The secrets for the deploy are repository secrets and are not in the repo.
+Every push to `main` runs `.github/workflows/deploy.yml`: `npm ci`, `npm run build`, then it sends `apps/site/dist` to the VM over SSH (a forced command there unpacks it into a new release and switches to it) and runs a smoke test. `deploy/remypost.caddy` is the Caddy block: it serves `/work/<slug>` from `<slug>.html`, caches `/assets/*` for a year, redirects old addresses, and answers anything else with `404.html`. A push does not install it: run `deploy/vm-setup.sh` after changing it. The deploy secrets are repository secrets and are not in the repo.

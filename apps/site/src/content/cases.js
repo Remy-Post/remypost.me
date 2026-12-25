@@ -1,6 +1,4 @@
-/**
- * The longer text of each case study, by project slug. Only the case-study page loads this file.
- */
+/** The longer text of each case study, by project slug. */
 export const cases = {
   'course-hub': {
     problem:
@@ -22,9 +20,9 @@ export const cases = {
     problem:
       'Flyer deals and coupons are scattered across stores and apps; students and families overpay because finding the best price takes too long.',
     did:
-      'Drafted the brand core with two collaborators — purpose, audience, positioning, promise, personality, palette — and a three-tier pricing model with a student discount.',
+      'Drafted the brand core with two collaborators (purpose, audience, positioning, promise, personality, palette) and a three-tier pricing model with a student discount.',
     result:
-      'Still building, and still unnamed. The strategy came first on purpose: it decides what the product is allowed to be.',
+      'Still in progress, and still unnamed. The brand core and the pricing came first, to settle what the app is for before building it.',
   },
   'stem-marketplace': {
     problem:
@@ -32,7 +30,7 @@ export const cases = {
     did:
       'Front-end developer on account registration and listing creation, inside a full requirements-and-planning process for COMP 3415.',
     result:
-      'In progress this term — requirements and plan delivered, build underway.',
+      'Requirements and plan delivered; the build is in progress.',
   },
   'lawn-guy': {
     problem:
@@ -40,7 +38,7 @@ export const cases = {
     did:
       'Built a Next.js storefront and Express API in a Turborepo monorepo, driven by one brand configuration, with an admin panel for content and leads.',
     result:
-      'A production setup with systemd units, Nginx, SSL and backups — the brand lives in one file, so a reskin is a config change.',
+      'A production setup with systemd units, Nginx, SSL and backups. The brand lives in one file, so a reskin is a config change.',
   },
   'agentui': {
     problem:
@@ -48,23 +46,23 @@ export const cases = {
     did:
       'Built an Electron app and a browser app over one Express backend, streaming agent turns over server-sent events into MongoDB.',
     result:
-      'A local-first client where API keys stay in the OS keychain and every agent run is a conversation I can return to.',
+      'A local-first client where API keys are encrypted through the OS keychain and every agent run is a conversation I can return to.',
   },
   'watch-music': {
     problem:
       'I wanted music on my watch on a run without carrying a phone or trusting an app with the network.',
     did:
-      'Wrote it in Kotlin and Compose for a 480 × 480 Galaxy Watch8: library, podcasts, favourites and gestures along the screen edges.',
+      'Wrote it in Kotlin and Compose for a 480 × 480 Galaxy Watch8: library, podcasts, favourites and gestures along the screen edges.',
     result:
       'Album art blurred behind the player sets the accent colour, podcasts resume where they stopped, and it never asks for the internet.',
   },
   'restaurant-review': {
     problem:
-      'Coursework brief: a catalogue people can review, with real authentication and a payment flow.',
+      'A coursework brief: a catalogue people can review, with real authentication.',
     did:
-      'Built the MVC app, role-based auth, Entity Framework data layer and the Stripe integration.',
+      'Built the MVC app, role-based accounts with sign-in through Google, GitHub or Discord, the Entity Framework data layer and its unit tests.',
     result:
-      'Users browse, rate and review; admins manage; payments go through Stripe’s test gateway end to end.',
+      'Users browse, rate and review; admins manage the restaurants and the reviews.',
   },
   'meals-app': {
     problem:
@@ -72,6 +70,6 @@ export const cases = {
     did:
       'Built the UI with hooks and context while working through a long React course, and set up the deploy.',
     result:
-      'A small, fast ordering flow and the habit of shipping every project to a public URL.',
+      'A small ordering flow with a cart and a checkout form, deployed to GitHub Pages.',
   },
 };

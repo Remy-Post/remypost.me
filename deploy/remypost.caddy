@@ -18,8 +18,25 @@
 	header @assets Cache-Control "public, max-age=31536000, immutable"
 	@pages not path /assets/*
 	header @pages Cache-Control "no-cache"
-	try_files {path} {path}.html /index.html
+	# Addresses of earlier versions of the site.
+	redir /work /#projects
+	redir /resume /#record
+	redir /history /#record
+	redir /brand /
+	redir /identity /
+	redir /writing /
+	redir /writing/* /
+	@slash path_regexp slash ^/(work/[^/]+)/$
+	redir @slash /{re.slash.1} permanent
+	# Each page is a file of its own (/work/agentui is /work/agentui.html). Anything else is a 404, a missing script too:
+	# answered with a page instead, it would be kept by browsers for a year.
+	try_files {path} {path}.html
 	file_server
+	handle_errors {
+		header Cache-Control "no-cache"
+		rewrite * /404.html
+		file_server
+	}
 }
 
 remypost.me {

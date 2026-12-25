@@ -1,10 +1,10 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-/** The one file worth blocking first paint for: the latin variable face that sets every heading. */
-const PRELOAD_FONTS = [/^instrument-sans-latin-wdth-normal-[\w-]+\.woff2$/];
+/** Worth having before first paint: the latin faces the sheet is lettered in. */
+const PRELOAD_FONTS = [/^anybody-latin-wdth-normal-[\w-]+\.woff2$/, /^radio-canada-latin-wght-normal-[\w-]+\.woff2$/];
 
-/** Preloads it. Vite hashes the files, so find the emitted names in the bundle. */
+/** Preloads them. Vite hashes the files, so find the emitted names in the bundle. */
 function preloadFonts() {
   let base = '/';
   return {

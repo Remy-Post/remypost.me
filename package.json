@@ -5,8 +5,9 @@
     "apps/site"
   ],
   "scripts": {
-    "dev": "npm run dev -w apps/site",
+    "dev": "npm run dev -w apps/site --",
     "build": "npm run build -w apps/site",
-    "preview": "npm run preview -w apps/site"
+    "preview": "npm run preview -w apps/site --",
+    "plates": "node tools/plates.mjs"
   }
 }

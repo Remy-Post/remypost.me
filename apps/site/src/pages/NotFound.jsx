@@ -1,18 +1,19 @@
 import { Link } from 'react-router';
+import Postmark from '../components/Postmark.jsx';
+import { lostTitle } from '../content/site.js';
 
-/** Anything the router does not know, and a /work/ slug that is not a project. */
+/** Any address that is not a page. */
 export default function NotFound() {
   return (
-    <section className="sec" aria-labelledby="lost-name">
-      <title>Page not found, Remy Post</title>
-      <h1 id="lost-name" className="display">
-        This page doesn’t exist.
-      </h1>
-      <div className="actions">
-        <Link className="btn btn--solid" to={{ pathname: '/', hash: '#projects' }}>
-          Go to the projects
-        </Link>
-      </div>
-    </section>
+    <main id="main" tabIndex={-1} className="lost">
+      <title>{lostTitle}</title>
+      <meta name="robots" content="noindex" />
+      <Postmark mark={['REMYPOST.ME', 'NO', 'SUCH', 'PAGE']} />
+      <h1 id="content" tabIndex={-1}>Return to sender</h1>
+      <p>There is no page at this address.</p>
+      <Link className="button" to="/">
+        See the stamps
+      </Link>
+    </main>
   );
 }

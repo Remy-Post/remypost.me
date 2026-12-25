@@ -1,70 +1,87 @@
 import { Link, useParams } from 'react-router';
-import { useLive } from '../components/Objects.jsx';
-import { useCanonical } from '../components/useCanonical.js';
+import { useCarry } from '../components/carry.jsx';
+import Engraving from '../components/Engraving.jsx';
+import { Lockup, inks } from '../components/Stamp.jsx';
 import { cases } from '../content/cases.js';
-import { projects } from '../content/site.js';
+import { face } from '../content/plates.js';
+import { projectTitle, projects } from '../content/site.js';
 import NotFound from './NotFound.jsx';
 
-/** `/work/:slug`: the case study. An unknown slug is the 404. */
+/** `/work/:slug`: one stamp, as large as the window, and the story behind it. An unknown slug is the 404. */
 export default function Project() {
   const { slug } = useParams();
+  const { stick } = useCarry();
   const i = projects.findIndex((p) => p.slug === slug);
-  const live = useLive(projects[i]?.object);
-  useCanonical(i < 0 ? '/' : `/work/${slug}`);
   if (i < 0) return <NotFound />;
   const p = projects[i];
   const next = projects[(i + 1) % projects.length];
+  const { problem, did, result } = cases[slug];
   return (
-    <article className="case" aria-labelledby="case-name">
-      <title>{`${p.name}, Remy Post`}</title>
-      <Link className="back" to={{ pathname: '/', hash: `#${p.slug}` }}>
-        Back to all projects
-      </Link>
-      <p className="meta">
-        {p.kind}, {p.year}
-      </p>
-      <h1 id="case-name" className="display">
-        {p.name}
-      </h1>
-      <p>{p.remark}</p>
-      {live && <p className="meta">{p.hint}</p>}
-      {p.repo && (
-        <div className="actions">
-          <a className="btn btn--line" href={p.repo}>
-            Source on GitHub
-          </a>
-        </div>
-      )}
-      <dl className="facts">
+    <main id="main" tabIndex={-1} className="case" style={inks(p)} key={slug}>
+      <title>{projectTitle(p)}</title>
+      <div className="case__field" style={{ viewTransitionName: `field-${slug}` }}>
+        <nav className="case__nav" aria-label="Main">
+          <Link to="/" viewTransition>
+            All stamps
+          </Link>
+          <Link to={{ pathname: '/', hash: '#write' }} onClick={() => stick(slug)}>
+            Write to me about this
+          </Link>
+        </nav>
+        <h1 className="case__name" id="content" tabIndex={-1} aria-label={p.name}>
+          <span className="case__line" style={{ '--size': p.title[0], '--width': `${p.title[1]}%` }}>
+            {p.name}
+          </span>
+          <span className="case__block">
+            <Lockup lines={p.lines} />
+          </span>
+        </h1>
+        <Engraving project={p}>
+          <p className="case__hint">{p.hint}</p>
+        </Engraving>
+        <p className="case__remark">{p.remark}</p>
+      </div>
+      <dl className="case__facts">
         <div>
           <dt>Type</dt>
-          <dd>{p.kind}</dd>
+          <dd>
+            {p.kind}, {p.year}
+            {p.status && `, ${p.status.toLowerCase()}`}
+          </dd>
         </div>
         <div>
-          <dt>Year</dt>
-          <dd>{p.year}</dd>
-        </div>
-        <div>
-          <dt>Built with</dt>
+          <dt>{p.covers ? 'Covers' : 'Built with'}</dt>
           <dd>{p.stack.join(', ')}</dd>
         </div>
+        {(p.repo ?? p.docs) && (
+          <div>
+            <dt>{p.repo ? 'Source' : 'Documentation'}</dt>
+            <dd>
+              <a href={p.repo ?? p.docs}>{(p.repo ?? p.docs).replace(/^https:\/\/|\/$/g, '')}</a>
+            </dd>
+          </div>
+        )}
       </dl>
-      <section>
-        <h2>The problem</h2>
-        <p>{cases[p.slug].problem}</p>
-      </section>
-      <section>
-        <h2>What I did</h2>
-        <p>{cases[p.slug].did}</p>
-      </section>
-      <section>
-        <h2>How it turned out</h2>
-        <p>{cases[p.slug].result}</p>
-      </section>
-      <Link className="next" to={`/work/${next.slug}`}>
-        <span className="next__label">Next project</span>
-        <span className="next__name">{next.name}</span>
+      <div className="case__story">
+        <section>
+          <h2>The problem</h2>
+          <p>{problem}</p>
+        </section>
+        <section>
+          <h2>What I did</h2>
+          <p>{did}</p>
+        </section>
+        <section>
+          <h2>How it turned out</h2>
+          <p>{result}</p>
+        </section>
+      </div>
+      <Link className="case__next" to={`/work/${next.slug}`} viewTransition>
+        <img src={face(next.object)} alt="" loading="lazy" />
+        <span>
+          Next stamp <strong>{next.name}</strong>
+        </span>
       </Link>
-    </article>
+    </main>
   );
 }

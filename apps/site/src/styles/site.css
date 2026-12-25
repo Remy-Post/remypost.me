@@ -1,1010 +1,1218 @@
 /*
- * One dark studio, one typeface. The page stays quiet around the 3D stage.
- * Breakpoints: 760 px (the bar folds into a menu) and 960 px (the stage moves beside the text).
+ * One unit rules the sheet: --p, the distance between two perforations. Stamps are 20p by 25p, so the holes of neighbours
+ * always meet, and everything printed on them is sized in it.
  */
-
 :root {
-  color-scheme: dark;
-  --ground: #0b0c0e;
-  --raise: #14161a;
-  --line: #2a2e35;
-  --text: #f2f3f5;
-  --muted: #9ba1ac;
-  --accent: #5b7cff;
-  --font: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --bar: 56px;
-  /* Where a section lands under the fixed chrome when it is scrolled to: the bar, and on phones the stage too. */
-  --top: calc(var(--bar) + 42svh);
-  /* One transition for every colour change of a control (none under reduced motion, below). */
-  --t: 120ms linear;
-  accent-color: var(--accent);
-  scrollbar-color: var(--line) var(--ground);
+  --ink: #1a1446; /* the lettering, and what shows through the holes */
+  --paper: #fdfdfb;
+  --post: #f0553a;
+  --sky: #cfe6f5;
+  --display: 'Anybody Variable', 'Arial Black', sans-serif;
+  --text: 'Radio Canada Variable', 'Helvetica Neue', Arial, sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --edge: clamp(1.25rem, 4vw, 4rem);
+  color-scheme: light;
 }
-
-::selection {
-  background: var(--accent);
-  color: var(--ground);
-}
-
-@media (min-width: 760px) {
-  :root {
-    --bar: 72px;
-  }
-}
-
-@media (min-width: 960px) {
-  :root {
-    --top: var(--bar);
-  }
-}
-
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
-
 html {
-  /* Focus, find-in-page and anchors keep clear of the fixed bar (and on phones the stage under it). */
-  scroll-padding-top: var(--top);
+  background: var(--ink);
+  scroll-padding-top: 1rem;
   -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
 }
-
+@media (prefers-reduced-motion: no-preference) {
+  html[data-glide] {
+    scroll-behavior: smooth; /* only toward a part of this page; a place that is returned to is just there */
+  }
+}
 body {
   margin: 0;
-  padding-top: var(--bar);
-  background: var(--ground);
-  color: var(--text);
-  font: 400 1rem/1.5 var(--font);
-  -webkit-font-smoothing: antialiased;
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 var(--text);
+  container-type: inline-size;
+  overflow-x: clip;
 }
-
 h1,
 h2,
 h3,
 p,
+ul,
+ol,
 dl,
 dd,
-ul {
+fieldset {
   margin: 0;
+  padding: 0;
+  border: 0;
 }
-
-h1,
-h2,
-h3 {
-  text-wrap: balance;
+ul,
+ol {
+  list-style: none;
 }
-
 p,
 li,
 dd {
   text-wrap: pretty;
 }
-
-/* Dates and years line up whatever they say. */
-.meta,
-.link__detail,
-.facts dd {
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
 a {
   color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
 }
-
+a:hover {
+  text-decoration-thickness: 2px;
+}
+img,
+canvas,
+svg {
+  display: block;
+}
 button {
   font: inherit;
   color: inherit;
+  cursor: pointer;
 }
-
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: 3px solid var(--focus, var(--ink)); /* a page printed on a colour sets --focus to its lettering */
+  outline-offset: 3px;
 }
-
-/* Lenis (smooth wheel scrolling, three/smooth.js): the page keeps its own scroll */
-
-html.lenis,
-html.lenis body {
-  height: auto;
+main:focus,
+[tabindex='-1']:focus {
+  outline: none; /* a place to start from, not a control */
 }
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-/* The bar */
-
-.bar {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 10;
-  height: var(--bar);
-  background: var(--ground);
-  border-bottom: 1px solid var(--line);
-}
-
-.bar__inner {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 100%;
-  padding: 0 24px;
-}
-
-@media (min-width: 960px) {
-  .bar__inner {
-    padding: 0 56px;
-  }
-}
-
-.bar__brand {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-right: auto;
-  font-size: 1.375rem;
-  font-weight: 600;
-  font-stretch: 76%;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-}
-
-.bar__links {
-  display: none;
-}
-
-.bar__links ul,
-.menu ul,
-.index ul {
-  padding: 0;
-  list-style: none;
-}
-
-.bar__links ul {
-  display: flex;
-}
-
-.bar__links a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 12px;
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.bar__links a,
-.menu a,
-.index a,
-.switch,
-.bar__menu,
-.btn,
-.link,
-.back,
-.next,
-.points li {
-  transition: color var(--t), background-color var(--t), border-color var(--t), opacity var(--t);
-}
-
-.bar__links a:hover,
-.menu a:hover,
-.index a:hover,
-
-.bar__links a:active,
-.menu a:active,
-.index a:active,
-.back:active {
-  color: var(--text);
-  background: var(--raise);
-}
-
-/* The section the visitor is in. */
-.bar__links a[aria-current],
-.menu a[aria-current] {
-  color: var(--text);
-}
-
-@media (min-width: 760px) {
-  .bar__links {
-    display: block;
-  }
-
-  .bar__menu {
-    display: none;
-  }
-}
-
-.bar__menu {
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--muted);
-  border-radius: 6px;
-  background: transparent;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.bar__menu:hover {
-  background: var(--raise);
-}
-
-.bar__menu:active {
-  background: var(--line);
-}
-
-/* The 3D switch: a label, a track and a thumb, in a 44 px target. */
-.switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.switch__track {
-  position: relative;
-  flex: none;
-  width: 36px;
-  height: 20px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--raise);
-  transition: border-color var(--t), background-color var(--t);
-}
-
-.switch__thumb {
+.aloud {
   position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--muted);
-  transition: transform var(--t), background-color var(--t);
-}
-
-.switch[aria-checked='true'] {
-  color: var(--text);
-}
-
-.switch[aria-checked='true'] .switch__track {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 22%, var(--ground));
-}
-
-.switch[aria-checked='true'] .switch__thumb {
-  background: var(--accent);
-  transform: translateX(16px);
-}
-
-.switch:hover {
-  color: var(--text);
-}
-
-.switch:hover .switch__track {
-  border-color: var(--muted);
-}
-
-.switch[aria-checked='true']:hover .switch__track {
-  border-color: var(--accent);
-}
-
-.switch:active .switch__thumb {
-  background: var(--text);
-}
-
-.switch[aria-disabled='true'] {
-  cursor: default;
-  opacity: 0.6;
-}
-
-/* The phone menu: a plain full-width list under the bar */
-
-.menu {
-  position: fixed;
-  inset: var(--bar) 0 0;
-  z-index: 9;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 8px 24px 32px;
-  background: var(--ground);
-}
-
-.menu a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 1.25rem;
-  text-decoration: none;
-}
-
-.menu ul ul {
-  padding: 0 0 8px 16px;
-}
-
-.menu ul ul a {
-  min-height: 44px;
-  font-size: 1rem;
-  color: var(--muted);
-}
-
-@media (min-width: 760px) {
-  .menu {
-    display: none;
-  }
-}
-
-/* The frame: a text column and the stage */
-
-.frame {
-  position: relative;
-}
-
-.text {
-  background: var(--ground);
-  padding: 0 24px;
-  container-type: inline-size;
-  font-size: clamp(1.25rem, 0.75rem + 1vw, 1.5rem);
-  line-height: 1.45;
-}
-
-.stage {
-  position: sticky;
-  top: var(--bar);
-  z-index: 2;
-  height: 42svh;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  background: var(--ground);
-  border-bottom: 1px solid var(--line);
+  clip-path: inset(50%);
 }
-
-@media (max-width: 959.98px) {
-  .stage {
-    overflow: visible;
-    border-bottom: 0;
-  }
-
-  /* The text slides under the stage: it fades out at the stage's edge instead of being cut by a hairline. */
-  .stage::after {
-    content: '';
-    position: absolute;
-    inset: 100% 0 auto;
-    height: 28px;
-    background: linear-gradient(var(--ground), transparent);
-    pointer-events: none;
-  }
+h2,
+h3,
+.button {
+  font-family: var(--display);
+  font-weight: 750;
 }
-
-@media (min-width: 960px) {
-  .frame {
-    display: flex;
-    align-items: flex-start;
-  }
-
-  .text {
-    flex: 0 0 44%;
-    min-width: 0;
-    padding: 0 56px;
-  }
-
-  .stage {
-    order: 2;
-    flex: 0 0 56%;
-    height: calc(100svh - var(--bar));
-    border-bottom: 0;
-  }
-}
-
-/* Stills: the incoming one fades in over the outgoing one, which is dropped when it is done. */
-
-.stage__still {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 0s linear 300ms;
-}
-
-.stage__still.is-on {
-  z-index: 1;
-  opacity: 1;
-  transition: opacity 300ms cubic-bezier(0.22, 0.61, 0.24, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stage__still,
-  .stage__still.is-on {
-    transition: none;
-  }
-}
-
-/* The live canvas: above the stills, in the mount. It is shown (fading over the still) only once its object has drawn. */
-.stage__mount {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-}
-
-.stage__mount canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 300ms cubic-bezier(0.22, 0.61, 0.24, 1);
-}
-
-.stage__mount canvas[data-ready] {
-  opacity: 1;
-}
-
-/* On a project page the object turns when dragged: horizontal drags are ours, vertical ones still scroll the page. */
-.stage__mount {
-  touch-action: pan-y;
-}
-
-.stage__mount[data-hit] {
-  cursor: pointer;
-}
-
-.stage__mount[data-turn] {
-  touch-action: pan-y;
-  cursor: grab;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.stage__mount[data-turn]:active {
-  cursor: grabbing;
-}
-
-.stage__mount:focus-visible {
-  outline-offset: -4px;
-}
-
-/* No visible rectangle: the picture, still or live, fades into the page's ground at every edge. */
-.stage__still,
-.stage__mount canvas {
-  /* eased stops (a smoothstep), so the fade has no corner where it ends that the eye can trace on the dark */
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / 0.03) 0.8%, rgb(0 0 0 / 0.13) 1.8%, rgb(0 0 0 / 0.3) 2.8%, rgb(0 0 0 / 0.55) 3.9%, rgb(0 0 0 / 0.8) 5%, rgb(0 0 0 / 0.95) 6.2%, #000 7.5%, #000 92.5%, rgb(0 0 0 / 0.95) 93.8%, rgb(0 0 0 / 0.8) 95%, rgb(0 0 0 / 0.55) 96.1%, rgb(0 0 0 / 0.3) 97.2%, rgb(0 0 0 / 0.13) 98.2%, rgb(0 0 0 / 0.03) 99.2%, transparent), linear-gradient(180deg, transparent 0, rgb(0 0 0 / 0.03) 0.8%, rgb(0 0 0 / 0.13) 1.8%, rgb(0 0 0 / 0.3) 2.8%, rgb(0 0 0 / 0.55) 3.9%, rgb(0 0 0 / 0.8) 5%, rgb(0 0 0 / 0.95) 6.2%, #000 7.5%, #000 92.5%, rgb(0 0 0 / 0.95) 93.8%, rgb(0 0 0 / 0.8) 95%, rgb(0 0 0 / 0.55) 96.1%, rgb(0 0 0 / 0.3) 97.2%, rgb(0 0 0 / 0.13) 98.2%, rgb(0 0 0 / 0.03) 99.2%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / 0.03) 0.8%, rgb(0 0 0 / 0.13) 1.8%, rgb(0 0 0 / 0.3) 2.8%, rgb(0 0 0 / 0.55) 3.9%, rgb(0 0 0 / 0.8) 5%, rgb(0 0 0 / 0.95) 6.2%, #000 7.5%, #000 92.5%, rgb(0 0 0 / 0.95) 93.8%, rgb(0 0 0 / 0.8) 95%, rgb(0 0 0 / 0.55) 96.1%, rgb(0 0 0 / 0.3) 97.2%, rgb(0 0 0 / 0.13) 98.2%, rgb(0 0 0 / 0.03) 99.2%, transparent), linear-gradient(180deg, transparent 0, rgb(0 0 0 / 0.03) 0.8%, rgb(0 0 0 / 0.13) 1.8%, rgb(0 0 0 / 0.3) 2.8%, rgb(0 0 0 / 0.55) 3.9%, rgb(0 0 0 / 0.8) 5%, rgb(0 0 0 / 0.95) 6.2%, #000 7.5%, #000 92.5%, rgb(0 0 0 / 0.95) 93.8%, rgb(0 0 0 / 0.8) 95%, rgb(0 0 0 / 0.55) 96.1%, rgb(0 0 0 / 0.3) 97.2%, rgb(0 0 0 / 0.13) 98.2%, rgb(0 0 0 / 0.03) 99.2%, transparent);
-  mask-composite: intersect;
-}
-
-/* Once the canvas has drawn the current object it replaces the still (after its own fade-in); the still is the fallback. */
-.stage:has(canvas[data-ready]) .stage__still {
-  opacity: 0;
-  transition: opacity 0s linear 300ms;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stage__mount canvas {
-    transition: none;
-  }
-
-  .stage:has(canvas[data-ready]) .stage__still {
-    transition: none;
-  }
-}
-
-/* The project index, top right of the stage (desktop only) */
-
-.index {
-  display: none;
-}
-
-@media (min-width: 1100px) {
-  .index {
-    display: block;
-    visibility: hidden;
-    opacity: 0;
-    transition: opacity 300ms cubic-bezier(0.22, 0.61, 0.24, 1), visibility 0s linear 300ms;
-    position: fixed;
-    top: calc(var(--bar) + 20px);
-    right: 28px;
-    z-index: 3;
-    font-size: 0.875rem;
-  }
-
-  .index.is-on {
-    visibility: visible;
-    opacity: 1;
-    transition: opacity 300ms cubic-bezier(0.22, 0.61, 0.24, 1);
-  }
-
-  .index a {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    min-height: 34px;
-    padding-right: 14px;
-    border-right: 2px solid transparent;
-    color: var(--muted);
-    text-align: right;
-    text-decoration: none;
-  }
-
-  .index a[aria-current='true'] {
-    border-right-color: var(--accent);
-    color: var(--text);
-    font-weight: 600;
-  }
-}
-
-@media (min-width: 1100px) and (pointer: coarse) {
-  .index a {
-    min-height: 44px;
-  }
-}
-
-.stage-hint {
-  display: none;
-}
-
-@media (min-width: 960px) {
-  .stage-hint {
-    display: block;
-    position: fixed;
-    right: 0;
-    bottom: 24px;
-    z-index: 3;
-    width: 56%;
-    color: var(--muted);
-    font-size: 0.875rem;
-    text-align: center;
-    pointer-events: none;
-  }
-}
-
-/* Sections and type in the text column */
-
-.sec {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  position: relative;
-  padding: 72px 0;
-}
-
-.sec,
-.projects {
-  scroll-margin-top: var(--top);
-}
-
-@media (min-width: 960px) {
-  .sec {
-    min-height: calc(100svh - var(--bar));
-    padding: 56px 0;
-  }
-}
-
-.text p {
-  max-width: 30em;
-  margin-bottom: 1em;
-}
-
-/* Wide windows: the column's content stops at a comfortable measure instead of stretching with the window. */
-.text > .sec,
-.text > .projects,
-.text > .case {
-  max-width: 34em;
-}
-
-.display {
-  max-width: 100%;
-  margin: 0 0 0.3em;
-  font-size: clamp(3rem, 21.4cqi, 7rem);
-  font-weight: 600;
-  font-stretch: 76%;
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  overflow-wrap: break-word;
-  text-wrap: balance;
-}
-
-.text .meta {
-  margin-bottom: 0.75em;
-  color: var(--muted);
-  font-size: 0.8em;
-}
-
-.sec > .meta:last-of-type {
-  margin-bottom: 0;
-}
-
-.hint {
-  margin: 2rem 0 0;
-  color: var(--muted);
-  font-size: 0.8em;
-  transition: opacity 300ms cubic-bezier(0.22, 0.61, 0.24, 1);
-}
-
-/* Not the project on the stage: still there (the page keeps its height), not shown. */
-.hint--idle {
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hint {
-    transition: none;
-  }
-}
-
-/* Stepped sections (education, work): a heading, then one block per school or job, each about a screen */
-
-.sec--steps {
-  justify-content: flex-start;
-  min-height: 0;
-}
-
-.step {
-  display: flex;
-  flex-direction: column;
-  /* From the top: the first entry follows its heading at the same distance in education and in work (each box is still the
-     same height, so the stage plateaus do not move). */
-  justify-content: flex-start;
-  align-items: flex-start;
-  min-height: 62svh;
-  padding: 24px 0;
-}
-
-/* One rhythm in an entry, on an 8 px grid: date, 16, title, 12, role, 8, remark, 16, points. */
-.step > .meta {
-  margin: 0 0 16px;
-}
-
-.step__title {
-  margin: 0 0 12px;
-  font-size: 1.5em;
-  font-weight: 600;
-  font-stretch: 85%;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-.step > p {
-  margin-bottom: 8px;
-}
-
-.step__role {
-  color: var(--muted);
-}
-
-.points {
-  max-width: 30em;
-  margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.8em;
-  line-height: 1.4;
-}
-
-.points li {
-  margin: 0 0 8px;
-  padding: 8px 0 8px 16px;
-  border-left: 2px solid var(--line);
-  color: var(--muted);
-}
-
-.points li:focus-visible {
-  outline-offset: 0;
-}
-
-.points li.is-lit,
-.points li:hover {
-  border-left-color: var(--accent);
-  color: var(--text);
-}
-
-.skills {
-  padding: 56px 0 24px;
-  font-size: 0.8em;
-}
-
-.skills dl {
-  max-width: 30em;
-}
-
-.skills dl div {
-  display: grid;
-  grid-template-columns: 7.5em 1fr;
-  gap: 0 1em;
-  padding: 0.6em 0;
-  border-top: 1px solid var(--line);
-}
-
-.skills dt {
-  color: var(--muted);
-}
-
-.skills dd {
-  margin: 0;
-}
-
-/* The links: one real link per keycap */
-
-.links {
-  width: 100%;
-  max-width: 30em;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.link {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1em;
-  min-height: 56px;
-  padding: 12px 0 12px 14px;
-  border-left: 2px solid transparent;
-  border-top: 1px solid var(--line);
-  text-decoration: none;
-}
-
-.links li:last-child .link {
-  border-bottom: 1px solid var(--line);
-}
-
-.link__label {
-  font-weight: 600;
-}
-
-.link__detail {
-  color: var(--muted);
-  font-size: 0.8em;
-}
-
-.link:hover,
-.link.is-lit {
-  border-left-color: var(--accent);
-  background: var(--raise);
-}
-
-.link:active {
-  background: var(--line);
-}
-
-.link:focus-visible {
-  outline-offset: -2px;
-}
-
-/* Buttons */
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 16px;
-  margin-top: 1.75rem;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 24px;
-  border: 1px solid var(--text);
-  border-radius: 6px;
-  font-size: 1.0625rem;
-  font-weight: 600;
+h2 {
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.75rem);
   line-height: 1;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.btn--solid {
-  background: var(--text);
-  color: var(--ground);
-}
-
-.btn--solid:hover {
-  background: var(--muted);
-  border-color: var(--muted);
-}
-
-.btn--solid:active {
-  background: var(--line);
-  border-color: var(--line);
-  color: var(--text);
-}
-
-.btn--line {
-  border-color: var(--muted);
-  color: var(--text);
-}
-
-.btn--line:hover {
-  border-color: var(--text);
-  background: var(--raise);
-}
-
-.btn--line:active {
-  background: var(--line);
-}
-
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  color: var(--muted);
-  font-size: 0.8em;
-}
-
-.status::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-/* The project page */
-
-.case {
-  padding: 32px 0 0;
-}
-
-@media (min-width: 960px) {
-  .case {
-    padding-top: 48px;
-  }
-}
-
-.back {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-bottom: 1.25rem;
-  color: var(--muted);
-  font-size: 0.8em;
-}
-
-.back:hover {
-  color: var(--text);
-}
-
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem 2.5rem;
-  margin: 2.5rem 0 1rem;
-  padding: 1.25rem 0;
-  border-block: 1px solid var(--line);
-}
-
-.facts div:last-child {
-  flex-basis: 100%;
-}
-
-.facts dt {
-  color: var(--muted);
-  font-size: 0.8em;
-}
-
-.case h2 {
-  margin: 2.5rem 0 0.5rem;
-  font-size: 1.125em;
-  font-weight: 600;
-}
-
-.next {
-  display: block;
-  margin-top: 4rem;
-  padding: 2rem 0 5rem;
-  border-top: 1px solid var(--line);
-  text-decoration: none;
-}
-
-.next__label {
-  display: block;
-  margin-bottom: 0.5rem;
-  color: var(--muted);
-  font-size: 0.8em;
-}
-
-.next__name {
-  display: block;
-  font-size: clamp(2.25rem, 12cqi, 4rem);
-  font-weight: 600;
-  font-stretch: 76%;
-  line-height: 0.95;
+  font-stretch: 112%;
   letter-spacing: -0.02em;
+}
+h3 {
+  font-size: 1.375rem;
+  line-height: 1.15;
+  font-stretch: 92%;
   text-wrap: balance;
 }
-
-.next:active .next__name {
-  color: var(--muted);
+.button {
+  display: inline-block;
+  padding: 0.7em 1.1em 0.75em;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1rem;
+  line-height: 1.2;
+  font-stretch: 100%;
+  text-decoration: none;
+  transition: background-color 0.15s;
 }
-
-.next:hover .next__name {
+.button:hover {
+  background: #3a2f8f;
+}
+.quiet {
+  padding: 0.5em 0;
+  border: 0;
+  background: none;
   text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.12em;
+  text-underline-offset: 0.2em;
 }
-
-/* The error page (components/ErrorBoundary.jsx): outside the frame, so it sets its own measure */
-.fail {
-  max-width: 34em;
-  margin: 0 auto;
-  padding: 96px 24px;
-}
-
-.fail__title {
-  margin-bottom: 0.5em;
-  font-size: clamp(2rem, 8vw, 3.5rem);
-  font-weight: 600;
-  font-stretch: 85%;
-  line-height: 1;
-}
-
-.fail p {
-  margin-bottom: 1.25em;
-}
-
-/* A way past the bar and into the page, for the keyboard: the first tab stop, seen only when it has focus */
 .skip {
   position: fixed;
-  top: 8px;
-  left: 8px;
-  z-index: 20;
-  padding: 12px 18px;
-  border-radius: 6px;
-  background: var(--text);
-  color: var(--ground);
-  font-weight: 600;
-  text-decoration: none;
-  transform: translateY(-200%);
+  z-index: 9;
+  top: 0;
+  left: 0;
+  padding: 0.75rem 1rem;
+  background: var(--paper);
+  transform: translateY(-110%);
 }
-
 .skip:focus {
   transform: none;
 }
 
-#main:focus {
-  outline: none;
+/* ── the sheet ─────────────────────────────────────────────────────────────────────────────────────────────────── */
+
+main {
+  --cols: 4;
+  --m: 2; /* the least margin of blank paper round the stamps, in perforations */
+  /* Whole pixels, so every hole lands the same way; on a tall monitor the first two rows fill the window. */
+  --p: round(down, min(100cqw / (var(--cols) * 20 + var(--m) * 2), max(21px, 1.92svh)), var(--grid));
+  --grid: 1px;
+  --wide: calc(var(--p) * 75.8); /* from the left edge of a stamp's lettering to the right edge: everything below keeps to it */
+}
+.sheet {
+  --r: calc(var(--p) * 0.29);
+  --hole: #0000 calc(var(--r) - 0.4px), #000 calc(var(--r) + 0.4px);
+  --side: min(50cqw - var(--p) * var(--cols) * 10, var(--p) * var(--m) + 42px); /* paper takes up what the rounding left over */
+  --head: calc(round(up, max(3.25rem, var(--p) * 3), 1px));
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), calc(var(--p) * 20));
+  justify-content: center;
+}
+@media (min-resolution: 2dppx) {
+  main {
+    --grid: 0.5px;
+  }
+}
+/* A stamp's four edges, each a row of half holes. Down the sides they stretch to fit, should large text make a row taller. */
+.perf {
+  background: var(--paper);
+  mask:
+    radial-gradient(circle at 50% 0, var(--hole)) 0 0 / var(--p) 100%,
+    radial-gradient(circle at 50% 100%, var(--hole)) 0 0 / var(--p) 100%,
+    radial-gradient(circle at 0 50%, var(--hole)) 0 0 / 100% var(--p) round,
+    radial-gradient(circle at 100% 50%, var(--hole)) 0 0 / 100% var(--p) round;
+  mask-composite: intersect;
+}
+/* The selvage: the blank paper round the outside, with the other half of each hole. */
+.selvage {
+  grid-column: 1 / -1;
+  background: var(--paper);
+  mask: radial-gradient(circle at 50% 100%, var(--hole)) 0 0 / var(--p) 100%;
+}
+.selvage--foot {
+  height: calc(var(--p) * 2);
+  mask: radial-gradient(circle at 50% 0, var(--hole)) 0 0 / var(--p) 100%;
+}
+.sheet::before,
+.sheet::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: var(--side);
+  background: var(--paper);
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% var(--head) no-repeat,
+    linear-gradient(#000 0 0) 0 100% / 100% calc(var(--p) * 2) no-repeat,
+    radial-gradient(circle at var(--holes) 50%, var(--hole)) 0 var(--head) / 100% var(--p);
+}
+.sheet::before {
+  --holes: 100%;
+  right: calc(50% + var(--p) * var(--cols) * 10);
+}
+.sheet::after {
+  --holes: 0%;
+  left: calc(50% + var(--p) * var(--cols) * 10);
+}
+.selvage nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(0.9rem, 2.4vw, 2rem);
+  height: var(--head);
+  padding-inline: var(--p);
+  font-size: clamp(1rem, calc(var(--p) * 0.8), 1.375rem);
+}
+.selvage nav a {
+  padding-block: 0.6rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.selvage nav a:hover {
+  text-decoration: underline;
 }
 
-/* The heading the "Projects" link lands on, above the first project */
-.projects__title {
-  margin: 0 0 24px;
-  color: var(--muted);
-  font-size: 1.25rem;
-  font-weight: 600;
-  font-stretch: 85%;
+.title {
+  grid-column: 1 / span 2;
+  grid-row: 2 / span 2;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--p) * 2.4) calc(var(--p) * 2.7) calc(var(--p) * 2.4) calc(var(--p) * 2.1);
+}
+.lockup {
+  display: block;
+  margin-right: calc(var(--p) * -0.6); /* the letters fill the measure; the slack means only a reader's own spacing breaks them */
+  overflow-wrap: anywhere;
+  font: 800 calc(var(--p) * var(--size)) / 0.94 var(--display);
+  font-stretch: var(--width);
   letter-spacing: -0.01em;
 }
+.title__name {
+  margin-top: calc(var(--p) * -1.6);
+}
+.title .lockup {
+  line-height: 1.06; /* clears the tail of the y */
+}
+.title__text {
+  max-width: 25em;
+  margin-top: auto;
+  font-size: clamp(1.0625rem, calc(var(--p) * 1.32), 2.25rem);
+  line-height: 1.4;
+}
+.title__text p + p {
+  margin-top: 0.6em;
+}
+.title__text .button {
+  margin-top: 1.4em;
+  font-size: clamp(1rem, calc(var(--p) * 1.05), 1.75rem);
+}
+.title__how {
+  max-width: 34em;
+  margin-top: 1.6em;
+  font-size: max(1rem, calc(var(--p) * 0.92));
+}
+.title__how--mouse {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .title__how {
+    display: none;
+  }
+  .title__how--mouse {
+    display: block;
+  }
+}
 
+.stamps {
+  display: contents;
+}
+.stamp {
+  position: relative;
+  min-height: calc(var(--p) * 25);
+}
+.stamp[data-wide] {
+  grid-column: span 2;
+}
+.stamp__face {
+  position: absolute;
+  inset: 0;
+  padding: var(--p);
+  color: var(--type);
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.stamp__field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: calc(var(--p) * 1.1);
+  background: var(--ground);
+  overflow: hidden;
+}
+.stamp__name {
+  position: relative;
+  margin-top: calc(var(--p) * -0.35);
+}
+.stamp__foot {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: last baseline;
+  gap: 0.5em;
+  font-size: max(0.75rem, calc(var(--p) * 0.86));
+  font-weight: 500;
+  line-height: 1.25;
+}
+.stamp__foot > :first-child {
+  text-wrap: balance;
+}
+.stamp[data-wide] .stamp__foot > :first-child {
+  max-width: calc(var(--p) * 12); /* beside the object, not across it */
+}
+.stamp__value {
+  font: 800 max(0.875rem, calc(var(--p) * 1.3)) / 1 var(--display);
+  font-stretch: 110%;
+}
+.stamp__field--blank {
+  background: none;
+  color: var(--ink);
+  outline: 1.5px dashed color-mix(in srgb, var(--ink) 45%, transparent);
+  outline-offset: -1.5px;
+}
+.stamp__face:focus-visible {
+  outline: none;
+}
+.stamp__face:focus-visible .stamp__field {
+  outline: 4px solid; /* in the stamp's lettering */
+  outline-offset: -8px;
+}
+.stamp[data-gone] .stamp__face,
+.stamp[data-gone] .picture canvas {
+  visibility: hidden;
+}
+.stamp__gap {
+  position: absolute;
+  inset: calc(var(--p) * 2);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  color: var(--paper);
+  text-align: center;
+  text-wrap: balance;
+}
+.stamp__gap button {
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* A picture: the printed still, and over it the live one once a pointer has woken it. */
+.picture,
+.picture > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.picture img {
+  object-fit: contain;
+}
+.picture canvas {
+  visibility: hidden;
+}
+.picture canvas[data-live] {
+  visibility: visible;
+}
+.picture:has(canvas[data-live]) img {
+  visibility: hidden;
+}
+/* The sheet goes through the press once, on arrival: the colours are down already, the line work rolls on after. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-arrived]) .picture img {
+    animation: roll 0.9s var(--ease) both;
+  }
+  .stamp:nth-child(3n + 2) .picture img {
+    animation-delay: 0.12s;
+  }
+  .stamp:nth-child(3n) .picture img {
+    animation-delay: 0.24s;
+  }
+}
+@keyframes roll {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* ── the record ────────────────────────────────────────────────────────────────────────────────────────────────── */
+
+.record {
+  padding: clamp(4rem, 9vw, 8rem) 0;
+  background: var(--sky);
+}
+.record > * {
+  max-width: var(--wide);
+  margin-inline: auto;
+}
+.record > h2:not(:first-child) {
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+.entries {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 1fr) minmax(0, 1.25fr);
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+}
+.entry + .entry {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.entry__what,
+.entry__points {
+  padding-top: 4.5rem;
+}
+.entry__what p {
+  max-width: 34rem;
+}
+.entry__what h3 {
+  margin-block: 0.25rem 0.5rem;
+}
+.when {
+  font-weight: 600;
+}
+.entry__points li + li {
+  margin-top: 0.7rem;
+}
+.postmark {
+  position: relative;
+  color: var(--ink);
+}
+.postmark__ring {
+  width: 11.5rem;
+  aspect-ratio: 1;
+  overflow: visible;
+  rotate: -9deg;
+}
+.entry:nth-child(2) .postmark__ring {
+  rotate: 6deg;
+}
+.entry:nth-child(3) .postmark__ring {
+  rotate: -3deg;
+}
+.postmark circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.postmark text {
+  fill: currentColor;
+  text-anchor: middle;
+}
+.postmark__place {
+  font: 800 11px var(--display);
+  font-stretch: 105%;
+  letter-spacing: 0.06em;
+}
+.postmark__date {
+  font: 800 17px var(--display);
+  font-stretch: 92%;
+  dominant-baseline: central;
+}
+.postmark__date[data-long] {
+  font-size: 11px;
+}
+/* The bars that cancel a stamp are the rule across the top of each entry. */
+.entry .postmark {
+  display: block;
+}
+.postmark__bars {
+  position: absolute;
+  top: 1.4rem;
+  left: 11.9rem;
+  height: 2.1rem;
+  width: calc(var(--wide) - 11.9rem);
+  background: currentColor;
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='98' height='34' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M-24.5 7q12.25 10 24.5 0t24.5 0t24.5 0t24.5 0t24.5 0t24.5 0M-24.5 17q12.25 10 24.5 0t24.5 0t24.5 0t24.5 0t24.5 0t24.5 0M-24.5 27q12.25 10 24.5 0t24.5 0t24.5 0t24.5 0t24.5 0t24.5 0'/%3E%3C/svg%3E");
+  mask: var(--wave) 0 0 / 98px 34px repeat-x;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .entry .postmark__ring {
+      animation: strike linear both;
+      animation-timeline: view();
+      animation-range: entry 40% entry 100%;
+    }
+    .entry .postmark__bars {
+      animation: ink linear both;
+      animation-timeline: view();
+      animation-range: entry 90% cover 40%;
+    }
+  }
+}
+@keyframes strike {
+  from {
+    scale: 1.35;
+    opacity: 0;
+  }
+  70% {
+    scale: 0.97;
+    opacity: 1;
+  }
+}
+@keyframes ink {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.entries--schools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+}
+.entry.entry--school {
+  display: block;
+  margin: 0;
+}
+.entry--school .entry__what {
+  padding-top: 1.25rem;
+}
+.entry--school .postmark__ring {
+  width: 8.5rem;
+}
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.75rem clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+dt {
+  font-weight: 600;
+}
+
+/* ── the postcard ──────────────────────────────────────────────────────────────────────────────────────────────── */
+
+.write {
+  padding: clamp(4rem, 9vw, 8rem) 0 clamp(3rem, 6vw, 5rem);
+  background: #f4b61f;
+}
+.write > * {
+  max-width: var(--wide);
+  margin-inline: auto;
+}
+.write__name {
+  font-size: calc(var(--wide) / 8.5); /* as wide as the card */
+  font-weight: 800;
+  font-stretch: 105%;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+.card {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  margin-top: 1.25rem;
+  overflow: clip;
+  background: var(--paper);
+  box-shadow: 0 1px 0 rgb(26 20 70 / 0.25), 0 1.5rem 2.5rem -1.5rem rgb(80 40 0 / 0.55);
+}
+.card > * {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+.card__message {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-right: 2px solid var(--ink);
+  margin-block: clamp(1.25rem, 3vw, 2.5rem);
+  padding-block: 0;
+}
+.card__message label {
+  font-weight: 600;
+}
+.card__message textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 14rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  resize: vertical;
+  color: var(--ink);
+  font: 400 1.1875rem / 2.25rem var(--text);
+  background: repeating-linear-gradient(#0000 0 calc(2.25rem - 1px), color-mix(in srgb, var(--ink) 28%, transparent) 0 2.25rem) local;
+}
+.card__message textarea:focus-visible {
+  outline-offset: 6px;
+}
+.card__address {
+  display: grid;
+  gap: 1.75rem;
+  align-content: space-between;
+}
+.slot {
+  position: relative;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 9.5rem;
+  aspect-ratio: 4 / 5;
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 60%, transparent);
+  text-align: center;
+  text-wrap: balance;
+}
+.slot[data-filled] {
+  border-color: #0000;
+}
+.slot:has(img[data-wide]) {
+  width: 15.2rem;
+  aspect-ratio: 8 / 5;
+}
+.slot img {
+  width: 100%;
+  height: 100%;
+  rotate: -2deg;
+  filter: drop-shadow(0 1px 1px rgb(26 20 70 / 0.35));
+}
+.slot .postmark {
+  position: absolute;
+  left: -4.2rem;
+  bottom: -1rem;
+  width: 7rem;
+  mix-blend-mode: multiply;
+}
+.slot .postmark__ring {
+  width: 7rem;
+}
+.slot .postmark__place {
+  font-size: 9.5px;
+  letter-spacing: 0;
+}
+.slot .postmark__bars {
+  top: 2.2rem;
+  left: 7rem;
+  width: 8.2rem;
+  rotate: -9deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slot .postmark {
+    animation: thump 0.36s 0.18s var(--ease) both;
+  }
+}
+@keyframes thump {
+  from {
+    scale: 1.5;
+    opacity: 0;
+  }
+  60% {
+    scale: 0.96;
+    opacity: 1;
+  }
+}
+address {
+  display: grid;
+  font-style: normal;
+  font-size: 1.1875rem;
+}
+address span {
+  padding-block: 0.35rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  overflow-wrap: anywhere;
+}
+.card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+.coil {
+  min-width: 0;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+.coil legend {
+  padding: 0;
+}
+.coil__strip {
+  --h: max(7.5rem, calc(var(--wide) / 8.8)); /* eleven stamps' widths, where they all fit */
+  display: flex;
+  margin: 0.75rem calc((var(--wide) - 100cqw) / 2) 0; /* the strip runs out of the window */
+  padding: 0.75rem calc((100cqw - var(--wide)) / 2) 1.25rem;
+  overflow-x: auto;
+}
+.coil button {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  transition: translate 0.2s var(--ease);
+}
+.coil button:hover {
+  translate: 0 -4px;
+}
+.coil button[aria-pressed='true'] {
+  translate: 0 -10px;
+  outline: 3px solid var(--ink);
+}
+.coil img {
+  width: auto;
+  height: var(--h);
+}
+.links {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.links h3 {
+  font: 600 1.0625rem / 1.5 var(--text);
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 2px solid;
+}
+.links ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.5rem 2rem;
+}
+.links h3 + ul {
+  margin-top: 0.5rem;
+}
+.links a {
+  display: block;
+  padding-block: 0.5rem;
+  text-decoration: none;
+}
+.links span:first-child {
+  display: block;
+  font: 750 1.375rem / 1.2 var(--display);
+}
+.links a:hover span:first-child {
+  text-decoration: underline;
+}
+
+/* ── carrying a stamp ──────────────────────────────────────────────────────────────────────────────────────────── */
+
+.flight {
+  position: fixed;
+  z-index: 8;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.flight canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+.tray {
+  position: fixed;
+  z-index: 7;
+  right: clamp(1rem, 3vw, 2.5rem);
+  bottom: 0;
+  width: min(23rem, 100cqw - 2rem);
+  padding: 1.25rem;
+  overflow: clip; /* the postmark runs off the card */
+  background: var(--paper);
+  box-shadow: 0 0 0 1px rgb(26 20 70 / 0.12), 0 -0.5rem 2.5rem rgb(26 20 70 / 0.35);
+  transform: translateY(105%);
+  transition: transform 0.35s var(--ease);
+  visibility: hidden;
+  transition-behavior: allow-discrete;
+}
+.tray[data-open] {
+  transform: none;
+  visibility: visible;
+}
+.tray[data-near] .slot {
+  border: 3px solid var(--post);
+}
+.tray__card {
+  display: flex;
+  justify-content: flex-end;
+  height: 9.5rem;
+  margin-bottom: 1.5rem;
+  transition: height 0.35s var(--ease), margin 0.35s var(--ease), opacity 0.2s;
+  background: linear-gradient(var(--ink) 0 0) 0 40% / 6rem 1px, linear-gradient(var(--ink) 0 0) 0 62% / 6rem 1px, linear-gradient(var(--ink) 0 0) 0 84% / 6rem 1px;
+  background-repeat: no-repeat;
+}
+.tray[data-folded] .tray__card {
+  height: 0;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+.tray .slot {
+  width: 7.6rem;
+}
+.tray .slot:has(img[data-wide]) {
+  width: 12rem;
+}
+.tray__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── one stamp ─────────────────────────────────────────────────────────────────────────────────────────────────── */
+
+.case {
+  display: flow-root;
+  background: var(--paper);
+  min-height: 100vh;
+}
+.case__field {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 1fr auto;
+  min-height: 100svh;
+  padding: 0 var(--edge) clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--ground);
+  color: var(--type);
+  --focus: var(--type);
+  overflow: clip;
+}
+.case__nav {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-block: 0.9rem;
+  z-index: 2;
+}
+.case__nav a {
+  padding-block: 0.4rem;
+}
+.case__name {
+  grid-column: 1 / -1;
+  --p: calc((100cqw - 2 * var(--edge)) / 75);
+}
+.case__line {
+  display: block;
+  white-space: nowrap;
+  font: 800 calc(var(--p) * var(--size)) / 0.95 var(--display);
+  font-stretch: var(--width);
+  letter-spacing: -0.01em;
+}
+.case__block {
+  display: none;
+}
+/* The stage is the space left for the object; the engraving is a picture as tall as the field, in front of the title. */
+.stage {
+  grid-row: 3;
+  grid-column: 1 / -1;
+  position: relative;
+  min-height: min(62svh, 46rem);
+  margin: calc(var(--edge) * -0.6) calc(var(--edge) * -1) calc(var(--edge) * -0.5);
+}
+.stage[data-live] {
+  visibility: hidden;
+}
+.engraving {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: min(100%, 130svh);
+  translate: -50%;
+  touch-action: pan-y;
+}
+.engraving[data-live] {
+  cursor: grab;
+}
+.engraving[data-over=''] {
+  cursor: pointer;
+}
+.engraving[data-live]:active {
+  cursor: grabbing;
+}
+.engraving:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -8px;
+}
+.stage {
+  container-type: size;
+}
+.stage img {
+  position: absolute; /* placed by stillOnStage() in content/plates.js */
+  left: 50%;
+  height: min(var(--by-height) * 100cqh, var(--by-width) * 100cqw);
+}
+.engraving canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.case__remark,
+.case__hint {
+  position: relative; /* over the engraving, which has the whole window */
+  pointer-events: none;
+}
+.case__remark {
+  grid-row: 4;
+  grid-column: 1;
+  max-width: 26rem;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.3;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.case__hint {
+  grid-row: 4;
+  grid-column: 2;
+  align-self: end;
+  max-width: 17rem;
+  text-align: right;
+  text-wrap: balance;
+}
+@media (min-width: 900px) {
+  body:has(.tray[data-open]) .case__hint {
+    margin-bottom: 5rem; /* the corner card is under it */
+  }
+}
+@media (min-width: 1280px) and (min-aspect-ratio: 3 / 2) {
+  .stage {
+    grid-row: 3 / span 2; /* there is room beside the words */
+  }
+  .case__remark {
+    max-width: 19rem;
+  }
+}
+.case__story {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--edge) clamp(3rem, 7vw, 6rem);
+}
+.case__story h2 {
+  font-size: 1.5rem;
+  font-stretch: 100%;
+  letter-spacing: 0;
+}
+.case__story p {
+  max-width: 36rem;
+  margin-top: 0.75rem;
+  font-size: 1.1875rem;
+}
+.case__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem) var(--edge);
+  border-bottom: 2px solid;
+}
+.case__facts dd {
+  overflow-wrap: anywhere;
+}
+.case__next {
+  display: flex;
+  flex-wrap: wrap; /* a wide stamp on a phone has its name under it */
+  align-items: end;
+  gap: 0.75rem 1.25rem;
+  width: fit-content;
+  margin: 0 var(--edge) clamp(3rem, 6vw, 5rem);
+  text-decoration: none;
+}
+.case__next img {
+  width: auto;
+  height: 9rem;
+  filter: drop-shadow(0 2px 5px rgb(26 20 70 / 0.35));
+  transition: rotate 0.25s var(--ease);
+}
+.case__next:hover img {
+  rotate: -3deg;
+}
+.case__next strong {
+  display: block;
+  font: 750 1.375rem / 1.15 var(--display);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.lost {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.5rem;
+  min-height: 100svh;
+  padding: var(--edge);
+  background: var(--post);
+}
+.lost {
+  position: relative;
+  overflow: clip;
+}
+.lost .postmark {
+  position: absolute;
+  top: 9vh;
+  right: calc(var(--edge) + 14rem);
+}
+.lost .postmark__ring {
+  width: 14rem;
+}
+.lost .postmark__bars {
+  top: 4.6rem;
+  left: 14.4rem;
+  width: 100vw;
+}
+.lost h1 {
+  font: 800 clamp(2.5rem, 9.5cqw, 9rem) / 0.92 var(--display);
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease);
+}
 @media (prefers-reduced-motion: reduce) {
-  .bar__links a,
-  .menu a,
-  .index a,
-  .switch,
-  .switch__track,
-  .switch__thumb,
-  .bar__menu,
-  .btn,
-  .link,
-  .back,
-  .next,
-  .points li {
-    transition: none;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* A very large monitor is read from further away. */
+@media (min-width: 2200px) and (min-height: 1100px) {
+  html {
+    font-size: 125%;
+  }
+}
+
+/* ── smaller windows ───────────────────────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1099px) {
+  .entry {
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+  }
+  .entry__points {
+    grid-column: 2;
+    padding-top: 1.5rem;
+  }
+}
+@media (min-width: 900px) and (max-width: 999px) {
+  .title .title__how {
+    display: none;
+  }
+}
+@media (max-width: 899px) {
+  /* A narrow window gets a pane without its side margins: the outer teeth show against the desk. */
+  main {
+    --cols: 2;
+    --m: 0.25;
+    --wide: calc(100cqw - var(--edge) * 2);
+  }
+  .sheet::before,
+  .sheet::after {
+    content: none;
+  }
+  .selvage nav {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 0.75rem;
+    height: auto;
+    min-height: var(--head);
+    padding-inline: calc(var(--p) * 2.1);
+  }
+  .title {
+    grid-row: auto;
+    padding-block: calc(var(--p) * 2) calc(var(--p) * 3);
+  }
+  .title__name {
+    margin-top: 0;
+  }
+  .title__text {
+    margin-top: 1.5rem;
+  }
+  .lost .postmark {
+    right: calc(100% - 15rem);
+  }
+  .card {
+    grid-template-columns: 1fr;
+  }
+  .card__message {
+    order: 2;
+    margin: 0 clamp(1.25rem, 3vw, 2.5rem);
+    padding: 1.25rem 0;
+    border: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .card__address {
+    display: contents;
+  }
+  .card .slot {
+    order: 0;
+    margin: 1.25rem 1.25rem 0 auto;
+    padding: 0;
+  }
+  .card address {
+    order: 1;
+    padding: 0 1.25rem 1.5rem;
+  }
+  .card__actions {
+    order: 3;
+    padding: 0 1.25rem 1.5rem;
+  }
+  .case__line {
+    display: none;
+  }
+  .case__name {
+    --p: calc((100cqw - 2 * var(--edge)) / 15.8);
+    width: calc(var(--p) * 15.8);
+  }
+  .case__block {
+    display: block;
+  }
+  .case__hint {
+    grid-row: 5;
+    grid-column: 1;
+    margin-top: 0.75rem;
+    text-align: left;
+    max-width: none;
+  }
+  .case__story,
+  .case__facts {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 599px) {
+  .selvage nav a[href^='https'] {
+    display: none; /* GitHub and LinkedIn are under the postcard; there is room here for three */
+  }
+  /* The mark is as large as the date and place beside it. */
+  .entry {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+  }
+  .entry__what {
+    padding-top: 2.4rem;
+  }
+  .entry__points {
+    grid-column: 1 / -1;
+    padding-top: 1.25rem;
+  }
+  .entry .postmark__ring {
+    width: 6rem;
+  }
+  .entry .postmark__bars {
+    top: 0.5rem;
+    left: 6.3rem;
+    width: calc(var(--wide) - 6.3rem);
+    height: 1.4rem;
+    mask-size: 65px 1.4rem;
+  }
+}
+@media (max-width: 599px), (max-height: 599px) {
+  .tray[data-folded] {
+    right: 0;
+    width: 100%;
+    padding: 0.75rem 1.25rem;
+  }
+}
+@media (forced-colors: active) {
+  .stamp__field,
+  .button,
+  .card,
+  .card__message textarea {
+    border: 1px solid;
+  }
+}
+@media print {
+  .skip,
+  .tray,
+  .flight,
+  .coil,
+  .title__how,
+  .case__hint,
+  .card__message,
+  .engraving {
+    display: none;
+  }
+  .case__field {
+    min-height: 0;
+  }
+  .stage {
+    visibility: visible !important; /* the still: a canvas would be stretched to the sheet of paper */
+    min-height: 26rem;
+    margin-block: 1rem;
+  }
+  .postmark * {
+    animation: none !important;
+  }
+  .button {
+    border: 1px solid;
+    background: none;
+    color: inherit;
+  }
+  .stamp,
+  .entry,
+  .card {
+    break-inside: avoid;
   }
 }
