@@ -110,9 +110,9 @@ export const links = [
   { key: 'resume', label: 'Résumé', detail: 'PDF', href: person.resumePdf, download: true },
   { key: 'github', label: 'GitHub', detail: 'Remy-Post', href: person.github },
   { key: 'linkedin', label: 'LinkedIn', detail: 'remy-post', href: person.linkedin },
-  { key: 'tokens', label: 'Tokens', detail: 'tokens.remypost.me', href: 'https://tokens.remypost.me' },
-  { key: 'specs', label: 'Specs', detail: 'specs.remypost.me', href: 'https://specs.remypost.me' },
-  { key: 'earnings', label: 'Earnings', detail: 'earnings.remypost.me', href: 'https://earnings.remypost.me' },
+  { key: 'tokens', label: 'Tokens', detail: 'tokens.personal.remypost.me', href: 'https://tokens.personal.remypost.me' },
+  { key: 'specs', label: 'Specs', detail: 'specs.personal.remypost.me', href: 'https://specs.personal.remypost.me' },
+  { key: 'earnings', label: 'Earnings', detail: 'earnings.academic.remypost.me', href: 'https://earnings.academic.remypost.me' },
 ];
 
 /** In the order they appear on the page and in the index. */
