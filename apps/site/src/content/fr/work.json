@@ -25,7 +25,7 @@
       },
       {
         "name": "Publication à la fusion",
-        "text": "Une demande de tirage (pull request) fusionnée est configurée pour publier le site au moyen de GitHub Actions. Quand Actions n’est pas disponible, un script fait la même chose depuis mon Mac : il compile d’abord le commit dans des conteneurs verrouillés."
+        "text": "GitHub Actions est configuré pour publier le site à chaque fusion d’une demande de tirage (pull request). Quand Actions n’est pas disponible, un script fait la même chose depuis mon Mac : il compile d’abord le commit dans des conteneurs verrouillés."
       },
       {
         "name": "L’accessibilité dans les vérifications",
@@ -59,7 +59,7 @@
     "what": "Suite de gestion de projet",
     "kind": "Projet personnel",
     "year": "2026",
-    "status": null,
+    "status": "Hors ligne pour le moment",
     "stack": [
       "TypeScript",
       "React 19",
@@ -173,7 +173,7 @@
       },
       {
         "name": "Le planificateur est une fonction pure",
-        "text": "Le planificateur est une seule fonction JavaScript, sans réseau, sans horloge et sans hasard. Il travaille sur une grille de cinq minutes : les cours et les événements d’abord, puis les routines, puis l’étude et les marches. Un test vérifie que des exécutions répétées donnent le même résultat."
+        "text": "Le planificateur est une seule fonction JavaScript, sans réseau, sans horloge et sans hasard. Il travaille sur une grille de cinq minutes : les cours et les événements d’abord, puis les routines, puis l’étude et les promenades. Un test vérifie que des exécutions répétées donnent le même résultat."
       },
       {
         "name": "Choisir quoi étudier",
@@ -208,7 +208,7 @@
       "MCP"
     ],
     "hint": "Appuyez sur le clap pour le faire claquer. Faites glisser pour le tourner.",
-    "remark": "Un tableau de bord qui prépare une vidéo verticale pour cinq plateformes, avec une dernière étape à la main pour TikTok.",
+    "remark": "Un tableau de bord qui prépare une vidéo verticale pour six plateformes, avec une dernière étape à la main pour TikTok.",
     "problem": "Publier une courte vidéo partout oblige à refaire le téléversement et à réécrire la légende pour chaque plateforme. Les plateformes n’acceptent pas non plus les mêmes durées, les mêmes légendes ni les mêmes modes de connexion. Crosspost doit être le seul endroit où déposer une vidéo, voir ce que chaque plateforme recevra et savoir quand quelque chose a échoué.",
     "did": "J’ai créé un serveur Python avec un tableau de bord Web, un processus d’arrière-plan et un connecteur pour chaque plateforme. Il convertit la vidéo avec ffmpeg, adapte la légende à chaque plateforme et peut publier tout de suite ou à une heure choisie, puis recueillir les vues et les commentaires. Un serveur MCP permet à Claude de lire les résultats et de modifier les brouillons.",
     "result": "La première version est sur mon propre serveur depuis décembre 2026. Les connecteurs pour YouTube, Instagram, Facebook, Threads et X sont écrits. TikTok exige une dernière étape à la main. Un nouveau tableau de bord en React est en construction.",
@@ -235,7 +235,7 @@
       },
       {
         "name": "Claude prépare, une personne envoie",
-        "text": "Claude peut demander une publication, mais seule une personne connectée peut l’envoyer. Les commentaires d’inconnus pourraient contenir des instructions. Quand Claude en lit, les modifications qu’il apporte aux brouillons doivent donc aussi être approuvées pendant une journée."
+        "text": "Claude peut demander une publication, mais seule une personne connectée peut l’envoyer. Les commentaires d’inconnus pourraient contenir des instructions. Pendant une journée après cette lecture, les modifications que Claude apporte aux brouillons doivent donc aussi être approuvées."
       }
     ]
   },
@@ -272,7 +272,7 @@
     "remark": "Le site SharePoint Online d’une unité de la BFC Borden, modernisé avec ses services pendant mon stage coopératif.",
     "problem": "Le Centre de développement de l’instruction des Forces canadiennes (CDIFC), à la BFC Borden, avait un site SharePoint Online à moderniser. Ses services avaient besoin de pages conçues selon leurs propres exigences, et l’accès devait respecter les normes de gestion de l’information du ministère de la Défense nationale.",
     "did": "J’ai fait mon stage coopératif en TI de juin à août 2026. J’ai rencontré chaque service environ trois fois, créé ses pages, puis je les ai révisées avec lui avant leur mise en ligne. J’ai fait les sous-pages et les visuels de marque, configuré les autorisations au moyen de groupes et rédigé la procédure opérationnelle.",
-    "result": "Les pages des services ont été mises en ligne après ces révisions. À la fin du stage de 397,5 heures, le site avait un système d’autorisations à trois niveaux, et une procédure écrite couvrait la page de service, les dossiers de bibliothèque et les canaux Teams. J’ai créé le rapport Power BI pour le commandement de l’unité, et l’application pour le Centre de soutien à l’apprentissage.",
+    "result": "Les pages des services ont été mises en ligne après ces révisions. À la fin du stage de 397,5 heures, le site avait un système d’autorisations à trois niveaux, et une procédure écrite couvrait la page de service, les dossiers de bibliothèque et les canaux Teams. J’ai créé le rapport Power BI pour le commandement de l’unité, et l’application pour le Centre de soutien à l’apprentissage. Le site est interne à la Défense nationale, je ne peux donc pas le montrer ici.",
     "parts": [
       {
         "name": "Des rencontres avec chaque service",
@@ -344,7 +344,17 @@
         "name": "Un tableau reconstruit",
         "text": "Mon premier tableau utilisait le mauvais document pour 352 publications. Je l’ai reconstruit après avoir vu les premiers résultats de test, et le gain est passé de 2,8 % à 2,4 %. Le rapport le précise."
       }
-    ]
+    ],
+    "shots": {
+      "title": "Le rapport",
+      "text": null,
+      "items": {
+        "earnings": [
+          "earnings.academic.remypost.me",
+          "L’étude publiée donne d’abord sa réponse, puis passe en revue les publications suivies en direct (en anglais)."
+        ]
+      }
+    }
   },
   "watch-music": {
     "what": "Lecteur de musique Wear OS",
@@ -406,9 +416,9 @@
       "Docker"
     ],
     "hint": "Appuyez sur la pelouse pour la tondre. Faites glisser pour la tourner.",
-    "remark": "Le site de mon entreprise d’entretien de pelouse, avec une visite de terrain WebGL faite d’images et de cartes de profondeur Blender.",
+    "remark": "Le site de mon entreprise d’entretien de pelouse, avec une visite virtuelle du terrain en WebGL, faite d’images et de cartes de profondeur Blender.",
     "problem": "The Lawn Guy Bradford est ma propre entreprise d’entretien de pelouse à Bradford, en Ontario. J’en étais donc à la fois propriétaire et responsable du développement. Le site devait expliquer chaque service, recevoir les demandes de soumission et affirmer seulement ce que je pouvais prouver. Je voulais aussi pouvoir changer le contenu sans nouveau déploiement.",
-    "did": "J’ai créé un monodépôt avec un site Next.js, une API Express devant MongoDB et des schémas Zod communs aux deux. En décembre 2026, j’ai refait le site autour d’une visite de terrain qui avance au défilement, ajouté le français et mis en place l’hébergement Docker sur un serveur que je gère. Quelqu’un d’autre a fait le logo et les images de la marque.",
+    "did": "J’ai créé un monodépôt avec un site Next.js, une API Express devant MongoDB et des schémas Zod communs aux deux. En décembre 2026, j’ai refait le site autour d’une visite virtuelle du terrain qui avance au défilement, ajouté le français et mis en place l’hébergement Docker sur un serveur que je gère. Quelqu’un d’autre a fait le logo et les images de la marque.",
     "result": "Le site est en ligne à lawnguybradford.ca, en français et en anglais. Une fusion dans la branche principale lance la vérification des types et les tests, puis publie la nouvelle version. Les demandes de soumission du formulaire et du clavardage sont enregistrées et affichées dans le panneau d’administration. Les images de terrain sont générées, et présentées comme des exemples.",
     "parts": [
       {
@@ -488,7 +498,7 @@
       },
       {
         "name": "Des résumés en lecture seule",
-        "text": "À une heure fixée, la même boucle d’agent s’exécute sans utilisateur et rédige un court résumé de la journée. Dans ce mode, toute demande de modification est refusée. Elle peut donc seulement lire."
+        "text": "À une heure fixée, la même boucle d’agent s’exécute sans utilisateur et rédige un court résumé de la journée. Dans ce mode, toute demande de modification est refusée. La boucle peut donc seulement lire."
       }
     ]
   },
@@ -552,10 +562,10 @@
       "GitHub Actions"
     ],
     "hint": "Appuyez sur les livres pour les déployer en éventail. Faites glisser pour les tourner.",
-    "remark": "Un marché de matériel de cours entre étudiants de Lakehead, créé par une équipe de cinq pour un cours de génie logiciel.",
+    "remark": "Un marché de matériel de cours pour la population étudiante de Lakehead, créé par une équipe de cinq pour un cours de génie logiciel.",
     "problem": "À la fin d’un cours, il reste des manuels, du matériel de laboratoire et des calculatrices qui peuvent servir à quelqu’un l’année suivante. Le STEM Centre Marketplace doit permettre de les transmettre. L’inscription exige une adresse courriel d’un établissement enregistré, et Lakehead est le premier. C’est notre projet d’équipe pour COMP 3415, le cours de génie logiciel de Lakehead.",
     "did": "J’ai surtout travaillé sur l’interface. J’en ai mis en place la base Next.js, puis j’ai écrit les écrans de connexion, de recherche, de réinitialisation du mot de passe, de signalement, de modération et de gestion des rôles. J’ai aussi ajouté les routes du serveur pour le nombre de messages non lus, les signalements, la connexion par Google et les rôles. D’autres membres de l’équipe ont créé le socle des services, les services d’annonces et de clavardage, les pages de clavardage et le formulaire d’évaluation.",
-    "result": "En décembre 2026, 16 de mes demandes de tirage (pull requests) avaient été fusionnées dans les dépôts de l’interface et du serveur. Sur les branches principales, un étudiant peut s’inscrire, publier et chercher des annonces, écrire à un vendeur et signaler du contenu. Il manquait encore les routes du serveur pour deux écrans : celui qui marque une vente, ce qui ouvre les évaluations, et celui qui modifie un profil.",
+    "result": "En décembre 2026, 16 de mes demandes de tirage (pull requests) avaient été fusionnées dans les dépôts de l’interface et du serveur. Sur les branches principales, on peut s’inscrire, publier et chercher des annonces, écrire à la personne qui vend et signaler du contenu. Il manquait encore les routes du serveur pour deux écrans : celui qui marque une vente, ce qui ouvre les évaluations, et celui qui modifie un profil.",
     "parts": [
       {
         "name": "Une recherche faite par le serveur",
@@ -571,11 +581,11 @@
       },
       {
         "name": "Signalements et modération",
-        "text": "Un étudiant peut signaler une annonce ou un message de clavardage et choisir un motif. Les modérateurs voient les signalements ouverts sur un même élément comme un seul dossier. Retirer l’élément ou rejeter le dossier les ferme tous."
+        "text": "On peut signaler une annonce ou un message de clavardage et choisir un motif. L’équipe de modération voit les signalements ouverts sur un même élément comme un seul dossier. Retirer l’élément ou rejeter le dossier les ferme tous."
       },
       {
-        "name": "Des rôles attribués par un administrateur",
-        "text": "Un administrateur peut donner à quelqu’un le rôle d’étudiant, de modérateur ou d’administrateur à partir d’un tableau des utilisateurs. Le serveur refuse qu’on change son propre rôle. Le dernier administrateur ne peut donc pas bloquer l’accès de tout le monde."
+        "name": "Des rôles attribués par l’administration",
+        "text": "L’administration peut donner à quelqu’un un rôle d’étude, de modération ou d’administration à partir d’un tableau des comptes. Le serveur refuse qu’on change son propre rôle. Le dernier compte d’administration ne peut donc pas bloquer l’accès de tout le monde."
       },
       {
         "name": "Vérifications à chaque demande de tirage",

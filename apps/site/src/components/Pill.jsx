@@ -5,7 +5,7 @@ import { switchTheme, useTheme } from '../theme.js';
 
 const LINGER = 280; // ms it stays open after the pointer has left, for a hand that slips off the edge
 const SETTLE = 350; // ms it takes to open. A press before that was meant for the pill, not for the link that slid under the pointer
-const PAGES = [['/', 'overview'], ['/work', 'work'], ['/experience', 'experience'], ['/skills', 'skills'], ['/about', 'about'], ['/contact', 'contact']];
+const PAGES = [['/', 'overview'], ['/work', 'work'], ['/experience', 'experience'], ['/skills', 'skills'], ['/about', 'about'], ['/resume', 'resume'], ['/contact', 'contact']];
 
 /**
  * The way round the site: a pill at the top of every page that says where you are, and opens under a pointer, a finger or the

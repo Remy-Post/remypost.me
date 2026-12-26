@@ -54,7 +54,7 @@ export default function Resume() {
               <h3>
                 <Link to={`/work/${p.slug}`}>{p.name}</Link>
               </h3>
-              <p>{p.stack.join(', ')}</p>
+              <p>{[p.year, p.status?.toLowerCase(), ...p.stack].filter(Boolean).join(', ')}</p>
               <ul>
                 <li>{p.remark}</li>
                 <li>{p.did}</li>

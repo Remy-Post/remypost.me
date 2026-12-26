@@ -49,17 +49,17 @@ export default {
   /** What a search result and a shared link say. A project's is its remark. */
   descriptions: {
     home: 'Developer and third-year computer science student in Bradford, Ontario. Web apps, the server they run on, and websites for small businesses.',
-    work: 'Fifteen projects by Remy Post: a business, a co-op, personal apps and coursework, each with how it was made.',
+    work: 'Fifteen projects by Remy Post: two businesses, a co-op, personal apps and coursework, each with how it was made.',
     experience: 'Jobs and volunteer work: an IT co-op at CFB Borden, a web business of my own, a student council and three summers as a camp counsellor.',
     education: 'Honours BSc in Computer Science at Lakehead University with a Computer Programmer diploma at Georgian College, marks and courses included.',
-    skills: 'Project management, leadership and entrepreneurship, each with proof, and every tool with the projects it was used for.',
+    skills: 'Project management, leadership and entrepreneurship, each with proof, and the tools with the projects they were used for.',
     about: 'Remy Post is a bilingual computer science student and developer in Bradford, Ontario, looking for a co-op or developer role from May to August 2027.',
     contact: 'Pick a stamp, write a postcard and send it from your own mail app.',
     resume: 'The résumé of Remy Post, to read here or download as a PDF.',
     colophon: 'What this site is built with, and what it knows about you, which is nothing.',
     lost: 'There is no page at this address.',
   },
-  social: { home: 'Remy Post, developer: a sheet of postage stamps, one for each project.', project: (name) => `The ${name} stamp.` },
+  social: { home: 'Remy Post, developer: a sheet of postage stamps, one for each project.', project: (name) => `Stamp: ${name}.` },
   job: 'Developer and computer science student',
 
   home: {
@@ -76,7 +76,7 @@ export default {
 
   work: {
     lines: [['Work', 10, 115]],
-    lead: 'A business, a co-op, apps I built for myself, and coursework.',
+    lead: 'Two businesses of my own, a co-op, apps I built for myself, and coursework.',
     toList: 'Read it as a list',
     list: 'The same, as a list',
     columns: ['Project', 'What it is', 'Kind', 'Year', 'Made with'],
@@ -88,7 +88,8 @@ export default {
     ],
   },
   project: {
-    stage: (name) => `The ${name} object. Press to use it, arrow keys to turn it.`,
+    stage: (name) => `Object: ${name}. Press to use it, arrow keys to turn it.`,
+    again: 'Press again to put it back.',
     type: 'Type',
     builtWith: 'Built with',
     covers: 'Covers',
@@ -106,7 +107,7 @@ export default {
   postcard: {
     title: 'Remy, post me',
     fit: 8.5,
-    pick: 'Pick a stamp. It becomes the subject of your message.',
+    pick: 'Pick a stamp if you like. It becomes the subject of your message.',
     message: 'Your message',
     empty: 'Stamp',
     drop: 'Drop it here',
@@ -229,7 +230,7 @@ export default {
   skillsPage: {
     lead: 'Three that are not software come first. Each one has a page that says where I used it.',
     tools: 'Tools',
-    toolsText: 'Each tool, and the projects here that use it. The others come from courses and jobs.',
+    toolsText: 'Each tool, with the projects here that I used it for.',
     seeWork: (name) => `See ${name}`,
     seeJob: 'See the job',
   },
@@ -294,7 +295,7 @@ export default {
       slug: 'entrepreneurship',
       name: 'Entrepreneurship',
       short: 'Starting a business, putting a price on the work, and building what it needs.',
-      lead: 'I have started small businesses, put a price on the work, and built the sites they run on.',
+      lead: 'I have started two small businesses, put a price on the work, and built a site for each.',
       ground: 'peach',
       proof: [
         {

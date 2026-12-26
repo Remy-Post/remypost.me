@@ -48,23 +48,23 @@ export default {
   },
   /** What a search result and a shared link say. A project's is its remark. */
   descriptions: {
-    home: 'En troisième année d’informatique, Remy Post fait du développement à Bradford, en Ontario : applications Web, leur serveur et sites de petites entreprises.',
-    work: 'Quinze projets de Remy Post, et comment chacun a été fait : une entreprise, un stage coopératif, des applications personnelles et des travaux de cours.',
+    home: 'En troisième année d’informatique, Remy Post fait du développement logiciel à Bradford, en Ontario : applications Web, leur serveur et sites de petites entreprises.',
+    work: 'Quinze projets de Remy Post, et comment chacun a été fait : deux entreprises, un stage coopératif, des applications personnelles et des travaux de cours.',
     experience: 'Emplois et bénévolat : un stage coopératif en TI à la BFC Borden, ma propre entreprise Web, un conseil étudiant et trois étés d’animation de camp de jour.',
     education: 'Baccalauréat spécialisé en informatique à l’Université Lakehead et diplôme en programmation informatique au Collège Georgian, avec les notes et les cours.',
     skills: 'Gestion de projet, leadership et entrepreneuriat, preuves à l’appui, et chaque outil avec les projets où il a servi.',
-    about: 'Remy Post, de Bradford, en Ontario, étudie en informatique, est bilingue et cherche un stage coopératif ou un poste en développement de mai à août 2027.',
+    about: 'Remy Post, de Bradford, en Ontario, étudie en informatique, est bilingue et cherche un stage coopératif ou un poste en développement logiciel, de mai à août 2027.',
     contact: 'Choisissez un timbre, écrivez une carte postale et envoyez-la avec votre propre appli de courriel.',
     resume: 'Le CV de Remy Post, à lire ici ou à télécharger en PDF.',
     colophon: 'Avec quoi ce site est fait, et ce qu’il sait de vous : rien.',
     lost: 'Il n’y a aucune page à cette adresse.',
   },
   social: { home: 'Remy Post, développement informatique : une feuille de timbres-poste, un pour chaque projet.', project: (name) => `Le timbre ${name}.` },
-  job: 'Développement et études en informatique',
+  job: 'Développement Web et logiciel',
 
   home: {
-    lead: 'Je fais du développement à Bradford, en Ontario, et je suis en troisième année d’informatique. Je crée des applications Web, je m’occupe du serveur qui les héberge et je fais des sites Web pour de petites entreprises.',
-    availability: 'Je cherche un stage coopératif ou un poste en développement, de mai à août 2027.',
+    lead: 'Je fais du développement logiciel à Bradford, en Ontario, et je suis en troisième année d’informatique. Je crée des applications Web, je m’occupe du serveur qui les héberge et je fais des sites Web pour de petites entreprises.',
+    availability: 'Je cherche un stage coopératif ou un poste en développement logiciel, de mai à août 2027.',
     all: 'Voir tous les projets',
     how: 'Neuf projets, neuf timbres. Ouvrez-en un pour en savoir plus.',
     howMouse: 'Neuf projets, neuf timbres. Ouvrez-en un pour en savoir plus, ou détachez-en un et écrivez-moi.',
@@ -72,11 +72,11 @@ export default {
     moreEducation: 'Notes et cours',
     moreSkills: 'Des exemples pour chacune, et les outils par projet',
   },
-  blank: { lines: [['À vous', 3.4, 124.5]], text: 'Pas encore imprimé. Réservé à un stage coopératif ou à un poste de niveau débutant en développement.' },
+  blank: { lines: [['À vous', 3.4, 124.5]], text: 'Pas encore imprimé. Réservé à un stage coopératif ou à un poste de niveau débutant en développement logiciel.' },
 
   work: {
     lines: [['Projets', 8, 104]],
-    lead: 'Une entreprise, un stage coopératif, des applications que j’ai créées pour moi et des travaux de cours.',
+    lead: 'Deux entreprises à moi, un stage coopératif, des applications que j’ai créées pour mon usage et des travaux de cours.',
     toList: 'Lire sous forme de liste',
     list: 'Les mêmes, sous forme de liste',
     columns: ['Projet', 'Ce que c’est', 'Type', 'Année', 'Réalisé avec'],
@@ -89,6 +89,7 @@ export default {
   },
   project: {
     stage: (name) => `Objet : ${name}. Appuyez pour l’utiliser et servez-vous des touches fléchées pour le faire tourner.`,
+    again: 'Appuyez encore pour le remettre en place.',
     type: 'Type',
     builtWith: 'Réalisé avec',
     covers: 'Comprend',
@@ -106,7 +107,7 @@ export default {
   postcard: {
     title: 'Écrivez à Remy',
     fit: 8.8,
-    pick: 'Choisissez un timbre. Il devient l’objet de votre message.',
+    pick: 'Choisissez un timbre, si vous voulez. Il devient l’objet de votre message.',
     message: 'Votre message',
     empty: 'Timbre',
     drop: 'Déposez-le ici',
@@ -229,7 +230,7 @@ export default {
   skillsPage: {
     lead: 'D’abord, trois compétences qui ne relèvent pas du logiciel. Chacune a sa page, qui montre où je l’ai mise en pratique.',
     tools: 'Outils',
-    toolsText: 'Chaque outil, avec les projets de ce site qui l’utilisent. Les outils sans projet viennent de mes cours et de mes emplois.',
+    toolsText: 'Les outils, avec les projets de ce site où je les ai utilisés.',
     seeWork: (name) => `Voir ${name}`,
     seeJob: 'Voir mon parcours',
   },
@@ -294,7 +295,7 @@ export default {
       slug: 'entrepreneurship',
       name: 'Entrepreneuriat',
       short: 'Lancer une entreprise, établir ses prix et bâtir ce dont elle a besoin.',
-      lead: 'J’ai lancé de petites entreprises, établi leurs prix et bâti les sites qui les font fonctionner.',
+      lead: 'J’ai lancé deux petites entreprises, établi leurs prix et créé un site pour chacune.',
       ground: 'peach',
       proof: [
         {
@@ -333,7 +334,7 @@ export default {
       'J’ai fait mes études secondaires en français et je travaille dans les deux langues. Ce site aussi existe dans les deux.',
     ],
     facts: [
-      ['Je cherche', 'Un stage coopératif ou un poste en développement, de mai à août 2027'],
+      ['Je cherche', 'Un stage coopératif ou un poste en développement logiciel, de mai à août 2027'],
       ['Où', 'Région du Grand Toronto, Barrie ou à distance'],
       ['Langues', 'Français et anglais'],
       ['Filtrage de sécurité', 'Cote de fiabilité du gouvernement du Canada'],
@@ -342,7 +343,7 @@ export default {
   },
 
   resume: {
-    role: 'Développement et études en informatique. Disponible de mai à août 2027 dans la région du Grand Toronto, à Barrie ou à distance.',
+    role: 'En troisième année du baccalauréat en informatique, développement Web et logiciel. Disponible de mai à août 2027 dans la région du Grand Toronto, à Barrie ou à distance.',
     pdf: '/Remy-Post-CV.pdf',
     download: 'Télécharger en PDF',
     projects: 'Projets',

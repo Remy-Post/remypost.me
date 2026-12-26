@@ -164,8 +164,9 @@ export function CarryProvider({ children }) {
 
   // Said aloud by a screen reader, whichever way the stamp came or went.
   const [news, setNews] = useState('');
-  const before = useRef(stuck);
+  const before = useRef(undefined);
   useEffect(() => {
+    if (before.current === undefined) return void (before.current = bySlug(readSlug())?.slug ?? null); // on the card already: no news
     if (before.current === stuck) return;
     setNews(stuck ? t.postcard.on(bySlug(stuck).name) : t.postcard.back(bySlug(before.current).name));
     before.current = stuck;

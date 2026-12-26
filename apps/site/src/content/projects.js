@@ -7,7 +7,8 @@ import stamps from './stamps.json';
  * `object` names its 3D object (tools/blender/stage/objects) and its colours (stamps.json). `lines` sets the name on the
  * stamp: [text, size, width], the size in perforations and the width on the typeface's own axis (50 to 150), chosen so that
  * every line fills the same measure; `title` is the same for the name on one line across its own page (tools/lettering.mjs
- * works them out). `chosen` puts it on the front page. `links` are [kind, address]; the kinds are named in the copy.
+ * works them out). `chosen` puts it on the front page. `links` are [kind, address]; the kinds are named in the copy. `also` are
+ * tools that its page speaks of but does not list, for /skills.
  */
 const list = [
   {
@@ -18,6 +19,7 @@ const list = [
     chosen: true,
     lines: [['PostScripts', 3.1, 76]],
     title: [11, 100.5],
+    also: ['Oracle Cloud', 'Git'],
     links: [['live', 'https://postscripts.digital']],
   },
   {
@@ -27,6 +29,7 @@ const list = [
     chosen: true,
     lines: [['ThePMUI', 3.4, 99.2]],
     title: [11, 144.5],
+    also: ['Claude Code', 'Ubuntu', 'Oracle Cloud', 'Git'],
     links: [],
   },
   {
@@ -45,6 +48,7 @@ const list = [
     chosen: true,
     lines: [['Course Hub', 3.2, 78]],
     title: [11, 105.7],
+    also: ['Oracle Cloud'],
     links: [['docs', 'https://remy-post.github.io/course-hub-docs/']],
   },
   {

@@ -7,7 +7,7 @@ import { useCopy } from '../copy.jsx';
 /** `/skills`: three that are not software, each with a page of proof, then every tool and the projects it was used for. */
 export default function Skills() {
   const t = useCopy();
-  const used = (tool) => t.projects.filter((p) => p.stack.some((s) => s === tool || s.startsWith(`${tool} `)));
+  const used = (tool) => t.projects.filter((p) => [...p.stack, ...(p.also ?? [])].some((s) => s === tool || s.startsWith(`${tool} `)));
   return (
     <Page title={t.titles.skills} ground="lilac" name={t.nav.skills} lead={t.skillsPage.lead} onward={<Onward to="/work">{t.nav.work}</Onward>}>
       <ul className="trades">

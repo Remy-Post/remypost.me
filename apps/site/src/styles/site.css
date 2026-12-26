@@ -5,7 +5,7 @@
 :root {
   color-scheme: light dark; /* the system's, until data-theme says otherwise (index.html) */
   --ink: light-dark(#1a1446, #f3efff); /* the lettering */
-  --desk: light-dark(#1a1446, #06040f); /* what shows through the holes */
+  --desk: light-dark(#1a1446, #5a4bb0); /* what shows through the holes */
   --paper: light-dark(#fdfdfb, #1a1439);
   --post: light-dark(#f0553a, #7a2412);
   /* A page is printed on one colour, and at night on a deep one. */
@@ -36,6 +36,9 @@
 html {
   background: var(--desk);
   scroll-padding-top: 5rem; /* clear of the pill */
+  &:has(.tray[data-open]) {
+    scroll-padding-bottom: 6rem; /* and of the corner card */
+  }
   -webkit-text-size-adjust: 100%;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -273,6 +276,10 @@ main {
   align-items: baseline;
   gap: 0.5em 1.5em;
 }
+.title__go a:not(.button) {
+  min-width: 2.75rem;
+  padding-block: 0.6rem;
+}
 .title__how {
   max-width: 34em;
   margin-top: 1.6em;
@@ -496,6 +503,9 @@ main {
   transform-box: fill-box;
   transform-origin: center;
   transition: transform 0.3s var(--ease);
+}
+.pill[data-open] {
+  z-index: 8; /* over the corner card, where the window is tiny */
 }
 .pill[data-open] .pill__tab path:first-child {
   transform: translateY(5px) rotate(40deg);
@@ -942,7 +952,7 @@ address span {
 .coil button:hover {
   translate: 0 -4px;
 }
-.coil button[aria-pressed='true'] {
+.coil button[aria-checked='true'] {
   translate: 0 -10px;
   outline: 3px solid var(--ink);
 }
@@ -966,6 +976,7 @@ address span {
 }
 .foot a {
   display: block;
+  min-width: 2.75rem;
   padding-block: 0.6rem;
 }
 .foot a:not(:hover) {
@@ -1337,6 +1348,38 @@ dd {
   font: 750 1.1875rem / 1.25 var(--display);
   font-stretch: 92%;
 }
+@media (max-width: 899px) {
+  /* The rows as entries, one part under the other: nothing off to the side. */
+  .index table,
+  .index tbody,
+  .index tbody tr,
+  .index tbody th,
+  .index tbody td {
+    display: block;
+    min-width: 0;
+  }
+  .index thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .index tbody tr {
+    padding-block: 1rem;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  }
+  .index tbody th,
+  .index tbody td {
+    padding: 0.15rem 0;
+    border: 0;
+  }
+  .index tbody td:nth-of-type(2),
+  .index tbody td:nth-of-type(3) {
+    display: inline-block;
+    padding-right: 1.25rem;
+  }
+}
 .index + h2 {
   margin-top: clamp(3rem, 6vw, 5rem);
 }
@@ -1379,7 +1422,7 @@ dd {
 }
 .trades a {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 22rem; /* room for three stamps, so that the rows line up */
   align-items: center;
   gap: 1rem clamp(1.5rem, 3vw, 3rem);
   padding-block: 1.75rem;
@@ -1628,7 +1671,7 @@ dd {
     padding: 0 1.25rem 1.5rem;
   }
   .case__field {
-    grid-template: auto auto 1fr / minmax(0, 1fr);
+    grid-template: auto auto minmax(3.5rem, auto) 1fr / minmax(0, 1fr); /* the hint comes with the script: its place is kept */
     align-content: start;
   }
   .case__line {
@@ -1648,14 +1691,15 @@ dd {
     margin: 0 calc(var(--edge) * -1) 0.5rem;
   }
   .case__remark {
-    grid-row: 3;
+    grid-row: 4;
     align-self: start;
     max-width: 30rem;
   }
   .case__hint {
-    grid-area: 4 / 1;
+    grid-area: 3 / 1;
+    align-self: start;
     justify-self: start;
-    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
     max-width: none;
     text-align: left;
   }

@@ -2,9 +2,10 @@
 const files = import.meta.glob('../assets/shots/*.webp', { eager: true, query: '?url', import: 'default' });
 const list = {
   postscripts: [
-    ['beyond-the-post', 'https://thebeyondpost.demo.postscripts.digital/', '.talk'], // a portrait and a name
-    ['ssd-entertainment', 'https://ssd.demo.postscripts.digital/'],
+    ['beyond-the-post', 'https://thebeyondpost.demo.postscripts.digital/', '.talk, #built'], // a portrait and a name, and the start of the next part
+    ['ssd-entertainment', 'https://ssd.demo.postscripts.digital/', '.name'],
   ],
   'lawn-guy': [['lawn-guy', 'https://lawnguybradford.ca/']],
+  earnings: [['earnings', 'https://earnings.academic.remypost.me/']],
 };
 export const shots = (slug) => (list[slug] ?? []).map(([name, href]) => ({ name, href, src: files[`../assets/shots/${name}.webp`] })).filter((s) => s.src);

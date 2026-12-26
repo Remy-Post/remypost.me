@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Outlet, ScrollRestoration, redirect, useLocation } from 'react-router';
+import { Outlet, ScrollRestoration, redirect, useLocation, useNavigationType } from 'react-router';
 import { CarryProvider } from './components/carry.jsx';
 import Pill from './components/Pill.jsx';
 import { CopyProvider } from './copy.jsx';
@@ -18,18 +18,23 @@ import Work from './pages/Work.jsx';
 
 function Frame({ copy }) {
   const { hash, key } = useLocation();
+  const back = useNavigationType() === 'POP';
   const from = useRef(key);
+  const left = useRef(new Map()); // the link each page was left by
   useEffect(() => {
     if (from.current === key) return;
     from.current = key;
     delete document.documentElement.dataset.glide;
-    // The keyboard goes where the page goes: to the part that was asked for, or to the top.
-    (document.getElementById(hash.slice(1)) ?? document.getElementById('main')).focus({ preventScroll: true });
-  }, [hash, key]);
+    // The keyboard goes where the page goes: back to the link it was left by, to the part that was asked for, or to the top.
+    const main = document.getElementById('main');
+    const link = back && left.current.has(key) && [...main.querySelectorAll('a')].find((a) => a.getAttribute('href') === left.current.get(key));
+    (link || document.getElementById(hash.slice(1)) || main).focus({ preventScroll: true });
+  }, [hash, key, back]);
   useEffect(() => {
     const click = (e) => {
-      const link = e.target.closest?.('a[href*="#"]');
-      document.documentElement.toggleAttribute('data-glide', link?.pathname === window.location.pathname);
+      const link = e.target.closest?.('a[href]');
+      if (link) left.current.set(from.current, link.getAttribute('href'));
+      document.documentElement.toggleAttribute('data-glide', Boolean(link?.hash) && link.pathname === window.location.pathname);
     };
     document.addEventListener('click', click, true);
     return () => document.removeEventListener('click', click, true);

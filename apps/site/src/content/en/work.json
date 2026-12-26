@@ -59,7 +59,7 @@
     "what": "Project management suite",
     "kind": "Personal project",
     "year": "2026",
-    "status": null,
+    "status": "Offline for now",
     "stack": [
       "TypeScript",
       "React 19",
@@ -208,7 +208,7 @@
       "MCP"
     ],
     "hint": "Press the clapperboard to clap it. Drag to turn it.",
-    "remark": "A dashboard that gets one vertical video ready for five platforms, with TikTok finished by hand.",
+    "remark": "A dashboard that gets one vertical video ready for six platforms, with TikTok finished by hand.",
     "problem": "Posting one short video everywhere means repeating the upload and rewriting the caption for each platform. The platforms also differ in the lengths, captions and logins they accept. Crosspost is meant to be one place to drop a video, see what each platform will get, and find out when something failed.",
     "did": "I built a Python server with a web dashboard, a background worker and a connector for each platform. It converts the video with ffmpeg, fits the caption to each platform and can publish at once or at a set time, then collect views and comments. An MCP server lets Claude read the results and edit drafts.",
     "result": "The first version has been on my own server since December 2026. Connectors for YouTube, Instagram, Facebook, Threads and X are written. TikTok needs a last step by hand. A new dashboard in React is being built.",
@@ -255,7 +255,7 @@
     "remark": "A unit’s SharePoint Online site at CFB Borden, modernized with its departments during my co-op term.",
     "problem": "The Canadian Forces Training Development Centre at CFB Borden had a SharePoint Online site to modernize. Its departments needed pages built around their own requirements, and access had to follow the information management standards of the Department of National Defence.",
     "did": "I was the IT co-op student from June to August 2026. I met each department about three times, built its pages, and reviewed them with the department before they went live. I made the sub-pages and brand visuals, set up permissions with groups, and wrote the operating procedure.",
-    "result": "The department pages went live after those reviews. By the end of the 397.5-hour term the site had a three-level permission system, and a written procedure covered the department page, library folders and Teams channels. I built the Power BI report for the commanding officer, and the app for the Learning Support Centre.",
+    "result": "The department pages went live after those reviews. By the end of the 397.5-hour term the site had a three-level permission system, and a written procedure covered the department page, library folders and Teams channels. I built the Power BI report for the commanding officer, and the app for the Learning Support Centre. The site is internal to National Defence, so I cannot show it here.",
     "parts": [
       {
         "name": "Meetings with each department",
@@ -327,7 +327,17 @@
         "name": "A rebuilt table",
         "text": "My first table used the wrong filing for 352 events. I rebuilt it after seeing the first test results, and the gain fell from 2.8% to 2.4%. The report discloses this."
       }
-    ]
+    ],
+    "shots": {
+      "title": "The report",
+      "text": null,
+      "items": {
+        "earnings": [
+          "earnings.academic.remypost.me",
+          "The published study opens with its answer, then walks through the live reports."
+        ]
+      }
+    }
   },
   "watch-music": {
     "what": "Wear OS music player",
@@ -537,7 +547,7 @@
     "hint": "Press the books to fan them out. Drag to turn them.",
     "remark": "A marketplace where Lakehead students can pass on course materials, made by a team of five for a software engineering course.",
     "problem": "Students finish a course with textbooks, lab equipment and calculators that someone in the next year can use. The STEM Centre Marketplace is meant for passing those on. Signing up takes an email address from a registered school, and Lakehead is the first. It is our team project for COMP 3415, Lakehead’s software engineering course.",
-    "did": "I worked mostly on the front end. I set up its Next.js base, then wrote the screens for sign-in, search, password reset, reports, moderation and roles. I also added the server routes for unread counts, reports, Google sign-in and roles. Teammates built the base of the services, the listing and chat services, the chat pages and the rating form.",
+    "did": "I worked mostly on the front end. I set up its Next.js base, then wrote the screens for login, search, password reset, reports, moderation and roles. I also added the server routes for unread counts, reports, Google sign-in and roles. Teammates built the base of the services, the listing and chat services, the chat pages and the rating form.",
     "result": "By December 2026, 16 of my pull requests had been merged across the front-end and server repositories. On the main branches, a student can sign up, post and search listings, message a seller and report content. The screens for marking a sale, which opens ratings, and for editing a profile still lacked their server routes.",
     "parts": [
       {
@@ -620,7 +630,7 @@
       "MSTest"
     ],
     "hint": "Press the dome to lift it. Drag to turn it.",
-    "remark": "An ASP.NET Core MVC app for restaurant reviews, with an admin role and sign-in through Google, GitHub or Discord.",
+    "remark": "An ASP.NET Core MVC app for restaurant reviews, with an admin role and login through Google, GitHub or Discord.",
     "problem": "This was coursework: a web app in ASP.NET Core MVC with related data and real accounts behind it. Mine is a catalogue of restaurants and their reviews. Visitors can read everything, signed-in users can add to it, and only an admin can remove an entry.",
     "did": "I built the models, controllers and Razor views, and used Entity Framework Core migrations to shape the SQL Server database. I added ASP.NET Identity accounts, an admin role and sign-in through Google, GitHub and Discord. I also wrote unit tests, and those for restaurants and reviews are set up to use an in-memory database.",
     "result": "Visitors browse restaurants and reviews, signed-in users add both, and admins can delete them. Editing is unfinished: the form adds a new entry instead of changing the old one. The project covers accounts, roles, outside sign-in and a relational database in one app.",
@@ -660,7 +670,7 @@
       "GitHub Pages"
     ],
     "hint": "Press the box to lift a bite. Drag to turn it.",
-    "remark": "A meal-ordering interface in React 19, built while following an online course, with a cart and a checkout form.",
+    "remark": "A meal-ordering interface in React 19, built while following an online course, with a cart and a checkout form.",
     "problem": "I was learning React through the Udemy course React, The Complete Guide 2025, and this project was built along with it. The idea is the course’s. The exercise covers state shared between components, requests to a server and a form that sends an order.",
     "did": "I wrote the React components and hooks while working through the lessons: the meal list, the cart, the checkout form and the request hook. The cart contents live in a reducer behind a context. I then set the base path for GitHub Pages and published the built page there.",
     "result": "It runs with a small Express server that lists the meals and takes the orders. The copy on GitHub Pages shows the interface without its meals, because Pages hosts only static files.",

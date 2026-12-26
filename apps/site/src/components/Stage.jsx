@@ -19,6 +19,7 @@ export default function Stage({ project }) {
   const t = useCopy();
   const { object } = project;
   const ref = useRef(null);
+  const redraw = useRef(null);
   const [ready, setReady] = useState(false);
   const [done, setDone] = useState(false);
   useEffect(() => {
@@ -35,7 +36,7 @@ export default function Stage({ project }) {
     let gone = false;
     let shown = null;
     const draw = () => {
-      const rest = at === 0 && Math.abs(yaw.x) < 0.8 && goal === 0 ? 'still' : at === 1 ? 'done' : null;
+      const rest = at === 0 && Math.abs(yaw.x) < 0.8 && goal === 0 ? 'still' : at === 1 && stage.querySelector('.stage__done')?.naturalWidth ? 'done' : null;
       stage.dataset.shows = rest ?? 'film';
       const frame = rest ? null : at > 0 ? act[Math.round(at * (act.length - 1))] : turned(turn, yaw.x);
       if (frame && frame !== shown) show(canvas, frame);
@@ -97,6 +98,7 @@ export default function Stage({ project }) {
     Promise.all(['turn', 'act'].map((name) => getFilm(clip(object, name + size)))).then(([a, b]) => {
       if (gone) return;
       [turn, act] = [a, b];
+      redraw.current = draw;
       for (const [type, f] of Object.entries(on)) stage.addEventListener(type, f);
       resized.observe(stage);
       setReady(true);
@@ -116,12 +118,12 @@ export default function Stage({ project }) {
     <>
       <div className="stage" ref={ref} data-ready={ready || undefined} data-shows="still" style={{ '--head': head(object) }} {...live}>
         <img className="stage__still" {...picture(object)} sizes="(max-width: 899px) 100vw, 60vw" alt="" width="1600" height="1600" fetchPriority="high" draggable="false" />
-        {ready && <img className="stage__done" {...picture(object, 'done')} sizes="(max-width: 899px) 100vw, 60vw" alt="" draggable="false" />}
+        {ready && <img className="stage__done" {...picture(object, 'done')} sizes="(max-width: 899px) 100vw, 60vw" alt="" draggable="false" onLoad={() => redraw.current()} />}
         <canvas width="1" height="1" />
       </div>
       {ready && (
         <p className="case__hint" id="hint">
-          {project.hint}
+          {done ? t.project.again : project.hint}
         </p>
       )}
     </>

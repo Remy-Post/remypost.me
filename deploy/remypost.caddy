@@ -32,6 +32,13 @@
 	# (Never a second slash at the front: //example.com/ would lead off the site.)
 	@slash path_regexp slash ^/([^/\\].*)/$
 	redir @slash /{re.slash.1} permanent
+	# The files' own names lead to the pages' addresses, but for the two pages that are only files.
+	redir /index.html / permanent
+	@html {
+		path_regexp html ^/([^/\\].*)\.html$
+		not path /index.html /privacy.html /terms.html /404.html /fr/404.html
+	}
+	redir @html /{re.html.1} permanent
 	# Each page is a file of its own (/work/agentui is /work/agentui.html, /fr/work is /fr/work.html). Anything else is a 404, a missing script too:
 	# answered with a page instead, it would be kept by browsers for a year.
 	try_files {path} {path}.html

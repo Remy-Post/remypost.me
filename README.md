@@ -66,7 +66,7 @@ tools/                        what prints the pictures (below)
 
 ## Printing the pictures
 
-The objects are Blender 5.2 scripts in `tools/blender/stage/objects/`, photographed by `stage/stage.py`; its docstring says what an object must provide. A film takes about four minutes of a Mac's GPU for each object. It needs `cwebp` (Homebrew, `webp`).
+The objects are Blender 5.2 scripts in `tools/blender/stage/objects/`, photographed by `stage/stage.py`; its docstring says what an object must provide. A film takes about four minutes of a Mac's GPU for each object. `tools/film.mjs` then packs the pictures; it needs `cwebp` (Homebrew, `webp`) and Python with Pillow and NumPy (`tools/layers.py`).
 
 ```sh
 B=/Applications/Blender.app/Contents/MacOS/Blender
