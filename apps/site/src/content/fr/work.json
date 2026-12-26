@@ -99,7 +99,23 @@
         "name": "Contraste vérifié à la compilation",
         "text": "Les couleurs sont des valeurs fixes, définies séparément pour les modes clair et sombre. Un script superpose les panneaux translucides à l’arrière-plan, mesure le contraste du texte et arrête la compilation Docker si une combinaison est illisible."
       }
-    ]
+    ],
+    "shots": {
+      "title": "Deux de ses écrans",
+      "text": "L’application est hors ligne pour l’instant. Ces images viennent d’une copie, en anglais, remplie de données fictives.",
+      "items": {
+        "thepmui-week": [
+          "Le calendrier",
+          "Une semaine d’événements, avec les tâches de chaque jour en haut.",
+          "Une semaine de février : douze événements en bleu et, au-dessus, cinq tâches."
+        ],
+        "thepmui-today": [
+          "Les tâches du jour",
+          "Ce qui est prévu aujourd’hui ou déjà en retard, groupé par projet.",
+          "Quatre tâches dans trois projets, chacune avec sa date, et trois avec un état et une priorité."
+        ]
+      }
+    }
   },
   "thefinanceui": {
     "what": "Tableau de bord financier privé",
@@ -145,7 +161,23 @@
         "name": "Taux de change",
         "text": "Les taux viennent d’ExchangeRate-API et sont gardés en cache pendant 23 heures. Les totaux sont convertis en une seule devise au taux le plus récent. Un ancien achat en devise étrangère n’utilise donc pas le taux du jour où il a été fait."
       }
-    ]
+    ],
+    "shots": {
+      "title": "Deux de ses écrans",
+      "text": "L’application contient mes propres comptes. Ces images viennent donc d’une copie, en anglais, remplie de données fictives.",
+      "items": {
+        "finance-dashboard": [
+          "Le tableau de bord",
+          "Trois mois de revenus et de dépenses, par catégorie.",
+          "En haut, les revenus, les dépenses et ce qui reste, puis un anneau et un graphique à barres des dépenses par catégorie."
+        ],
+        "finance-transaction": [
+          "Une opération",
+          "Sa catégorie et son compte, à côté de la ligne du relevé d’où elle vient.",
+          "Un achat d’épicerie de 67,48 $, la ligne correspondante du relevé et un bouton qui affiche le PDF."
+        ]
+      }
+    }
   },
   "course-hub": {
     "what": "Planificateur d’études",
@@ -191,7 +223,23 @@
         "name": "Quand le Mac est en veille",
         "text": "L’interface étape par étape vérifie chaque réponse avec un schéma zod. Si le Mac est en veille, elle affiche la dernière bonne réponse avec son heure et suspend les modifications. Un redémarrage du conteneur efface cette copie."
       }
-    ]
+    ],
+    "shots": {
+      "title": "L’interface étape par étape",
+      "text": "Celle que j’utilise contient mes propres cours. Ces images viennent donc d’une copie, en anglais, avec des cours fictifs.",
+      "items": {
+        "course-hub-today": [
+          "Aujourd’hui",
+          "Le bloc d’étude en cours, le reste de la journée et les prochaines échéances.",
+          "Le bloc en cours et le temps qu’il reste, cinq blocs de 10 h à 16 h 30, puis le nombre d’échéances, de faits à vérifier et d’heures d’étude."
+        ],
+        "course-hub-facts": [
+          "Un fait à vérifier",
+          "Une date d’examen que les vérifications n’ont pas pu prouver, avec la citation du plan de cours.",
+          "Un examen de mi-session qui vaut 25 %, sa date marquée comme provisoire, la citation et des boutons pour corriger ou accepter."
+        ]
+      }
+    }
   },
   "crosspost": {
     "what": "Une vidéo sur chaque plateforme",
@@ -237,7 +285,23 @@
         "name": "Claude prépare, une personne envoie",
         "text": "Claude peut demander une publication, mais seule une personne connectée peut l’envoyer. Les commentaires d’inconnus pourraient contenir des instructions. Pendant une journée après cette lecture, les modifications que Claude apporte aux brouillons doivent donc aussi être approuvées."
       }
-    ]
+    ],
+    "shots": {
+      "title": "Le nouveau tableau de bord",
+      "text": "Il est encore en construction. Les vidéos et les chiffres montrés ici, en anglais, sont fictifs.",
+      "items": {
+        "crosspost-overview": [
+          "Vue d’ensemble",
+          "Les vues de chaque vidéo sur une plateforme, et ce qui demande une intervention.",
+          "Un graphique à barres des vues sur X, sous un avis que Facebook n’est pas connecté."
+        ],
+        "crosspost-video": [
+          "Une vidéo",
+          "Où elle a été publiée, ses résultats, et pourquoi elle n’est pas sortie sur X.",
+          "Une vidéo, ses vues sur YouTube et Instagram, et un avis qu’elle n’a pas été publiée à deux endroits."
+        ]
+      }
+    }
   },
   "cftdc-sharepoint": {
     "name": "SharePoint du CDIFC",
@@ -591,7 +655,23 @@
         "name": "Vérifications à chaque demande de tirage",
         "text": "J’ai configuré GitHub Actions pour lancer l’analyse du code (lint) et les tests de l’interface à chaque demande de tirage. Les 52 tests Vitest utilisent des réponses simulées des services. Les 69 tests Deno du serveur ont besoin d’une base de données et ne font pas partie de cette vérification."
       }
-    ]
+    ],
+    "shots": {
+      "title": "Deux de ses écrans",
+      "text": "Les annonces, les noms et les prix sont fictifs, et les articles sont des dessins. L’interface est en anglais.",
+      "items": {
+        "marketplace-listings": [
+          "Les annonces",
+          "La recherche porte sur les titres, les descriptions et les étiquettes.",
+          "Un champ de recherche au-dessus de huit annonces, chacune avec une image, un prix et un nom."
+        ],
+        "marketplace-moderation": [
+          "La modération",
+          "Deux signalements sur une même annonce, traités comme un seul cas.",
+          "La liste des cas ouverts et, à côté, une annonce, les deux raisons des signalements et des boutons pour la retirer ou rejeter les signalements."
+        ]
+      }
+    }
   },
   "grocery-brand": {
     "name": "Appli d’épicerie sans nom",

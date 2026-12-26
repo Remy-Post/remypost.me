@@ -99,7 +99,23 @@
         "name": "Contrast checked at build time",
         "text": "The colours are fixed values, set separately for light and dark modes. A script blends the translucent panels over the background, measures text contrast, and stops the Docker build if a pairing is unreadable."
       }
-    ]
+    ],
+    "shots": {
+      "title": "Two of its screens",
+      "text": "The app is offline for now. These come from a copy with made-up data.",
+      "items": {
+        "thepmui-week": [
+          "The calendar",
+          "A week of events, with the tasks due each day along the top.",
+          "A week in February: twelve events in blue, and five tasks above them."
+        ],
+        "thepmui-today": [
+          "Today’s tasks",
+          "What is due today or already late, grouped by project.",
+          "Four tasks under three projects, each with its date, and three with a status and a priority."
+        ]
+      }
+    }
   },
   "thefinanceui": {
     "what": "Private finance dashboard",
@@ -145,7 +161,23 @@
         "name": "Exchange rates",
         "text": "Rates come from ExchangeRate-API and are cached for 23 hours. Totals are converted to one reporting currency at the latest rate, so an older foreign purchase does not use the rate of its own day."
       }
-    ]
+    ],
+    "shots": {
+      "title": "Two of its screens",
+      "text": "The app holds my own accounts, so these come from a copy with made-up data.",
+      "items": {
+        "finance-dashboard": [
+          "The dashboard",
+          "Three months of income and spending, by category.",
+          "Income, spending and what is left at the top, then a ring and a bar chart of the spending by category."
+        ],
+        "finance-transaction": [
+          "One transaction",
+          "Its category and account, beside the line it came from on the statement.",
+          "A grocery purchase of $67.48, the matching line of the statement, and a button that shows the PDF."
+        ]
+      }
+    }
   },
   "course-hub": {
     "what": "Study planner",
@@ -191,7 +223,23 @@
         "name": "When the Mac is asleep",
         "text": "The step-by-step front end checks every response against a zod schema. If the Mac is asleep, it shows the last good answer with its time and pauses changes. A container restart loses that copy."
       }
-    ]
+    ],
+    "shots": {
+      "title": "The step-by-step front end",
+      "text": "The one I use has my own courses, so these come from a copy with made-up ones.",
+      "items": {
+        "course-hub-today": [
+          "Today",
+          "The current study block, the rest of the day and what is due soon.",
+          "The current block with its time left, five blocks from 10:00 to 4:30, and counts of deadlines, facts to check and study time."
+        ],
+        "course-hub-facts": [
+          "A fact to check",
+          "An exam date the checks could not prove, with the quote from the outline.",
+          "A midterm worth 25%, its date marked as tentative, the quote, and buttons to fix the date or weight or to accept them."
+        ]
+      }
+    }
   },
   "crosspost": {
     "what": "One video, every platform",
@@ -237,7 +285,23 @@
         "name": "Claude prepares, a person sends",
         "text": "Claude can ask to publish, but only a signed-in person can send. Strangers’ comments could contain instructions, so for a day after Claude reads them, its edits to drafts need approval too."
       }
-    ]
+    ],
+    "shots": {
+      "title": "The new dashboard",
+      "text": "It is still being built. The videos and numbers here are made up.",
+      "items": {
+        "crosspost-overview": [
+          "Overview",
+          "The views of each video on one platform, and what needs attention.",
+          "A bar chart of the views on X, under a notice that Facebook is not connected."
+        ],
+        "crosspost-video": [
+          "One video",
+          "Where it went, how it is doing there, and why it did not go out on X.",
+          "A video with its views on YouTube and Instagram, and a notice that it was not posted to two places."
+        ]
+      }
+    }
   },
   "cftdc-sharepoint": {
     "what": "Intranet for a training centre",
@@ -574,7 +638,23 @@
         "name": "Checks on every pull request",
         "text": "I set up GitHub Actions to run the linter and the front-end tests on each pull request. The 52 Vitest tests use simulated service responses. The server’s 69 Deno tests need a database and are not part of that check."
       }
-    ]
+    ],
+    "shots": {
+      "title": "Two of its screens",
+      "text": "The listings, names and prices are made up, and the items are drawings.",
+      "items": {
+        "marketplace-listings": [
+          "Listings",
+          "The search looks through titles, descriptions and tags.",
+          "A search box over eight listings, each with a picture, a price and a seller."
+        ],
+        "marketplace-moderation": [
+          "Moderation",
+          "Two reports about one listing, handled as a single case.",
+          "The list of open cases, and beside it one listing, the two reasons it was reported, and buttons to remove it or dismiss the reports."
+        ]
+      }
+    }
   },
   "grocery-brand": {
     "what": "Brand and pricing strategy",

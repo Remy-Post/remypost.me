@@ -5,7 +5,7 @@
  *
  *   assets/faces/<language>/<object>.webp    the printed part of each stamp, lettering and all: the postcard's stamps
  *   public/og/…                              the pictures that go with a shared link
- *   assets/shots/<name>.webp                 the public pages in content/shots.js, as they stand today
+ *   assets/shots/<name>.webp                 the public pages in content/shots.js, as they stand today; one without an address is left alone
  *
  * Run it after changing an object, an ink, a name or a line on a stamp.
  */
@@ -64,7 +64,7 @@ await withChrome(async ({ send, run, open, size, media, shot, sleep }) => {
     await size(1440, 900, 1);
     await media({ 'prefers-reduced-motion': 'no-preference', 'prefers-color-scheme': 'light' });
     const list = [...readFileSync(join(app, 'src/content/shots.js'), 'utf8').matchAll(/\['([\w-]+)', '(https:[^']+)'(?:, '([^']+)')?\]/g)];
-    for (const [, name, url, hidden] of list) {
+    for (const [, name, url, hidden] of list) { // only those with an address
       await open(url);
       await sleep(4000); // its own entrance
       if (hidden) await run(`document.querySelectorAll('${hidden}').forEach((e) => (e.style.visibility = 'hidden'))`);
