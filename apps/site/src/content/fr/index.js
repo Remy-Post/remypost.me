@@ -368,7 +368,8 @@ export default {
     ],
     privacy: 'Vie privée',
     privacyText: [
-      'Il n’y a ici aucun témoin de connexion, aucun outil d’analyse et aucun contenu chargé depuis les serveurs d’autres entreprises.',
+      'Il n’y a ici aucun témoin de connexion et aucun contenu chargé depuis les serveurs d’autres entreprises.',
+      'Je compte les visites avec un outil que j’ai écrit, sur ce même serveur : les pages vues, le site d’où vous venez, votre région, votre type d’appareil et de navigateur, et les clics sur les liens. Votre adresse IP sert un instant et n’est jamais conservée, et personne ne peut être reconnu d’un jour à l’autre. Les données sont supprimées après 25 mois. Activez Global Privacy Control dans votre navigateur et vous ne serez pas compté. Régions : IP Geolocation by DB-IP.',
       'Votre navigateur retient le thème que vous avez choisi. Il garde aussi votre carte postale jusqu’à ce que vous fermiez l’onglet. Rien de cela ne m’est envoyé : la carte postale part seulement quand vous l’envoyez avec votre propre appli de courriel.',
     ],
     source: 'Lire le code source sur GitHub',

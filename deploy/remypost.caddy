@@ -16,11 +16,24 @@
 	encode zstd gzip
 	import remypost_headers
 	# Apps live on their own subdomains; old links to the path land on the app, query kept.
+	# Visitor statistics (analytics.postscripts.digital): the script and the visits it sends. No cookies.
+	handle /_a/* {
+		request_body {
+			max_size 8KB
+		}
+		reverse_proxy unix//srv/sites/analytics/run/collect/collect.sock {
+			header_up X-Real-IP {remote_host}
+			header_up -X-Forwarded-For
+			header_up -X-Forwarded-Host
+			header_up -Forwarded
+			header_up -Cookie
+		}
+	}
 	@tokens path /tokens /tokens/*
 	redir @tokens https://tokens.personal.remypost.me/{?query} permanent
 	@assets path /assets/*
 	header @assets Cache-Control "public, max-age=31536000, immutable"
-	@pages not path /assets/*
+	@pages not path /assets/* /_a/*
 	header @pages Cache-Control "no-cache"
 	# Addresses of earlier versions of the site.
 	redir /history /experience
