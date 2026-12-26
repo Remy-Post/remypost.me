@@ -368,7 +368,8 @@ export default {
     ],
     privacy: 'Privacy',
     privacyText: [
-      'There are no cookies here, no analytics and nothing loaded from other companies.',
+      'There are no cookies here and nothing loaded from other companies.',
+      'I count visits with a tool I wrote, on this same server: the pages seen, the site you came from, your region, your kind of device and browser, and presses on links. Your IP address is used for a moment and never stored, and nobody can be recognised from one day to the next. Records are deleted after 25 months. Turn on Global Privacy Control in your browser and you are not counted. Regions: IP Geolocation by DB-IP.',
       'Your browser remembers the theme you chose. It also keeps your postcard until you close the tab. Neither is sent to me: the postcard leaves only when you send it from your own mail app.',
     ],
     source: 'Read the source on GitHub',
