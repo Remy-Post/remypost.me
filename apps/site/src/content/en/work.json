@@ -259,7 +259,7 @@
     "remark": "A dashboard that gets one vertical video ready for six platforms, with TikTok finished by hand.",
     "problem": "Posting one short video everywhere means repeating the upload and rewriting the caption for each platform. The platforms also differ in the lengths, captions and logins they accept. Crosspost is meant to be one place to drop a video, see what each platform will get, and find out when something failed.",
     "did": "I built a Python server with a web dashboard, a background worker and a connector for each platform. It converts the video with ffmpeg, fits the caption to each platform and can publish at once or at a set time, then collect views and comments. An MCP server lets Claude read the results and edit drafts.",
-    "result": "The first version has been on my own server since December 2026. Connectors for YouTube, Instagram, Facebook, Threads and X are written. TikTok needs a last step by hand. A new dashboard in React is being built.",
+    "result": "It has run on my own server since December 2026, and its new dashboard in React went live there the same month. Connectors for YouTube, Instagram, Facebook, Threads and X are written. TikTok needs a last step by hand.",
     "parts": [
       {
         "name": "One clean file",
@@ -288,7 +288,7 @@
     ],
     "shots": {
       "title": "The new dashboard",
-      "text": "It is still being built. The videos and numbers here are made up.",
+      "text": "It went live in December 2026. The videos and numbers here are made up.",
       "items": {
         "crosspost-overview": [
           "Overview",

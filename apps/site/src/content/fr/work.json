@@ -259,7 +259,7 @@
     "remark": "Un tableau de bord qui prépare une vidéo verticale pour six plateformes, avec une dernière étape à la main pour TikTok.",
     "problem": "Publier une courte vidéo partout oblige à refaire le téléversement et à réécrire la légende pour chaque plateforme. Les plateformes n’acceptent pas non plus les mêmes durées, les mêmes légendes ni les mêmes modes de connexion. Crosspost doit être le seul endroit où déposer une vidéo, voir ce que chaque plateforme recevra et savoir quand quelque chose a échoué.",
     "did": "J’ai créé un serveur Python avec un tableau de bord Web, un processus d’arrière-plan et un connecteur pour chaque plateforme. Il convertit la vidéo avec ffmpeg, adapte la légende à chaque plateforme et peut publier tout de suite ou à une heure choisie, puis recueillir les vues et les commentaires. Un serveur MCP permet à Claude de lire les résultats et de modifier les brouillons.",
-    "result": "La première version est sur mon propre serveur depuis décembre 2026. Les connecteurs pour YouTube, Instagram, Facebook, Threads et X sont écrits. TikTok exige une dernière étape à la main. Un nouveau tableau de bord en React est en construction.",
+    "result": "Crosspost fonctionne sur mon propre serveur depuis décembre 2026, et son nouveau tableau de bord en React y a été mis en ligne le même mois. Les connecteurs pour YouTube, Instagram, Facebook, Threads et X sont écrits. TikTok exige une dernière étape à la main.",
     "parts": [
       {
         "name": "Un seul fichier propre",
@@ -288,7 +288,7 @@
     ],
     "shots": {
       "title": "Le nouveau tableau de bord",
-      "text": "Il est encore en construction. Les vidéos et les chiffres montrés ici, en anglais, sont fictifs.",
+      "text": "Il est en ligne depuis décembre 2026. Les vidéos et les chiffres montrés ici, en anglais, sont fictifs.",
       "items": {
         "crosspost-overview": [
           "Vue d’ensemble",
