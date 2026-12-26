@@ -59,7 +59,7 @@ apps/site/
                               carry.jsx (tearing, the postcard's stamp, the corner card)
     motion/                   springs, the frame loop, films, and the torn paper
     styles/site.css
-    assets/film/<object>/     its stills and films; assets/faces/ whole stamps as pictures; assets/shots/ public pages. All printed, never edited
+    assets/film/<object>/     its stills and films; assets/faces/ whole stamps as pictures; assets/shots/ public pages, and screens of apps. All printed, never edited
 deploy/                       Caddy config and VM setup script
 tools/                        what prints the pictures (below)
 ```
@@ -83,6 +83,8 @@ npm run dev -- --port 5199
 npm run faces     # the postcard's stamps, the share pictures and the shots of public pages; or: npm run faces -- og
 npm run resume    # both résumé PDFs
 ```
+
+The apps without a public address (`content/shots.js`) are not retaken by `faces`: run a local copy with made-up data, and photograph it at 1440 by 900 in its light theme, as WebP at quality 80.
 
 Run `faces` after changing an object, an ink, a name or a line on a stamp, and `resume` after changing a job, a school or a skill. `tools/blender/hd/` has the parts the objects are built from; `tools/blender/build_models.py`, `optimize.sh` and the README there belong to earlier designs.
 

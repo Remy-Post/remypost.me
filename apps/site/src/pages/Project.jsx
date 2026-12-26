@@ -70,15 +70,17 @@ export default function Project() {
             <h2 id="shots">{p.shots.title}</h2>
             {p.shots.text && <p>{p.shots.text}</p>}
             <ul>
-              {pictures.map(({ name, src, href }) => (
-                <li key={name}>
-                  <a href={href}>
-                    <img src={src} alt="" width="1440" height="900" loading="lazy" />
-                    <strong>{p.shots.items[name][0]}</strong>
-                    <span>{p.shots.items[name][1]}</span>
-                  </a>
-                </li>
-              ))}
+              {pictures.map(({ name, src, href }) => {
+                const [title, text, alt = ''] = p.shots.items[name]; // a link is named by its words, so its picture needs none
+                const shot = (
+                  <>
+                    <img src={src} alt={alt} width="1440" height="900" loading="lazy" />
+                    <strong>{title}</strong>
+                    <span>{text}</span>
+                  </>
+                );
+                return <li key={name}>{href ? <a href={href}>{shot}</a> : shot}</li>;
+              })}
             </ul>
           </section>
         )}
