@@ -8,11 +8,11 @@ The site is in English and in Canadian French, in a light and a dark theme. Ever
 
 | Address | What it is |
 | --- | --- |
-| `/` | the overview: nine stamps, then experience, education and skills in short, then the postcard |
-| `/work` | all fifteen stamps, then the same as a table |
+| `/` | the overview: ten stamps, then experience, education and skills in short, then the postcard |
+| `/work` | all fourteen stamps, then the same as a table |
 | `/work/<slug>` | one project: its object, large, to turn and press, and the case study |
 | `/experience`, `/education` | each job in full; schools, marks and courses |
-| `/skills`, `/skills/<slug>` | project management, leadership and entrepreneurship with where each was used, then every tool with the projects that use it |
+| `/skills`, `/skills/<slug>` | project management, leadership and entrepreneurship with where each was used, then every tool with where it was used |
 | `/about`, `/contact` | who, where and what for; the postcard |
 | `/resume` | the résumé, which prints to the PDF beside it |
 | `/colophon` | how the site is made, and privacy |
@@ -94,7 +94,7 @@ Run `faces` after changing an object, an ink, a name or a line on a stamp, and `
 2. Fit its name: `node tools/lettering.mjs stamp "Name" 3.2 title "Name" 11` prints the letter width that fills the measure at that size.
 3. Give its object a paper and an ink in `content/stamps.json`, write `tools/blender/stage/objects/<object>.py`, and print it as above.
 
-The overview shows the projects in `chosen`. It is four stamps wide on a desktop: the title takes a block of four, then nine stamps (two of them wide) and the blank one fill it.
+The overview shows the projects in `chosen`. Both sheets are four stamps wide on a desktop and two on a phone, and their last row must be full on each. On the overview the title takes a block of four, then ten stamps (one of them wide) and the blank one fill it. On `/work` the title takes two, then fourteen stamps (two of them wide) and a wide blank one. A wide stamp must start on an odd place in both.
 
 ## Deployment
 

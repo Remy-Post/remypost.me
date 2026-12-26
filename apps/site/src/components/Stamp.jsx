@@ -30,11 +30,11 @@ function place({ object, wide, lines }) {
  */
 export default function Stamp({ project, eager }) {
   const t = useCopy();
-  const { held, stuck, grab, putBack } = useCarry();
-  const gone = held === project.slug || stuck === project.slug;
+  const { held, torn, grab, putBack } = useCarry();
+  const gone = held === project.slug || torn === project.slug;
   return (
     <li className="stamp" data-stamp={project.slug} data-object={project.object} data-wide={project.wide || undefined} data-gone={gone || undefined} style={inks(project)}>
-      {stuck === project.slug && (
+      {torn === project.slug && (
         <p className="stamp__gap">
           {t.postcard.on(project.name)}
           <Link to={`/work/${project.slug}`}>{t.postcard.read}</Link>

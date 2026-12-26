@@ -8,7 +8,7 @@ export function Jobs({ of, brief, heading: Heading = 'h3' }) {
   return (
     <ol className="entries">
       {of.map((j) => (
-        <li key={j.key} className="entry">
+        <li key={j.key} id={j.key} tabIndex={-1} className="entry">
           <Postmark mark={j.mark} />
           <div className="entry__what">
             <p className="when">{j.when}</p>
@@ -41,7 +41,7 @@ export function Schools({ heading: Heading = 'h3' }) {
   return (
     <ol className="entries entries--schools">
       {t.schools.map((s) => (
-        <li key={s.key} className="entry entry--school">
+        <li key={s.key} id={s.key} tabIndex={-1} className="entry entry--school">
           <Postmark mark={s.mark} bars={false} />
           <div className="entry__what">
             <p className="when">{s.when}</p>

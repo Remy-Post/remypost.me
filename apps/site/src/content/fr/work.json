@@ -70,7 +70,7 @@
       "Docker"
     ],
     "hint": "Appuyez sur le couteau pour en sortir les outils. Faites glisser pour le tourner.",
-    "remark": "Calendrier, tâches et projets dans une suite autohébergée, où l’agent d’IA passe par les mêmes opérations du serveur que l’interface.",
+    "remark": "Mon calendrier, mes tâches et mes projets dans une seule application, sur mon propre serveur, avec un assistant d’IA capable d’agir sur eux.",
     "problem": "Je planifiais mes études et mon travail dans Google Agenda, auquel il manquait des fonctions que je voulais. D’autres outils remplissaient l’écran de champs impossibles à masquer. Je voulais mon calendrier, mes tâches, mes projets et mes fichiers dans une seule application, sur un serveur que je gère, avec un assistant capable d’y intervenir.",
     "did": "J’ai rédigé le cahier des charges, fixé la portée, défini le design et dirigé Claude Code à travers douze jalons, de M0 à M11 : un pour la mise en place et onze pour le logiciel. À partir de M1, chaque envoi (push) sur la branche principale produisait une image Docker et la déployait sur un serveur Ubuntu dans Oracle Cloud.",
     "result": "En septembre 2026, les douze jalons étaient déployés, et plus de 300 tests automatisés couvrent le serveur. L’application est hors ligne pour l’instant : son serveur devait servir à autre chose, et la base de données est sauvegardée. Un tableau Kanban et la modification hors ligne ont été remis à plus tard.",
@@ -303,67 +303,6 @@
       }
     }
   },
-  "cftdc-sharepoint": {
-    "name": "SharePoint du CDIFC",
-    "lines": [
-      [
-        "SharePoint",
-        3.1,
-        81.7
-      ],
-      [
-        "du CDIFC",
-        3.1,
-        111
-      ]
-    ],
-    "title": [
-      10,
-      69.5
-    ],
-    "what": "Intranet de centre de formation",
-    "kind": "Secteur public",
-    "year": "2026",
-    "status": null,
-    "stack": [
-      "SharePoint Online",
-      "Power BI",
-      "Power Apps",
-      "Microsoft Teams",
-      "Excel"
-    ],
-    "hint": "Appuyez sur la boîte pour en sortir un document. Faites glisser pour la tourner.",
-    "remark": "Le site SharePoint Online d’une unité de la BFC Borden, modernisé avec ses services pendant mon stage coopératif.",
-    "problem": "Le Centre de développement de l’instruction des Forces canadiennes (CDIFC), à la BFC Borden, avait un site SharePoint Online à moderniser. Ses services avaient besoin de pages conçues selon leurs propres exigences, et l’accès devait respecter les normes de gestion de l’information du ministère de la Défense nationale.",
-    "did": "J’ai fait mon stage coopératif en TI de juin à août 2026. J’ai rencontré chaque service environ trois fois, créé ses pages, puis je les ai révisées avec lui avant leur mise en ligne. J’ai fait les sous-pages et les visuels de marque, configuré les autorisations au moyen de groupes et rédigé la procédure opérationnelle.",
-    "result": "Les pages des services ont été mises en ligne après ces révisions. À la fin du stage de 397,5 heures, le site avait un système d’autorisations à trois niveaux, et une procédure écrite couvrait la page de service, les dossiers de bibliothèque et les canaux Teams. J’ai créé le rapport Power BI pour le commandement de l’unité, et l’application pour le Centre de soutien à l’apprentissage. Le site est interne à la Défense nationale, je ne peux donc pas le montrer ici.",
-    "parts": [
-      {
-        "name": "Des rencontres avec chaque service",
-        "text": "J’ai rencontré chaque service environ trois fois pour recueillir ses exigences. J’ai créé ses pages, et nous les avons révisées ensemble avant leur mise en ligne."
-      },
-      {
-        "name": "Propriétaire, membre et visiteur",
-        "text": "Les autorisations ont trois niveaux : propriétaire, membre et visiteur. Je les ai configurées au moyen de groupes, selon les normes de gestion de l’information du MDN."
-      },
-      {
-        "name": "Une procédure écrite",
-        "text": "J’ai rédigé une procédure opérationnelle normalisée pour le site. Elle couvre la page de service, les dossiers de bibliothèque et les canaux Teams."
-      },
-      {
-        "name": "Les données des salles dans un seul rapport",
-        "text": "Les données sur les salles de classe et de conférence étaient réparties dans de nombreuses feuilles Excel. Je les ai réunies dans un seul rapport Power BI pour le commandement de l’unité."
-      },
-      {
-        "name": "Application du Centre de soutien à l’apprentissage",
-        "text": "Pendant le même stage, j’ai aussi créé une application pour le Centre de soutien à l’apprentissage, avec Microsoft Power Apps."
-      },
-      {
-        "name": "De l’aide au personnel",
-        "text": "Dans le cadre du poste, j’ai aussi aidé le personnel avec la connexion par clé de sécurité, ainsi qu’avec Teams, SharePoint et Outlook."
-      }
-    ]
-  },
   "earnings": {
     "what": "Étude de prévision boursière",
     "kind": "Travail de cours",
@@ -410,7 +349,7 @@
       }
     ],
     "shots": {
-      "title": "Le rapport",
+      "title": "L’étude en ligne",
       "text": null,
       "items": {
         "earnings": [

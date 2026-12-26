@@ -38,7 +38,8 @@ export default function Stage({ project }) {
     const draw = () => {
       const rest = at === 0 && Math.abs(yaw.x) < 0.8 && goal === 0 ? 'still' : at === 1 && stage.querySelector('.stage__done')?.naturalWidth ? 'done' : null;
       stage.dataset.shows = rest ?? 'film';
-      const frame = rest ? null : at > 0 ? act[Math.round(at * (act.length - 1))] : turned(turn, yaw.x);
+      const frame = rest ? null : at > 0 ? act?.[Math.round(at * (act.length - 1))] : turn && turned(turn, yaw.x);
+      if (!rest && !frame) stage.dataset.shows = 'still'; // its film is still on the way
       if (frame && frame !== shown) show(canvas, frame);
       shown = frame;
     };
@@ -48,8 +49,9 @@ export default function Stage({ project }) {
       const to = facing ? 0 : goal;
       if (still) jump(yaw, to);
       else chase(yaw, to, drag ? RATE.key : facing ? RATE.part : RATE.object, dt);
-      if (!used) at = still ? 0 : Math.max(0, at - (dt / LASTS) * 1.25);
-      else if (Math.abs(yaw.x) < 1.7) at = still ? 1 : Math.min(1, at + dt / LASTS);
+      const cut = still || !act; // from one photograph to the other
+      if (!used) at = cut ? 0 : Math.max(0, at - (dt / LASTS) * 1.25);
+      else if (Math.abs(yaw.x) < 1.7) at = cut ? 1 : Math.min(1, at + dt / LASTS);
       draw();
       return !settled(yaw, goal, 0.05) || at !== Number(used);
     });
@@ -95,17 +97,21 @@ export default function Stage({ project }) {
       if (turn) draw();
     });
     const size = stage.clientWidth * Math.min(devicePixelRatio || 1, 2) <= SMALL ? '-small' : '';
-    Promise.all(['turn', 'act'].map((name) => getFilm(clip(object, name + size)))).then(([a, b]) => {
-      if (gone) return;
-      [turn, act] = [a, b];
-      redraw.current = draw;
-      for (const [type, f] of Object.entries(on)) stage.addEventListener(type, f);
-      resized.observe(stage);
-      setReady(true);
-      if (reducedMotion()) return;
-      yaw.v = 95; // it looks round once, so that it is seen to turn
-      wake();
-    }, () => {}); // the still stays
+    redraw.current = draw;
+    for (const [type, f] of Object.entries(on)) stage.addEventListener(type, f);
+    resized.observe(stage);
+    setReady(true);
+    // It can be pressed at once, from one photograph to the other; the films come after, the turn first.
+    const film = (name) => getFilm(clip(object, name + size)).catch(() => null);
+    film('turn')
+      .then((frames) => {
+        turn = frames;
+        if (gone) return null;
+        if (turn && !used && !drag && !reducedMotion()) yaw.v = 95; // it looks round once, so that it is seen to turn
+        wake();
+        return film('act');
+      })
+      .then((frames) => (act = frames));
     return () => {
       gone = true;
       stop();

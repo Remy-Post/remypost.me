@@ -66,13 +66,24 @@
         .coil, .card__message, .card__actions .quiet, .title__how--mouse, .pill__tab, .pill__theme { display: none !important; }
         .pill__more { grid-template: 1fr / 1fr !important; visibility: visible !important; }
         .title .title__how:not(.title__how--mouse) { display: block; }
-        .card { grid-template-columns: 1fr; }
-        @media (max-width: 899px) { .pill { position: relative; margin-block: 0 1rem; } } /* always open, it stands above the page and not over it */
+        .card { grid-template-columns: 1fr !important; }
+        /* Always open, it stands above the page and not over it. */
+        @media (max-width: 899px) { .pill { position: relative !important; width: min(21rem, 100% - 1.25rem) !important; margin-block: 0 1rem; } .pill .pill__more { width: 100% !important; } }
       </style>
     </noscript>
   </head>
   <body>
     <div id="root"><!--page--></div>
+    <script>
+      /* From the other language: to the place it was left at, before the first paint. See src/routes.jsx. */
+      window.toPlace = () => {
+        try {
+          const [i, top] = JSON.parse(sessionStorage.getItem('place'));
+          scrollBy({ top: document.querySelectorAll('main :is(h1, h2, h3, dt, li, p):not(.case__hint, .stamp__gap)')[i].getBoundingClientRect().top - top, behavior: 'instant' });
+        } catch {}
+      };
+      toPlace();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

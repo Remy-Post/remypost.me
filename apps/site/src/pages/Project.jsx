@@ -3,6 +3,7 @@ import { useCarry } from '../components/carry.jsx';
 import Foot from '../components/Foot.jsx';
 import Stage from '../components/Stage.jsx';
 import { Lockup, Mini, inks } from '../components/Stamp.jsx';
+import { person } from '../content/projects.js';
 import { shots } from '../content/shots.js';
 import { useCopy } from '../copy.jsx';
 import NotFound from './NotFound.jsx';
@@ -35,6 +36,16 @@ export default function Project() {
       </div>
       <div className="case__body">
         <dl className="facts">
+          {p.links.length > 0 && (
+            <div>
+              <dt>{say.links}</dt>
+              {p.links.map(([kind, href]) => (
+                <dd key={href}>
+                  <a className="facts__go" href={href}>{say.link[kind]}</a>
+                </dd>
+              ))}
+            </div>
+          )}
           <div>
             <dt>{say.type}</dt>
             <dd>
@@ -46,17 +57,41 @@ export default function Project() {
             <dt>{p.kind === say.brand ? say.covers : say.builtWith}</dt>
             <dd>{p.stack.join(', ')}</dd>
           </div>
-          {p.links.length > 0 && (
-            <div>
-              <dt>{say.links}</dt>
-              {p.links.map(([kind, href]) => (
-                <dd key={href}>
-                  <a href={href}>{say.link[kind]}</a>
-                </dd>
-              ))}
-            </div>
-          )}
+          <div>
+            <dt>{say.of}</dt>
+            <dd>
+              <Link to="/" viewTransition>
+                {person.name}
+              </Link>
+              , {t.job[0].toLowerCase() + t.job.slice(1)}
+            </dd>
+          </div>
         </dl>
+        {pictures.length > 0 && (
+          <section className="shots" aria-labelledby="shots">
+            <h2 id="shots">{p.shots.title}</h2>
+            {p.shots.text && <p>{p.shots.text}</p>}
+            <ul>
+              {pictures.map(({ name, src, href, x }) => {
+                const [title, text, alt = ''] = p.shots.items[name];
+                const shot = (
+                  <>
+                    <img src={src} alt={alt} width="1440" height="900" loading="lazy" style={{ '--x': x }} />
+                    <strong>{title.split('.').flatMap((s, i) => (i ? ['.', <wbr key={i} />, s] : s))}</strong>
+                    <span>{text}</span>
+                  </>
+                );
+                return (
+                  <li key={name}>
+                    <a href={href ?? src} data-zoom={href ? undefined : ''}>
+                      {shot}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
         <div className="case__story">
           {['problem', 'did', 'result'].map((part) => (
             <section key={part}>
@@ -65,25 +100,6 @@ export default function Project() {
             </section>
           ))}
         </div>
-        {pictures.length > 0 && (
-          <section className="shots" aria-labelledby="shots">
-            <h2 id="shots">{p.shots.title}</h2>
-            {p.shots.text && <p>{p.shots.text}</p>}
-            <ul>
-              {pictures.map(({ name, src, href }) => {
-                const [title, text, alt = ''] = p.shots.items[name]; // a link is named by its words, so its picture needs none
-                const shot = (
-                  <>
-                    <img src={src} alt={alt} width="1440" height="900" loading="lazy" />
-                    <strong>{title}</strong>
-                    <span>{text}</span>
-                  </>
-                );
-                return <li key={name}>{href ? <a href={href}>{shot}</a> : shot}</li>;
-              })}
-            </ul>
-          </section>
-        )}
         <section className="parts" aria-labelledby="parts">
           <h2 id="parts">{say.parts}</h2>
           <dl>
@@ -100,11 +116,20 @@ export default function Project() {
             <Mini project={next} height="9rem" />
             <span>
               {say.next} <strong>{next.name}</strong>
+              {next.what}
             </span>
           </Link>
-          <Link className="button" to="/contact" onClick={() => stick(slug)} viewTransition>
-            {say.write}
-          </Link>
+          <div className="case__ask">
+            <p>{t.home.availability}</p>
+            <p>
+              <Link className="button" to="/contact" onClick={() => stick(slug)} viewTransition>
+                {say.write}
+              </Link>
+              <Link to="/work" viewTransition>
+                {t.home.all}
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
       <Foot />

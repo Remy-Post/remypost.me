@@ -45,6 +45,13 @@ function kept(key) {
 }
 const [readSlug, stick, onStick] = kept('postcard');
 const [readDraft, setDraft, onDraft] = kept('postcard-message');
+const [readTorn, setTorn, onTorn] = kept('postcard-torn'); // the stamp, if it was torn off its sheet and not picked
+
+/** Put a stamp on the postcard, or none, without tearing it off the sheet. */
+const pick = (slug) => {
+  setTorn(null);
+  stick(slug);
+};
 
 /** The message on the postcard, as [text, setText]. */
 export const useDraft = () => [useSyncExternalStore(onDraft, () => readDraft() ?? '', () => ''), setDraft];
@@ -53,7 +60,7 @@ export const useDraft = () => [useSyncExternalStore(onDraft, () => readDraft() ?
 function putBack(e) {
   const stamp = `[data-stamp="${readSlug()}"] .stamp__face`;
   const byKey = e.detail === 0;
-  stick(null);
+  pick(null);
   requestAnimationFrame(() => (document.querySelector(stamp) ?? document.getElementById('main')).focus({ preventScroll: !byKey }));
 }
 
@@ -87,6 +94,7 @@ export function CarryProvider({ children }) {
   const t = useCopy();
   const bySlug = (slug) => t.projects.find((p) => p.slug === slug);
   const stuck = useSyncExternalStore(onStick, () => bySlug(readSlug())?.slug ?? null, () => null);
+  const torn = useSyncExternalStore(onTorn, () => readTorn(), () => null) === stuck && stuck;
   const [held, setHeld] = useState(null);
   const [near, setNear] = useState(false);
   const [fresh, setFresh] = useState(false);
@@ -124,6 +132,7 @@ export function CarryProvider({ children }) {
               onNear: setNear,
               onEnd: (landed) => {
                 if (landed) {
+                  setTorn(project.slug);
                   stick(project.slug);
                   setFresh(true);
                 }
@@ -153,7 +162,7 @@ export function CarryProvider({ children }) {
     window.addEventListener('keydown', escape);
   }, [t]);
 
-  const value = useMemo(() => ({ held, stuck, grab, stick, putBack }), [held, stuck, grab]);
+  const value = useMemo(() => ({ held, stuck, torn, grab, stick: pick, putBack }), [held, stuck, torn, grab]);
   const project = stuck && bySlug(stuck);
 
   useEffect(() => {
@@ -181,7 +190,7 @@ export function CarryProvider({ children }) {
     seen.observe(card);
     return () => seen.disconnect();
   }, [pathname]);
-  const open = held || (project && !away);
+  const open = held || (torn && !away);
 
   return (
     <Carry value={value}>

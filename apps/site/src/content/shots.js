@@ -1,6 +1,7 @@
 /**
- * Photographs of finished pages, by project: `[name, address, what to hide]`. Those with a public address are taken by
- * tools/faces.mjs. An app without one is a name alone: its picture is taken by hand, from a local copy with made-up data.
+ * Photographs of finished pages, by project: `[name, address, what to hide, which part a phone shows]`, the last from 0%
+ * (its left edge, unless said) to 100%. Those with a public address are taken by tools/faces.mjs. An app without one is a
+ * name alone: its picture is taken by hand, from a local copy with made-up data.
  */
 const files = import.meta.glob('../assets/shots/*.webp', { eager: true, query: '?url', import: 'default' });
 const list = {
@@ -10,10 +11,10 @@ const list = {
   ],
   thepmui: [['thepmui-week'], ['thepmui-today']],
   thefinanceui: [['finance-dashboard'], ['finance-transaction']],
-  'course-hub': [['course-hub-today'], ['course-hub-facts']],
-  crosspost: [['crosspost-overview'], ['crosspost-video']],
+  'course-hub': [['course-hub-today', , , '50%'], ['course-hub-facts', , , '50%']],
+  crosspost: [['crosspost-overview'], ['crosspost-video', , , '66%']],
   'lawn-guy': [['lawn-guy', 'https://lawnguybradford.ca/']],
-  earnings: [['earnings', 'https://earnings.academic.remypost.me/']],
-  'stem-marketplace': [['marketplace-listings'], ['marketplace-moderation']],
+  earnings: [['earnings', 'https://earnings.academic.remypost.me/', , '50%']],
+  'stem-marketplace': [['marketplace-listings'], ['marketplace-moderation', , , '61%']],
 };
-export const shots = (slug) => (list[slug] ?? []).map(([name, href]) => ({ name, href, src: files[`../assets/shots/${name}.webp`] })).filter((s) => s.src);
+export const shots = (slug) => (list[slug] ?? []).map(([name, href, , x]) => ({ name, href, x, src: files[`../assets/shots/${name}.webp`] })).filter((s) => s.src);

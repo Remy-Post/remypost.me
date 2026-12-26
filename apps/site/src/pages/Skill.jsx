@@ -30,7 +30,7 @@ export default function Skill() {
                 <p>{x.text}</p>
                 <p>
                   <Link to={to} viewTransition>
-                    {project ? t.skillsPage.seeWork(project.name) : t.skillsPage.seeJob}
+                    {project ? t.skillsPage.seeWork(project.name) : to === '/education' ? t.skillsPage.seeSchool : t.skillsPage.seeJob}
                   </Link>
                 </p>
               </div>

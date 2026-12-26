@@ -70,7 +70,7 @@
       "Docker"
     ],
     "hint": "Press the knife to open its tools. Drag to turn it.",
-    "remark": "A self-hosted calendar, task and project suite whose AI agent works through the same server operations as the interface.",
+    "remark": "My calendar, tasks and projects in one app on my own server, with an AI assistant that can act on them.",
     "problem": "I was planning school and work tasks in Google Calendar, which lacked features I wanted. Other tools filled the screen with fields I could not hide. I wanted my calendar, tasks, projects and files in one app on a server I run, with an assistant that could act on them.",
     "did": "I wrote the brief, set the scope and the design, and directed Claude Code through twelve milestones, M0 to M11: one for the setup and eleven for the software. From M1 on, each push to the main branch built a Docker image and deployed it to an Ubuntu server on Oracle Cloud.",
     "result": "All twelve milestones were deployed by September 2026, and more than 300 automated tests cover the server. The app is offline for now: its server was needed for something else, and the database is backed up. A Kanban board and offline editing were left for later.",
@@ -303,50 +303,6 @@
       }
     }
   },
-  "cftdc-sharepoint": {
-    "what": "Intranet for a training centre",
-    "kind": "Public sector",
-    "year": "2026",
-    "status": null,
-    "stack": [
-      "SharePoint Online",
-      "Power BI",
-      "Power Apps",
-      "Microsoft Teams",
-      "Excel"
-    ],
-    "hint": "Press the box to pull out a document. Drag to turn it.",
-    "remark": "A unit’s SharePoint Online site at CFB Borden, modernized with its departments during my co-op term.",
-    "problem": "The Canadian Forces Training Development Centre at CFB Borden had a SharePoint Online site to modernize. Its departments needed pages built around their own requirements, and access had to follow the information management standards of the Department of National Defence.",
-    "did": "I was the IT co-op student from June to August 2026. I met each department about three times, built its pages, and reviewed them with the department before they went live. I made the sub-pages and brand visuals, set up permissions with groups, and wrote the operating procedure.",
-    "result": "The department pages went live after those reviews. By the end of the 397.5-hour term the site had a three-level permission system, and a written procedure covered the department page, library folders and Teams channels. I built the Power BI report for the commanding officer, and the app for the Learning Support Centre. The site is internal to National Defence, so I cannot show it here.",
-    "parts": [
-      {
-        "name": "Meetings with each department",
-        "text": "I met each department about three times to gather requirements. I built its pages, and we reviewed them together before they went live."
-      },
-      {
-        "name": "Owner, member and visitor",
-        "text": "Permissions have three levels: owner, member and visitor. I set them up with groups, following DND information management standards."
-      },
-      {
-        "name": "A written procedure",
-        "text": "I wrote a standard operating procedure for the site. It covers the department page, the library folders and the Teams channels."
-      },
-      {
-        "name": "Room data in one report",
-        "text": "Classroom and conference-room data was spread over many Excel sheets. I combined it in one Power BI report for the commanding officer."
-      },
-      {
-        "name": "Learning Support Centre app",
-        "text": "During the same term I also built an app for the Learning Support Centre, using Microsoft Power Apps."
-      },
-      {
-        "name": "Help for staff",
-        "text": "As part of the job I also helped staff with security key sign-in, and with Teams, SharePoint and Outlook."
-      }
-    ]
-  },
   "earnings": {
     "what": "Earnings-day prediction study",
     "kind": "Coursework",
@@ -393,7 +349,7 @@
       }
     ],
     "shots": {
-      "title": "The report",
+      "title": "The study online",
       "text": null,
       "items": {
         "earnings": [

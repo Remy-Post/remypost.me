@@ -63,7 +63,7 @@ await withChrome(async ({ send, run, open, size, media, shot, sleep }) => {
   if (doing('shots')) {
     await size(1440, 900, 1);
     await media({ 'prefers-reduced-motion': 'no-preference', 'prefers-color-scheme': 'light' });
-    const list = [...readFileSync(join(app, 'src/content/shots.js'), 'utf8').matchAll(/\['([\w-]+)', '(https:[^']+)'(?:, '([^']+)')?\]/g)];
+    const list = [...readFileSync(join(app, 'src/content/shots.js'), 'utf8').matchAll(/\['([\w-]+)', '(https:[^']+)'(?:, (?:'([^']+)')?)?(?:, '[^']*')?\]/g)];
     for (const [, name, url, hidden] of list) { // only those with an address
       await open(url);
       await sleep(4000); // its own entrance

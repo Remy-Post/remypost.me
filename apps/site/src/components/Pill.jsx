@@ -4,7 +4,8 @@ import { addressIn, useCopy } from '../copy.jsx';
 import { switchTheme, useTheme } from '../theme.js';
 
 const LINGER = 280; // ms it stays open after the pointer has left, for a hand that slips off the edge
-const SETTLE = 350; // ms it takes to open. A press before that was meant for the pill, not for the link that slid under the pointer
+const SETTLE = 1000; // ms after it opened in which a press by a hand that has not moved was meant for the pill, not for the link that slid under it
+const STILL = 8; // px
 const PAGES = [['/', 'overview'], ['/work', 'work'], ['/experience', 'experience'], ['/skills', 'skills'], ['/about', 'about'], ['/resume', 'resume'], ['/contact', 'contact']];
 
 /**
@@ -18,7 +19,7 @@ export default function Pill() {
   const [open, setOpen] = useState(false);
   const pill = useRef(null);
   const hovered = useRef(false); // is a pointer holding it open?
-  const opened = useRef(-SETTLE);
+  const opened = useRef({ at: -SETTLE, x: 0, y: 0 }); // when, and where the pointer was
 
   // A link followed closes it, unless a pointer rests on it and it is in nobody's way; so does a press anywhere else, and the
   // pointer that opened it going away.
@@ -31,7 +32,15 @@ export default function Pill() {
     let leaving = 0;
     const stay = () => (leaving = clearTimeout(leaving));
     const go = () => (leaving ||= setTimeout(() => setOpen(false), LINGER));
-    const away = (e) => !pill.current.contains(e.target) && setOpen(false);
+    const away = (e) => {
+      if (pill.current.contains(e.target) || root.dataset.theming !== undefined) return;
+      setOpen(false);
+      if (e.pointerType === 'mouse') return;
+      // A finger beside the menu only closes it: the click that follows is not for what lies under it.
+      const block = (c) => (c.preventDefault(), c.stopPropagation());
+      window.addEventListener('click', block, { capture: true, once: true });
+      window.addEventListener('pointerdown', () => window.removeEventListener('click', block, { capture: true }), { capture: true, once: true });
+    };
     // By where the pointer is, not by what is under it: while the theme changes, a picture of the page lies over everything.
     const move = (e) => {
       if (!hovered.current || e.pointerType !== 'mouse') return;
@@ -53,18 +62,19 @@ export default function Pill() {
 
   const enter = (e) => {
     if (e.pointerType !== 'mouse') return;
-    if (!open) opened.current = e.timeStamp;
+    if (!open) opened.current = { at: e.timeStamp, x: e.clientX, y: e.clientY };
     hovered.current = true;
     setOpen(true);
   };
-  const blur = (e) => e.relatedTarget && !pill.current.contains(e.relatedTarget) && setOpen(false);
+  const blur = (e) => !hovered.current && e.relatedTarget && !pill.current.contains(e.relatedTarget) && setOpen(false);
   const key = (e) => {
     if (e.key !== 'Escape' || !open) return;
     setOpen(false);
     pill.current.querySelector('.pill__tab').focus();
   };
   const early = (e) => {
-    if (e.timeStamp - opened.current > SETTLE) return;
+    const { at, x, y } = opened.current;
+    if (!e.detail || e.timeStamp - at > SETTLE || Math.hypot(e.clientX - x, e.clientY - y) > STILL) return;
     e.preventDefault();
     e.stopPropagation();
   };

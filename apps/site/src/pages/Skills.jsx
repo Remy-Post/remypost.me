@@ -1,13 +1,19 @@
 import { Link } from 'react-router';
 import Page from '../components/Page.jsx';
 import { Onward } from '../components/Pill.jsx';
+import Postmark from '../components/Postmark.jsx';
 import { Mini } from '../components/Stamp.jsx';
 import { useCopy } from '../copy.jsx';
 
-/** `/skills`: three that are not software, each with a page of proof, then every tool and the projects it was used for. */
+/** `/skills`: three that are not software, each with a page of proof, then every tool and where it was used. */
 export default function Skills() {
   const t = useCopy();
-  const used = (tool) => t.projects.filter((p) => [...p.stack, ...(p.also ?? [])].some((s) => s === tool || s.startsWith(`${tool} `)));
+  /** Where a tool was used, as [address, name]. */
+  const used = (tool) => [
+    ...t.projects.filter((p) => [...p.stack, ...(p.also ?? [])].some((s) => s === tool || s.startsWith(`${tool} `))).map((p) => [`/work/${p.slug}`, p.name]),
+    ...t.jobs.filter((j) => j.tools?.includes(tool)).map((j) => [`/experience#${j.key}`, j.short]),
+    ...(t.skillsPage.taught.includes(tool) ? [['/education#courses', t.skillsPage.courses]] : []),
+  ];
   return (
     <Page title={t.titles.skills} ground="lilac" name={t.nav.skills} lead={t.skillsPage.lead} onward={<Onward to="/work">{t.nav.work}</Onward>}>
       <ul className="trades">
@@ -17,9 +23,9 @@ export default function Skills() {
               <h2>{s.name}</h2>
               <p>{s.short}</p>
               <span className="trades__proof">
-                {s.proof.filter((x) => x.project).slice(0, 3).map((x) => (
-                  <Mini key={x.project} project={t.projects.find((p) => p.slug === x.project)} height="min(6.5rem, 25cqw)" />
-                ))}
+                {s.proof.slice(0, 3).map((x) =>
+                  x.project ? <Mini key={x.title} project={t.projects.find((p) => p.slug === x.project)} height="min(6.5rem, 25cqw)" /> : <Postmark key={x.title} mark={x.mark} bars={false} />,
+                )}
               </span>
             </Link>
           </li>
@@ -37,11 +43,11 @@ export default function Skills() {
                   <strong>{tool}</strong>
                   {used(tool).length > 0 && (
                     <span>
-                      {used(tool).map((p, i) => (
-                        <span key={p.slug}>
+                      {used(tool).map(([to, name], i) => (
+                        <span key={to}>
                           {i > 0 && ', '}
-                          <Link to={`/work/${p.slug}`} viewTransition>
-                            {p.name}
+                          <Link to={to} viewTransition>
+                            {name}
                           </Link>
                         </span>
                       ))}

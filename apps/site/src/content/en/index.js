@@ -49,10 +49,10 @@ export default {
   /** What a search result and a shared link say. A project's is its remark. */
   descriptions: {
     home: 'Developer and third-year computer science student in Bradford, Ontario. Web apps, the server they run on, and websites for small businesses.',
-    work: 'Fifteen projects by Remy Post: two businesses, a co-op, personal apps and coursework, each with how it was made.',
+    work: 'Fourteen projects by Remy Post: two businesses, personal apps and coursework, each with how it was made.',
     experience: 'Jobs and volunteer work: an IT co-op at CFB Borden, a web business of my own, a student council and three summers as a camp counsellor.',
     education: 'Honours BSc in Computer Science at Lakehead University with a Computer Programmer diploma at Georgian College, marks and courses included.',
-    skills: 'Project management, leadership and entrepreneurship, each with proof, and the tools with the projects they were used for.',
+    skills: 'Project management, leadership and entrepreneurship, each with proof, and the tools I use.',
     about: 'Remy Post is a bilingual computer science student and developer in Bradford, Ontario, looking for a co-op or developer role from May to August 2027.',
     contact: 'Pick a stamp, write a postcard and send it from your own mail app.',
     resume: 'The résumé of Remy Post, to read here or download as a PDF.',
@@ -64,19 +64,19 @@ export default {
 
   home: {
     lead: 'Developer and third-year computer science student in Bradford, Ontario. I build web apps, look after the server they run on, and make websites for small businesses.',
-    availability: 'I am looking for a co-op or developer role from May to August 2027.',
-    all: 'See all the work',
-    how: 'Nine projects, nine stamps. Open one to read about it.',
-    howMouse: 'Nine projects, nine stamps. Open one to read about it, or tear one off and write to me.',
+    availability: 'I am looking for a co-op or developer role from May to August 2027, in the Greater Toronto Area, Barrie or remote.',
+    all: 'See all work',
+    how: 'Ten projects, ten stamps. Open one to read about it.',
+    howMouse: 'Ten projects, ten stamps. Open one to read about it, or tear one off and write to me.',
     moreExperience: 'More about these jobs',
     moreEducation: 'Marks and courses',
-    moreSkills: 'Proof of each, and the tools by project',
+    moreSkills: 'Proof of each, and where I used the tools',
   },
   blank: { lines: [['Yours', 3.4, 134.5]], text: 'Not printed yet. It is kept for a co-op or junior developer role.' },
 
   work: {
     lines: [['Work', 10, 115]],
-    lead: 'Two businesses of my own, a co-op, apps I built for myself, and coursework.',
+    lead: 'Two businesses of my own, apps I built for myself, and coursework.',
     toList: 'Read it as a list',
     list: 'The same, as a list',
     columns: ['Project', 'What it is', 'Kind', 'Year', 'Made with'],
@@ -95,12 +95,13 @@ export default {
     covers: 'Covers',
     brand: 'Brand strategy',
     links: 'Links',
-    link: { live: 'Visit it', source: 'Source on GitHub', docs: 'Documentation', report: 'Read the report' },
+    link: { live: 'Visit the site', source: 'Source on GitHub', docs: 'Documentation', report: 'Read the report' },
     problem: 'The problem',
     did: 'What I did',
     result: 'How it turned out',
     parts: 'How it works',
-    next: 'Next stamp',
+    next: 'Next project',
+    of: 'Portfolio of',
     write: 'Write to me about this',
   },
 
@@ -117,6 +118,7 @@ export default {
     read: 'Read about it',
     send: 'Open in your mail app',
     copy: 'Copy the address',
+    copyInstead: 'Nothing opened? Copy the address',
     copied: 'Address copied',
     hello: 'Hello Remy',
     about: (name) => `About ${name}`,
@@ -142,19 +144,19 @@ export default {
     },
     {
       key: 'dnd',
+      short: 'CFB Borden',
+      tools: ['SharePoint Online', 'Power BI', 'Power Apps', 'Microsoft Teams', 'Outlook', 'Excel'],
       mark: ['CFB BORDEN', 'JUN', 'AUG', '2026'],
       org: 'Department of National Defence, CFB Borden',
       role: 'IT co-op student, Canadian Forces Training Development Centre',
       when: 'June to August 2026',
       points: [
-        'Modernized the unit’s SharePoint Online site over a 397.5-hour term: pages, sub-pages and brand visuals.',
-        'Met each department about three times to gather requirements, built its pages, and reviewed them together before they went live.',
-        'Set up a three-level permission system (owner, member, visitor) that follows DND information management standards.',
-        'Wrote the standard operating procedure for department pages, library folders and Teams channels.',
+        'Worked with every department of the centre over a 397.5-hour term: about three meetings with each to gather requirements, then a review together before anything went live.',
         'Built a Power BI report for the commanding officer that brings together classroom and conference room data from many Excel sheets, and a Power Apps app for the Learning Support Centre.',
+        'Set up a three-level permission system (owner, member, visitor) that follows DND information management standards.',
+        'Wrote the standard operating procedure for library folders and Teams channels.',
         'Helped staff with security key sign-in, Teams, SharePoint and Outlook.',
       ],
-      more: ['/work/cftdc-sharepoint', 'About the SharePoint site'],
     },
     {
       key: 'council',
@@ -230,9 +232,12 @@ export default {
   skillsPage: {
     lead: 'Three that are not software come first. Each one has a page that says where I used it.',
     tools: 'Tools',
-    toolsText: 'Each tool, with the projects here that I used it for.',
+    toolsText: 'Most of them link to a project, a job or a course where I used them.',
     seeWork: (name) => `See ${name}`,
     seeJob: 'See the job',
+    seeSchool: 'See the courses',
+    taught: ['Java', 'PostgreSQL', 'MySQL'],
+    courses: 'My courses',
   },
   skills: [
     {
@@ -243,9 +248,10 @@ export default {
       ground: 'lemon',
       proof: [
         {
-          project: 'cftdc-sharepoint',
-          title: 'A site modernized with every department',
-          text: 'At CFB Borden I met each department about three times to gather requirements, built its pages, and reviewed them together before they went live. The whole job had to fit in one 397.5-hour term.',
+          mark: ['CFB BORDEN', 'JUN', 'AUG', '2026'],
+          to: '/experience#dnd',
+          title: 'Every department, about three times',
+          text: 'As an IT co-op student at CFB Borden I met each department about three times to gather requirements, and reviewed the work with it before it went live. All of it had to fit in one 397.5-hour term.',
         },
         {
           project: 'thepmui',
@@ -274,20 +280,21 @@ export default {
       proof: [
         {
           mark: ['GEORGIAN', 'SEP', 'DEC', '2024'],
-          to: '/experience',
+          to: '/experience#council',
           title: 'Chairing a council every week',
           text: 'As vice-president of communications of the residence student council I chaired its weekly meetings and planned events for the students who live there.',
         },
         {
           mark: ['BRADFORD', 'SUMMERS', '2023', '2025'],
-          to: '/experience',
+          to: '/experience#camp',
           title: 'Thirty children and their parents',
           text: 'For three summers I led groups of 30 or more campers aged 4 to 8, and told their parents every day how it had gone.',
         },
         {
-          project: 'cftdc-sharepoint',
+          mark: ['CFB BORDEN', 'JUN', 'AUG', '2026'],
+          to: '/experience#dnd',
           title: 'A procedure that stays after I leave',
-          text: 'I wrote the standard operating procedure for the unit’s department pages, library folders and Teams channels, and helped staff with Teams, SharePoint and Outlook.',
+          text: 'At CFB Borden I wrote the unit’s standard operating procedure for library folders and Teams channels, and helped the staff with sign-in, Teams and Outlook.',
         },
       ],
     },
@@ -330,7 +337,7 @@ export default {
       'I am a third-year computer science student at Lakehead University and Georgian College in Barrie, and I live in Bradford, Ontario.',
       'Most of what I build starts with something I need: a planner that reads my course outlines, a finance dashboard on my own server, music on my watch without a phone.',
       'I work with Claude Code: I write the brief, set the design, direct the build and test what comes out.',
-      'In 2026 I spent the summer at CFB Borden as an IT co-op student, modernizing a training centre’s SharePoint site with the people who use it. In December I started PostScripts, which makes websites for small businesses near me.',
+      'I spent the summer of 2026 as an IT co-op student at CFB Borden: I met with every department of a training centre, brought its room data together in one report, and helped the staff. In December I started PostScripts, which makes websites for small businesses near me.',
       'I went to high school in French and work in both languages. This site is in both, too.',
     ],
     facts: [
@@ -359,7 +366,7 @@ export default {
   colophon: {
     lead: 'Each project is an object, modelled in code and ray-traced, then printed on a postage stamp.',
     made: [
-      ['The objects', 'Fifteen Blender scripts and one lighting studio. Each object is rendered 58 times, so that it can turn and move in your hand.'],
+      ['The objects', 'Fourteen Blender scripts and one lighting studio. Each object is rendered 58 times, so that it can turn and move in your hand.'],
       ['The pages', 'React and Vite. Every page is printed to HTML ahead of time, in English and in French, so it can be read before any script runs.'],
       ['The torn paper', 'A small mesh and two shaders, written for this site.'],
       ['The type', 'Anybody for the names, Radio Canada for the text.'],
@@ -370,7 +377,7 @@ export default {
     privacyText: [
       'There are no cookies here and nothing loaded from other companies.',
       'I count visits with a tool I wrote, on this same server: the pages seen, the site you came from, your region, your kind of device and browser, and presses on links. Your IP address is used for a moment and never stored, and nobody can be recognised from one day to the next. Records are deleted after 25 months. Turn on Global Privacy Control in your browser and you are not counted. Regions: IP Geolocation by DB-IP.',
-      'Your browser remembers the theme you chose. It also keeps your postcard until you close the tab. Neither is sent to me: the postcard leaves only when you send it from your own mail app.',
+      'Your browser remembers the theme you chose. It also keeps your postcard until you close the tab, and your place on the page while you change language. None of this is sent to me: the postcard leaves only when you send it from your own mail app.',
     ],
     source: 'Read the source on GitHub',
   },

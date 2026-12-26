@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Outlet, ScrollRestoration, redirect, useLocation, useNavigationType } from 'react-router';
 import { CarryProvider } from './components/carry.jsx';
 import Pill from './components/Pill.jsx';
@@ -28,16 +28,43 @@ function Frame({ copy }) {
     // The keyboard goes where the page goes: back to the link it was left by, to the part that was asked for, or to the top.
     const main = document.getElementById('main');
     const link = back && left.current.has(key) && [...main.querySelectorAll('a')].find((a) => a.getAttribute('href') === left.current.get(key));
-    (link || document.getElementById(hash.slice(1)) || main).focus({ preventScroll: true });
+    (link || document.getElementById(hash.slice(1)) || document.getElementById('content') || main).focus({ preventScroll: true });
   }, [hash, key, back]);
   useEffect(() => {
     const click = (e) => {
       const link = e.target.closest?.('a[href]');
       if (link) left.current.set(from.current, link.getAttribute('href'));
+      // The other language says the same in the same places: the page opens where this one was left (index.html).
+      // Not counted: the two lines that only a script adds.
+      if (link?.hreflang && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) {
+        const all = [...document.querySelectorAll('main :is(h1, h2, h3, dt, li, p):not(.case__hint, .stamp__gap)')];
+        const i = all.findLastIndex((el) => el.getBoundingClientRect().top < 80);
+        try {
+          sessionStorage.removeItem('place');
+          if (scrollY > 80 && i >= 0) sessionStorage.setItem('place', JSON.stringify([i, all[i].getBoundingClientRect().top]));
+        } catch {
+          // Private windows may refuse storage: the other page then opens at its top.
+        }
+      }
       document.documentElement.toggleAttribute('data-glide', Boolean(link?.hash) && link.pathname === window.location.pathname);
     };
+    const by = (e) => document.documentElement.toggleAttribute('data-pointer', e.type === 'pointerdown');
     document.addEventListener('click', click, true);
-    return () => document.removeEventListener('click', click, true);
+    document.addEventListener('pointerdown', by, true);
+    document.addEventListener('keydown', by, true);
+    return () => {
+      document.removeEventListener('click', click, true);
+      document.removeEventListener('pointerdown', by, true);
+      document.removeEventListener('keydown', by, true);
+    };
+  }, []);
+  useLayoutEffect(() => {
+    window.toPlace?.(); // ScrollRestoration, which runs first, starts a new address at its top
+    try {
+      sessionStorage.removeItem('place');
+    } catch {
+      // Nothing was kept, then.
+    }
   }, []);
   const skip = (e) => {
     e.preventDefault(); // it moves the reader, not the address

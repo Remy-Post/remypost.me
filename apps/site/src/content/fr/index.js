@@ -49,10 +49,10 @@ export default {
   /** What a search result and a shared link say. A project's is its remark. */
   descriptions: {
     home: 'En troisième année d’informatique, Remy Post fait du développement logiciel à Bradford, en Ontario : applications Web, leur serveur et sites de petites entreprises.',
-    work: 'Quinze projets de Remy Post, et comment chacun a été fait : deux entreprises, un stage coopératif, des applications personnelles et des travaux de cours.',
+    work: 'Quatorze projets de Remy Post, et comment chacun a été fait : deux entreprises, des applications personnelles et des travaux de cours.',
     experience: 'Emplois et bénévolat : un stage coopératif en TI à la BFC Borden, ma propre entreprise Web, un conseil étudiant et trois étés d’animation de camp de jour.',
     education: 'Baccalauréat spécialisé en informatique à l’Université Lakehead et diplôme en programmation informatique au Collège Georgian, avec les notes et les cours.',
-    skills: 'Gestion de projet, leadership et entrepreneuriat, preuves à l’appui, et chaque outil avec les projets où il a servi.',
+    skills: 'Gestion de projet, leadership et entrepreneuriat, preuves à l’appui, et les outils que j’utilise.',
     about: 'Remy Post, de Bradford, en Ontario, étudie en informatique, est bilingue et cherche un stage coopératif ou un poste en développement logiciel, de mai à août 2027.',
     contact: 'Choisissez un timbre, écrivez une carte postale et envoyez-la avec votre propre appli de courriel.',
     resume: 'Le CV de Remy Post, à lire ici ou à télécharger en PDF.',
@@ -64,19 +64,19 @@ export default {
 
   home: {
     lead: 'Je fais du développement logiciel à Bradford, en Ontario, et je suis en troisième année d’informatique. Je crée des applications Web, je m’occupe du serveur qui les héberge et je fais des sites Web pour de petites entreprises.',
-    availability: 'Je cherche un stage coopératif ou un poste en développement logiciel, de mai à août 2027.',
-    all: 'Voir tous les projets',
-    how: 'Neuf projets, neuf timbres. Ouvrez-en un pour en savoir plus.',
-    howMouse: 'Neuf projets, neuf timbres. Ouvrez-en un pour en savoir plus, ou détachez-en un et écrivez-moi.',
+    availability: 'Je cherche un stage coopératif ou un poste en développement logiciel, de mai à août 2027, dans la région du Grand Toronto, à Barrie ou à distance.',
+    all: 'Tous les projets',
+    how: 'Dix projets, dix timbres. Ouvrez-en un pour en savoir plus.',
+    howMouse: 'Dix projets, dix timbres. Ouvrez-en un pour en savoir plus, ou détachez-en un et écrivez-moi.',
     moreExperience: 'En savoir plus sur ces emplois',
     moreEducation: 'Notes et cours',
-    moreSkills: 'Des exemples pour chacune, et les outils par projet',
+    moreSkills: 'Des exemples pour chacune, et où les outils ont servi',
   },
   blank: { lines: [['À vous', 3.4, 124.5]], text: 'Pas encore imprimé. Réservé à un stage coopératif ou à un poste de niveau débutant en développement logiciel.' },
 
   work: {
     lines: [['Projets', 8, 104]],
-    lead: 'Deux entreprises à moi, un stage coopératif, des applications que j’ai créées pour mon usage et des travaux de cours.',
+    lead: 'Deux entreprises à moi, des applications que j’ai créées pour mon usage et des travaux de cours.',
     toList: 'Lire sous forme de liste',
     list: 'Les mêmes, sous forme de liste',
     columns: ['Projet', 'Ce que c’est', 'Type', 'Année', 'Réalisé avec'],
@@ -100,7 +100,8 @@ export default {
     did: 'Ce que j’ai fait',
     result: 'Le résultat',
     parts: 'Comment ça fonctionne',
-    next: 'Timbre suivant',
+    next: 'Projet suivant',
+    of: 'Portfolio de',
     write: 'M’écrire à ce sujet',
   },
 
@@ -117,6 +118,7 @@ export default {
     read: 'En savoir plus',
     send: 'Ouvrir dans votre appli de courriel',
     copy: 'Copier l’adresse',
+    copyInstead: 'Rien ne s’est ouvert? Copier l’adresse',
     copied: 'Adresse copiée',
     hello: 'Bonjour Remy',
     about: (name) => `Au sujet du projet ${name}`,
@@ -142,19 +144,19 @@ export default {
     },
     {
       key: 'dnd',
+      short: 'BFC Borden',
+      tools: ['SharePoint Online', 'Power BI', 'Power Apps', 'Microsoft Teams', 'Outlook', 'Excel'],
       mark: ['BFC BORDEN', 'JUIN', 'AOÛT', '2026'],
       org: 'Ministère de la Défense nationale, BFC Borden',
       role: 'Stage coopératif en TI, Centre de développement de l’instruction des Forces canadiennes',
       when: 'juin à août 2026',
       points: [
-        'Modernisation du site SharePoint Online de l’unité pendant un stage de 397,5 heures : pages, sous-pages et visuels de marque.',
-        'Environ trois rencontres avec chaque service : recueil des exigences, création des pages, puis révision commune avant la mise en ligne.',
-        'Mise en place d’un système d’autorisations à trois niveaux (propriétaire, membre, visiteur) conforme aux normes de gestion de l’information du MDN.',
-        'Rédaction de la procédure opérationnelle normalisée pour les pages des services, les dossiers de bibliothèque et les canaux Teams.',
+        'Travail avec tous les services du centre pendant un stage de 397,5 heures : environ trois rencontres avec chacun pour recueillir ses exigences, puis une révision commune avant toute mise en ligne.',
         'Création d’un rapport Power BI qui réunit, pour le commandement de l’unité, les données de nombreuses feuilles Excel sur les salles de classe et de conférence, et d’une application Power Apps pour le Centre de soutien à l’apprentissage.',
+        'Mise en place d’un système d’autorisations à trois niveaux (propriétaire, membre, visiteur) conforme aux normes de gestion de l’information du MDN.',
+        'Rédaction de la procédure opérationnelle normalisée pour les dossiers de bibliothèque et les canaux Teams.',
         'Aide au personnel pour la connexion par clé de sécurité, Teams, SharePoint et Outlook.',
       ],
-      more: ['/work/cftdc-sharepoint', 'À propos du site SharePoint'],
     },
     {
       key: 'council',
@@ -230,9 +232,12 @@ export default {
   skillsPage: {
     lead: 'D’abord, trois compétences qui ne relèvent pas du logiciel. Chacune a sa page, qui montre où je l’ai mise en pratique.',
     tools: 'Outils',
-    toolsText: 'Les outils, avec les projets de ce site où je les ai utilisés.',
+    toolsText: 'La plupart mènent à un projet, à un emploi ou à un cours où je les ai utilisés.',
     seeWork: (name) => `Voir ${name}`,
     seeJob: 'Voir mon parcours',
+    seeSchool: 'Voir les cours',
+    taught: ['Java', 'PostgreSQL', 'MySQL'],
+    courses: 'Mes cours',
   },
   skills: [
     {
@@ -243,9 +248,10 @@ export default {
       ground: 'lemon',
       proof: [
         {
-          project: 'cftdc-sharepoint',
-          title: 'Un site modernisé avec chaque service',
-          text: 'À la BFC Borden, j’ai rencontré chaque service environ trois fois pour recueillir ses exigences, j’ai créé ses pages, puis nous les avons révisées ensemble avant leur mise en ligne. Tout le travail devait tenir dans un seul stage de 397,5 heures.',
+          mark: ['BFC BORDEN', 'JUIN', 'AOÛT', '2026'],
+          to: '/experience#dnd',
+          title: 'Chaque service, environ trois fois',
+          text: 'Pendant mon stage coopératif en TI à la BFC Borden, j’ai rencontré chaque service environ trois fois pour recueillir ses exigences, puis j’ai révisé le travail avec lui avant la mise en ligne. Tout devait tenir dans un seul stage de 397,5 heures.',
         },
         {
           project: 'thepmui',
@@ -274,20 +280,21 @@ export default {
       proof: [
         {
           mark: ['GEORGIAN', 'SEPT', 'DÉC', '2024'],
-          to: '/experience',
+          to: '/experience#council',
           title: 'Présider un conseil chaque semaine',
           text: 'À la vice-présidence aux communications du conseil étudiant de la résidence, j’ai présidé les réunions hebdomadaires et organisé des activités pour les étudiantes et étudiants qui y vivent.',
         },
         {
           mark: ['BRADFORD', 'ÉTÉS', '2023', '2025'],
-          to: '/experience',
+          to: '/experience#camp',
           title: 'Trente enfants et leurs parents',
           text: 'Pendant trois étés, j’ai animé des groupes de 30 enfants ou plus, âgés de 4 à 8 ans, et j’ai raconté aux parents, chaque jour, comment ça s’était passé.',
         },
         {
-          project: 'cftdc-sharepoint',
+          mark: ['BFC BORDEN', 'JUIN', 'AOÛT', '2026'],
+          to: '/experience#dnd',
           title: 'Une procédure qui reste après mon départ',
-          text: 'J’ai rédigé la procédure opérationnelle normalisée pour les pages des services, les dossiers de bibliothèque et les canaux Teams de l’unité, et j’ai aidé le personnel avec Teams, SharePoint et Outlook.',
+          text: 'À la BFC Borden, j’ai rédigé la procédure opérationnelle normalisée de l’unité pour les dossiers de bibliothèque et les canaux Teams, et j’ai aidé le personnel avec la connexion, Teams et Outlook.',
         },
       ],
     },
@@ -330,7 +337,7 @@ export default {
       'Je suis en troisième année d’informatique à l’Université Lakehead et au Collège Georgian, à Barrie, et j’habite à Bradford, en Ontario.',
       'La plupart de mes projets partent d’un besoin personnel : un planificateur qui lit mes plans de cours, un tableau de bord financier sur mon propre serveur, de la musique sur ma montre, sans téléphone.',
       'Je travaille avec Claude Code : je rédige le cahier des charges, je définis le design, je dirige la réalisation et je teste le résultat.',
-      'À l’été 2026, pendant un stage coopératif en TI à la BFC Borden, j’ai modernisé le site SharePoint d’un centre de formation avec les gens qui l’utilisent. En décembre, j’ai lancé PostScripts, qui crée des sites Web pour les petites entreprises près de chez moi.',
+      'À l’été 2026, pendant un stage coopératif en TI à la BFC Borden, j’ai rencontré chaque service d’un centre de formation, réuni les données de ses salles dans un seul rapport et aidé le personnel. En décembre, j’ai lancé PostScripts, qui crée des sites Web pour les petites entreprises près de chez moi.',
       'J’ai fait mes études secondaires en français et je travaille dans les deux langues. Ce site aussi existe dans les deux.',
     ],
     facts: [
@@ -359,7 +366,7 @@ export default {
   colophon: {
     lead: 'Chaque projet est un objet modélisé par du code, rendu par lancer de rayons, puis imprimé sur un timbre-poste.',
     made: [
-      ['Les objets', 'Quinze scripts Blender et un studio d’éclairage. Chaque objet est rendu 58 fois, pour qu’il puisse tourner et bouger dans votre main.'],
+      ['Les objets', 'Quatorze scripts Blender et un studio d’éclairage. Chaque objet est rendu 58 fois, pour qu’il puisse tourner et bouger dans votre main.'],
       ['Les pages', 'React et Vite. Chaque page est produite d’avance en HTML, en français et en anglais, pour qu’on puisse la lire avant qu’un script s’exécute.'],
       ['Le papier déchiré', 'Un petit maillage et deux nuanceurs, écrits pour ce site.'],
       ['Les polices', 'Anybody pour les noms, Radio Canada pour le texte.'],
@@ -370,7 +377,7 @@ export default {
     privacyText: [
       'Il n’y a ici aucun témoin de connexion et aucun contenu chargé depuis les serveurs d’autres entreprises.',
       'Je compte les visites avec un outil que j’ai écrit, sur ce même serveur : les pages vues, le site d’où vous venez, votre région, votre type d’appareil et de navigateur, et les clics sur les liens. Votre adresse IP sert un instant et n’est jamais conservée, et personne ne peut être reconnu d’un jour à l’autre. Les données sont supprimées après 25 mois. Activez Global Privacy Control dans votre navigateur et vous ne serez pas compté. Régions : IP Geolocation by DB-IP.',
-      'Votre navigateur retient le thème que vous avez choisi. Il garde aussi votre carte postale jusqu’à ce que vous fermiez l’onglet. Rien de cela ne m’est envoyé : la carte postale part seulement quand vous l’envoyez avec votre propre appli de courriel.',
+      'Votre navigateur retient le thème que vous avez choisi. Il garde aussi votre carte postale jusqu’à ce que vous fermiez l’onglet, et votre place dans la page le temps de changer de langue. Rien de cela ne m’est envoyé : la carte postale part seulement quand vous l’envoyez avec votre propre appli de courriel.',
     ],
     source: 'Lire le code source sur GitHub',
   },

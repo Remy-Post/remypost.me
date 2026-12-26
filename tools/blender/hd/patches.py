@@ -15,9 +15,6 @@ CY = 5.0  # icon centre, mm above the patch centre
 
 # name: (ground, border, label colour, label, icon parts). Part: (shape, args..., colour, height_mm, thread angle in degrees)
 PATCHES = {
-    'patch_sharepoint': (NAVY, GOLD, CREAM, 'SharePoint', [
-        ('rect', -4, CY + 3.5, 15, 10, 0, SKY, 0.45, 20), ('rect', 0, CY, 15, 10, 0, CREAM, 0.6, 90), ('rect', 4, CY - 3.5, 15, 10, 0, GOLD, 0.75, 160),
-        ('rect', 4, CY - 2, 9, 1.4, 0, NAVY, 0.95, 0), ('rect', 4, CY - 5, 9, 1.4, 0, NAVY, 0.95, 0)]),
     'patch_requirements': (NAVY, GOLD, CREAM, 'Requirements', [
         ('rect', 0, CY, 15, 19, 0, CREAM, 0.5, 90), ('rect', 0, CY + 9.5, 7, 3.2, 0, GOLD, 0.8, 0),
         ('rect', 1.2, CY + 4, 8, 1.5, 0, NAVY, 0.75, 0), ('rect', 1.2, CY, 8, 1.5, 0, NAVY, 0.75, 0), ('rect', 1.2, CY - 4, 8, 1.5, 0, NAVY, 0.75, 0),
@@ -52,7 +49,7 @@ for year, sun in (('2023', ORANGE), ('2024', GOLD), ('2025', SKY)):
         ('poly', [(-9.5, CY - 6), (0, CY + 8), (9.5, CY - 6)], CREAM, 0.6, 65),
         ('poly', [(-2.7, CY - 6), (0, CY + 0.8), (2.7, CY - 6)], GREEN, 0.85, 90),
         ('rect', 0, CY - 7.3, 23, 1.3, 0, ORANGE, 0.5, 0)])
-ORDER = ['patch_sharepoint', 'patch_requirements', 'patch_permissions', 'patch_powerbi',
+ORDER = ['patch_requirements', 'patch_permissions', 'patch_powerbi',
          'patch_powerapps', 'patch_automate', 'patch_sops', 'patch_counter',
          'patch_camp_2023', 'patch_camp_2024', 'patch_camp_2025', 'patch_firstaid']
 FRAME, PX = 58.0, 1024           # patch capture frame (mm) and base-colour pixels

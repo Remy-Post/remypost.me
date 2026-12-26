@@ -6,7 +6,7 @@ import bpy, bmesh
 import numpy as np
 from mathutils import Matrix, Vector
 import common as C
-from filebox import MM, REG, WIDE, Nodes, Sheet, card, cloth, empty, fade, ground_shadow, only, srgb
+from props import MM, REG, WIDE, Nodes, Sheet, card, cloth, empty, fade, ground_shadow, only, srgb
 from kit import clamp, ease, part, swing
 
 CAMERA = dict(yaw=20, pitch=25, lens=90)

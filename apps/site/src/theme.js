@@ -25,7 +25,17 @@ export function switchTheme(button) {
   root().dataset.theming = '';
   const change = document.startViewTransition(apply);
   change.ready
-    .then(() => root().animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 550, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' }))
+    .then(() => root().animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 400, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' }))
     .catch(() => {});
-  change.finished.finally(() => delete root().dataset.theming);
+  // While it spreads, a picture of the page lies over the button: a second press on it ends the change and turns it back.
+  const again = (e) => {
+    if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) return;
+    change.skipTransition();
+    change.finished.finally(() => switchTheme(button));
+  };
+  document.addEventListener('pointerdown', again, true);
+  change.finished.finally(() => {
+    delete root().dataset.theming;
+    document.removeEventListener('pointerdown', again, true);
+  });
 }

@@ -548,7 +548,7 @@ def circle(r, cx=0.0, cy=0.0, n=48, start=0.0, sweep=360.0, wobble=None):
 # ── plate marks (Work chapter) ─────────────────────────────────────────────
 
 MARKS = {
-    'course-hub': 'CH', 'cftdc-sharepoint': 'IM', 'grocery-brand': '¢', 'stem-marketplace': 'SC',
+    'course-hub': 'CH', 'grocery-brand': '¢', 'stem-marketplace': 'SC',
     'lawn-guy': 'LG', 'agentui': 'A/', 'watch-music': '◐', 'restaurant-review': '★', 'meals-app': 'M',
 }
 MARK_FACE = 'Archivo-Wide-560'

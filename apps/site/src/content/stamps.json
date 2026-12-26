@@ -1,7 +1,6 @@
 {
   "planner": { "ground": "#f4b61f", "type": "#1a1446" },
   "watch": { "ground": "#f0553a", "type": "#3a0d14" },
-  "filebox": { "ground": "#1f7a55", "type": "#fff1e6" },
   "yardsign": { "ground": "#bfe3f2", "type": "#0f3324" },
   "window": { "ground": "#2d3fc4", "type": "#e4e9ff" },
   "textbooks": { "ground": "#8fc7ea", "type": "#14234f" },

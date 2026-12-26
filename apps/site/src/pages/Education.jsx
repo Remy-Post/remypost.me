@@ -21,7 +21,7 @@ export default function Education() {
           ))}
         </ul>
       </section>
-      <section>
+      <section id="courses" tabIndex={-1}>
         <h2>{education.studied}</h2>
         <Lists of={education.courses} />
       </section>

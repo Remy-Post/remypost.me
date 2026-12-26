@@ -8,7 +8,6 @@ export default function Contact() {
   return (
     <main id="main" tabIndex={-1} className="contact">
       <title>{t.titles.contact}</title>
-      <span id="content" tabIndex={-1} />
       <Write heading="h1" />
       <Foot />
     </main>

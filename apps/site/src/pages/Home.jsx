@@ -31,6 +31,9 @@ export default function Home() {
                 <Link to="/resume" viewTransition>
                   {t.nav.resume}
                 </Link>
+                <Link to="/contact" viewTransition>
+                  {t.nav.contact}
+                </Link>
               </p>
             </div>
             <p className="title__how">{home.how}</p>

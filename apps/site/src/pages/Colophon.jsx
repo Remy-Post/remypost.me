@@ -18,7 +18,9 @@ export default function Colophon() {
         </div>
       </section>
       <p className="onward">
-        <a href="https://github.com/Remy-Post/remypost.me">{colophon.source}</a>
+        <a href="https://github.com/Remy-Post/remypost.me">
+          <strong>{colophon.source}</strong>
+        </a>
       </p>
     </Page>
   );

@@ -10,8 +10,8 @@ export const picture = (object, moment = 'still') => ({
   src: file(object, `${moment}-900.webp`),
   srcSet: [480, 900, 1600].map((w) => `${file(object, `${moment}-${w}.webp`)} ${w}w`).join(', '),
 });
-/** How much of its picture is empty above it at rest. The file box counts with its document up: a white sheet over a white name. */
-export const head = (object) => frames[object][object === 'filebox' ? 'done' : 'rest'][1];
+/** How much of its picture is empty above it at rest. */
+export const head = (object) => frames[object].rest[1];
 /** The address of its frames: `turn` or `act`, or either with `-small`. */
 export const clip = (object, name) => file(object, `${name}.film`);
 /** The printed part of its stamp, lettering and all, as a picture. */

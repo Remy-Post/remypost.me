@@ -212,7 +212,7 @@ export async function fly({ layer, source, src, across, from, wanted, onStart, o
       goal.bendX = clamp(-s.x.v / 2600, -1, 1);
       goal.bendY = clamp(-s.y.v / 2600, -1, 1);
       goal.turn = clamp(s.x.v / 9000, -0.22, 0.22);
-      goal.scale = near ? 0.72 : 1;
+      goal.scale = near ? 0.5 : 1;
     }
     if (state === 'landing') {
       const r = near.getBoundingClientRect();

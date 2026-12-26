@@ -1,6 +1,6 @@
-"""Web export for the planner and file box (orders R3 + live nodes): bake procedural materials to one atlas,
+"""Web export for the planner (orders R3 + live nodes): bake procedural materials to one atlas,
 keep flat materials and text as geometry, keep named interactive parts as their own nodes with their own pivots,
-export a glb with one root. Used by planner.py and filebox.py only."""
+export a glb with one root. Used by planner.py only."""
 import bpy, bmesh, math, os
 import numpy as np
 from mathutils import Vector, Matrix
