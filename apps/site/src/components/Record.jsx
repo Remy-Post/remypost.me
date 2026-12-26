@@ -58,8 +58,8 @@ export function Schools({ heading: Heading = 'h3' }) {
 export function Lists({ of }) {
   return (
     <dl className="lists">
-      {of.map(([name, list]) => (
-        <div key={name}>
+      {of.map(([name, list], i) => (
+        <div key={i}>
           <dt>{name}</dt>
           <dd>{list}</dd>
         </div>

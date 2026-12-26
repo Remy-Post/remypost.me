@@ -37,7 +37,11 @@ jobs:
           printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy
           chmod 600 ~/.ssh/deploy
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          tar -czf - -C apps/site/dist . | ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes "$DEPLOY_HOST"
+          tar -czf site.tgz -C apps/site/dist .
+          size=$(stat -c %s site.tgz)
+          # publish-remypost reads no more than this and would unpack the site cut short
+          [ "$size" -lt 60000000 ] || { echo "FAIL the site is $size bytes, over the 60000000 the VM takes"; exit 1; }
+          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes "$DEPLOY_HOST" < site.tgz
 
       - name: Smoke test
         run: |

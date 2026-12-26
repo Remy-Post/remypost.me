@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { clip, picture } from '../content/film.js';
+import { clip, head, picture } from '../content/film.js';
 import { useCopy } from '../copy.jsx';
 import { TURN, getFilm, show, sparing, turned } from '../motion/film.js';
 import { loop, reducedMotion } from '../motion/loop.js';
@@ -8,7 +8,7 @@ import { RATE, chase, clamp, jump, settled, spring } from '../motion/motion.js';
 const PULL = 0.22; // degrees of turn per pixel dragged
 const TAP = 7; // px: a press that moves less than this is a press on the object
 const KEY = 10; // degrees
-const LASTS = 1.05; // seconds the action takes; it goes back a little faster
+const LASTS = 1.3; // seconds the action takes, at the 24 pictures a second of a film; it goes back a little faster
 const SMALL = 960; // device px: up to this width of stage (every phone) the small films are sharp enough
 
 /**
@@ -114,7 +114,7 @@ export default function Stage({ project }) {
   const live = ready ? { tabIndex: 0, role: 'button', 'aria-pressed': done, 'aria-label': t.project.stage(project.name), 'aria-describedby': 'hint' } : {};
   return (
     <>
-      <div className="stage" ref={ref} data-ready={ready || undefined} data-shows="still" {...live}>
+      <div className="stage" ref={ref} data-ready={ready || undefined} data-shows="still" style={{ '--head': head(object) }} {...live}>
         <img className="stage__still" {...picture(object)} sizes="(max-width: 899px) 100vw, 60vw" alt="" width="1600" height="1600" fetchPriority="high" draggable="false" />
         {ready && <img className="stage__done" {...picture(object, 'done')} sizes="(max-width: 899px) 100vw, 60vw" alt="" draggable="false" />}
         <canvas width="1" height="1" />

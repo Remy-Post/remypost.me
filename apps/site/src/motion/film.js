@@ -15,7 +15,8 @@ export function getFilm(url) {
           at += size;
           return img.decode().then(() => img);
         }));
-      });
+      })
+      .then((pictures) => pictures.flatMap((picture, i) => (i % 2 ? [[pictures[i - 1], picture]] : []))); // shadow and object
     film.catch(() => films.delete(url)); // it may be asked for again
     films.set(url, film);
   }
@@ -35,5 +36,5 @@ export function show(canvas, frame) {
   if (canvas.width !== side) canvas.width = canvas.height = side;
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, side, side);
-  ctx.drawImage(frame, 0, 0, side, side);
+  for (const picture of frame) ctx.drawImage(picture, 0, 0, side, side);
 }

@@ -5,8 +5,9 @@
  *
  *   still-<width>.webp, done-<width>.webp   at rest, and at the end of its action, on clear ground
  *   turn.film, act.film                     the frames of a turn and of the action, one file each: a 32-bit count, that many
- *   turn-small.film, act-small.film         32-bit lengths, then the WebP pictures one after the other. The small ones are for
- *                                           a stamp and for a phone
+ *   turn-small.film, act-small.film         32-bit lengths, then the WebP pictures one after the other, two to a frame: the
+ *                                           shadow, then the object that goes over it (layers.py parts them). The small ones
+ *                                           are for a stamp and for a phone
  *   content/frames.json                     where the object stands in its picture: left, top, right, bottom, as fractions
  */
 import { execFile } from 'node:child_process';
@@ -26,8 +27,8 @@ const WIDTHS = [480, 900, 1600];
 const tmp = mkdtempSync(join(tmpdir(), 'film-'));
 const kb = (n) => `${Math.round(n / 1024)} KB`;
 
-const webp = async (from, to, width, quality) => {
-  await run('cwebp', ['-quiet', '-m', '6', '-q', String(quality), '-alpha_q', '85', '-resize', String(width), String(width), from, '-o', to]);
+const webp = async (from, to, width, quality, clear = 85) => {
+  await run('cwebp', ['-quiet', '-m', '6', '-q', String(quality), '-alpha_q', String(clear), ...(width ? ['-resize', String(width), String(width)] : []), from, '-o', to]);
   return readFileSync(to);
 };
 /** Many at a time, but not all: the machine has other work. */
@@ -54,15 +55,21 @@ for (const object of wanted.length ? wanted : readdirSync(renders)) {
   const to = join(out, object);
   mkdirSync(to, { recursive: true });
   const said = [];
+  const layers = join(tmp, object);
+  await run('python3', [join(here, 'layers.py'), from, layers]);
   for (const [name, file] of [['still', 'rest.png'], ['done', 'done.png']]) {
-    for (const w of WIDTHS) said.push(`${name} ${kb((await webp(join(from, file), join(to, `${name}-${w}.webp`), w, w > 1000 ? 80 : 84)).length)}`);
+    for (const w of WIDTHS) said.push(`${name} ${kb((await webp(join(layers, file), join(to, `${name}-${w}.webp`), w, w > 1000 ? 80 : 84)).length)}`);
   }
-  // They are only seen moving, so they need less than the stills do.
-  for (const [name, prefix, width, quality] of [['turn', 'turn-', 900, 62], ['turn-small', 'turn-', 640, 60], ['act', 'act-', 900, 62], ['act-small', 'act-', 640, 60]]) {
-    const film = pack(await each(files.filter((f) => f.startsWith(prefix)), (f) => webp(join(from, f), join(tmp, `${name}-${f}.webp`), width, quality)));
+  // They are only seen moving, so they need less than the stills do; and all of them together have to stay under the 60 MB that
+  // the server takes.
+  const frame = files.filter((f) => /^(act|turn)-/.test(f)).map((f) => f.slice(0, -4));
+  const under = Object.fromEntries(await each(frame, async (f) => [f, await webp(join(layers, `${f}.under.png`), join(layers, `${f}.webp`), 0, 50, 100)]));
+  for (const [name, prefix, ...size] of [['turn', 'turn-', 900, 56, 70], ['turn-small', 'turn-', 576, 56, 70], ['act', 'act-', 900, 56, 70], ['act-small', 'act-', 576, 56, 70]]) {
+    const film = pack((await each(frame.filter((f) => f.startsWith(prefix)), async (f) => [under[f], await webp(join(layers, `${f}.over.png`), join(layers, `${name}-${f}.webp`), ...size)])).flat());
     writeFileSync(join(to, `${name}.film`), film);
     said.push(`${name} ${kb(film.length)}`);
   }
+  rmSync(layers, { recursive: true });
   where[object] = JSON.parse(readFileSync(join(from, 'frame.json'), 'utf8'));
   console.log(object.padEnd(12), said.join(', '));
 }

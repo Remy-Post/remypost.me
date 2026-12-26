@@ -19,7 +19,7 @@ export function Lockup({ lines }) {
 /** Where the object's picture goes on the stamp, in perforations: under the name, or beside it on a wide one. */
 function place({ object, wide, lines }) {
   const under = 1.6 + lines.reduce((sum, [, size]) => sum + size * 0.94, 0);
-  const { side, left, top } = stand(object, wide ? [18.4, 1.3, 36.8, 21.4] : [1, under, 17, 19.7]);
+  const { side, left, top } = stand(object, wide ? [18.4, 1.3, 36.8, 19.4] : [1, under, 17, 19.7]);
   const p = (n) => `calc(var(--p) * ${n.toFixed(3)})`;
   return { width: p(side), left: p(left), top: `calc(var(--p) * ${top.toFixed(3)} - var(--lift))` };
 }
